@@ -2,5 +2,7 @@
   "url": "https://lumora-hq.github.io",
   "github": "https://github.com/lumora-hq",
   "issues": "https://github.com/lumora-hq/lumora-hq.github.io/issues",
-  "year": "2026"
+  "year": "2026",
+  "present_download": "https://github.com/lumora-hq/present/releases/latest",
+  "live_download": "https://github.com/lumora-hq/live/releases/latest"
 }

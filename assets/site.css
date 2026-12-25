@@ -437,3 +437,6 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
 .sources .thumb { flex: 1 1 0; width: auto; max-width: 96px; }
 .shots img[src*="multiview"] { object-fit: contain; object-position: top; background: #000; }
 .rows .dot { margin-right: 6px; vertical-align: middle; }
+.prose a.btn, .prose a.card__more { text-decoration: none; }
+.prose code { font-family: var(--mono); font-size: 0.9em; color: var(--text); }
+.get .btns { padding-top: 4px; }
