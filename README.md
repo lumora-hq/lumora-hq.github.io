@@ -1,0 +1,38 @@
+# Lumora website
+
+The site at <https://lumora-hq.github.io/>: the home page, a page each for Lumora Present, Lumora Live and Lumora Watch, Download, and the Privacy and Support pages the App Store listings point to.
+
+It is plain HTML, one stylesheet and one small script. Nothing is loaded from another site: no fonts, analytics or trackers.
+
+| Path | What is there |
+|---|---|
+| `src/pages/` | One file per page. Its first line is a comment holding the page's `out` path, `title` and `description`. |
+| `src/partials/` | The head, nav and footer every page shares. |
+| `src/site.json` | The links the pages use (GitHub, issues) and the copyright year. |
+| `assets/site.css` | The stylesheet. Colours, radii and timings follow [lumora-hq/design](https://github.com/lumora-hq/design). |
+| `assets/site.js` | The tours, the demos and the pointer light on cards. |
+| `assets/img/` | Real screenshots of the apps and the sample footage's stills. |
+| `tools/build.mjs` | Puts each page together and writes it at the repository root. |
+
+## Changing a page
+
+Edit the file in `src/pages/` (never the built `.html` at the root), then build:
+
+```sh
+node tools/build.mjs
+```
+
+`node tools/build.mjs --check` fails if a built page is out of date. To look at the site, serve the folder and open <http://localhost:5320/>:
+
+```sh
+python3 -m http.server 5320
+```
+
+## URLs that must keep working
+
+- `/privacy.html` and `/support.html`: the App Store listings of Present and Live link to them.
+- `/live/appcast.xml`: reserved for Lumora Live's update feed. `/live/` is also the Live page, so keep that file when it arrives.
+
+## Where the pictures come from
+
+The app screenshots are cropped from `docs/app-store-screenshots/` in the Present and Live repositories, and the TV screenshots are `docs/screenshots/` in the Watch repository. The church stills are frames of Lumora Live's sample footage, all public domain or CC0; their sources are listed in Live's `SOURCES.md`.

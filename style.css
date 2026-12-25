@@ -1,7 +1,0 @@
-:root { color-scheme: light dark; }
-body { font: 17px/1.55 -apple-system, system-ui, sans-serif; margin: 0 auto; max-width: 42rem; padding: 1.5rem; }
-nav { display: flex; gap: 1.25rem; padding-bottom: 1rem; }
-nav a:first-child { font-weight: 600; margin-right: auto; }
-a { color: light-dark(#5b34c9, #b79cff); }
-h1 { line-height: 1.2; }
-h2 { margin-top: 2rem; }

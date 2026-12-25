@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumora Present: free worship presentation for your church</title>
+<meta name="description" content="Lyrics, scripture, slides and media on every screen in the room, with service planning and a phone remote. Free and open source, on the Mac.">
+<meta name="theme-color" content="#0a0d13">
+<link rel="canonical" href="https://lumora-hq.github.io/present/">
+<meta property="og:title" content="Lumora Present: free worship presentation for your church">
+<meta property="og:description" content="Lyrics, scripture, slides and media on every screen in the room, with service planning and a phone remote. Free and open source, on the Mac.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lumora-hq.github.io/present/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<!-- Built by tools/build.mjs from src/pages/present.html. Edit that file, then run: node tools/build.mjs -->
+<header class="nav">
+<nav class="nav__bar" aria-label="Main">
+<a class="brand" href="/" aria-label="Lumora home">
+<svg width="24" height="24" viewBox="0 0 96 96" aria-hidden="true"><defs><radialGradient id="sun" gradientUnits="userSpaceOnUse" cx="59.5" cy="63" r="24.5" gradientTransform="translate(59.5 63) scale(2 1) translate(-59.5 -63)"><stop offset="0" stop-color="#fff1d6"/><stop offset="0.5" stop-color="#ceb5ff"/><stop offset="1" stop-color="#904be4"/></radialGradient></defs><path d="M19 12H24a5 5 0 0 1 5 5V69H79a5 5 0 0 1 5 5V79a5 5 0 0 1 -5 5H19a5 5 0 0 1 -5 -5V17a5 5 0 0 1 5 -5Z" fill="#f2f3f6"/><path d="M38.21 63H80.79A3 3 0 0 0 83.76 59.581A24.5 24.5 0 0 0 35.24 59.581A3 3 0 0 0 38.21 63Z" fill="url(#sun)"/></svg>
+Lumora</a>
+<div class="nav__links">
+<a class="lk" data-nav="present" aria-current="page" href="/present/">Present</a>
+<a class="lk" data-nav="live" href="/live/">Live</a>
+<a class="lk" data-nav="watch" href="/watch/">Watch</a>
+<a class="lk" data-nav="free" href="/#free">Why it is free</a>
+<a class="lk" data-nav="support" href="/support.html">Support</a>
+</div>
+<div class="nav__end">
+<a class="lk" href="https://github.com/lumora-hq">GitHub</a>
+<a class="btn btn--primary btn--sm" data-nav="download" href="/download/">Download</a>
+</div>
+</nav>
+</header>
+<main>
+<section class="hero">
+<div class="arcs" aria-hidden="true"><i></i><i></i></div>
+<div class="hero__copy">
+<div class="app-id rise"><img src="/assets/img/icon-present.png" alt="" width="192" height="192">Lumora Present</div>
+<h1 class="display display--page rise" style="--i: 1">Words on every screen. Calm in the booth.</h1>
+<p class="lead rise" style="--i: 2">Free, open-source worship presentation for your church. Lyrics, scripture, slides and media, with the service planned beside them and a remote in your pocket.</p>
+<div class="btns rise" style="--i: 3">
+<a class="btn btn--primary" href="/download/"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download for Mac</a>
+<a class="btn btn--ghost" href="#tour">Take the tour <span class="arrow">→</span></a>
+</div>
+<p class="mono rise" style="--i: 4">macOS 15 or later · Free · No account, ads or tracking</p>
+</div>
+<div class="hero__shot rise" style="--i: 5">
+<img class="shot" src="/assets/img/present-meet.jpg" width="2000" height="1250" alt="Lumora Present running a Sunday service. Amazing Grace is live with a solid red ring, and the next slide sits beside it with a dashed ring.">
+<div class="legend">
+<span><span class="kbd">Space</span>Next slide</span>
+<span><span class="kbd">Return</span>Go live</span>
+<span><span class="kbd">B</span>Black</span>
+<span><span class="kbd">C</span>Clear</span>
+<span><span class="kbd">⌘F</span>Find a song or passage</span>
+</div>
+</div>
+</section>
+
+<section class="sec sec--tight" aria-label="What Present promises">
+<div class="wrap strip reveal">
+<div><b>Live and next, never in doubt.</b><span>Live wears a solid red ring. Next wears a dashed one. Nobody has to guess.</span></div>
+<div><b>The room's screens carry on.</b><span>The output runs as its own process. If the app restarts mid-service, the screens stay up.</span></div>
+<div><b>It works offline, always.</b><span>Songs, Bibles, media and the plan live on your Mac. Nothing waits on a server.</span></div>
+</div>
+</section>
+
+<section class="sec" id="tour">
+<div class="wrap stack" style="gap: 48px">
+<h2 class="h2 reveal">One window, three places. <span>Plan it, build it, then run it.</span></h2>
+<div class="tour reveal" data-tour>
+<div class="tour__tabs" role="tablist" aria-label="Tour of Present">
+<button class="tab" type="button" role="tab" aria-selected="false"><b><i>01</i>Plan</b><span>Plan the whole service: songs, readings, slides and media in order, with times, people, notes and the time it should end.</span></button>
+<button class="tab" type="button" role="tab" aria-selected="true"><b><i>02</i>Present</b><span>Run it with confidence. Live and Next sit side by side. Space moves on, Return goes live, B goes to black.</span></button>
+<button class="tab" type="button" role="tab" aria-selected="false"><b><i>03</i>Scripture</b><span>Find any verse in seconds, by reference or by the words you remember, and put it on screen.</span></button>
+<button class="tab" type="button" role="tab" aria-selected="false"><b><i>04</i>Slides</b><span>Make slides that look right: text, pictures, shapes and video, with themes, guides and backgrounds.</span></button>
+<button class="tab" type="button" role="tab" aria-selected="false"><b><i>05</i>Timers and messages</b><span>Keep everyone in time with countdowns, clocks, and messages for the stage or the room.</span></button>
+</div>
+<div class="tour__stage"><div class="shots">
+<img data-shot src="/assets/img/present-plan.jpg" width="2000" height="1250" loading="lazy" alt="The Plan place: an order of service with times and people">
+<img data-shot class="is-on" src="/assets/img/present-meet.jpg" width="2000" height="1250" loading="lazy" alt="The Present place: the live slide and the next one side by side">
+<img data-shot src="/assets/img/present-scripture.jpg" width="2000" height="1250" loading="lazy" alt="Scripture lookup in the Library">
+<img data-shot src="/assets/img/present-design.jpg" width="2000" height="1250" loading="lazy" alt="The slide editor">
+<img data-shot src="/assets/img/present-production.jpg" width="2000" height="1250" loading="lazy" alt="Timers and messages while a service runs">
+</div></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap cards">
+
+<div class="card card--col reveal" data-spot data-cycle="4" data-period="3000">
+<div class="card__head"><h3 class="h3">Space moves on.</h3><p>A command takes effect on key-down and the animation follows, so nothing you press ever waits. Try it.</p></div>
+<div class="slides">
+<div class="slide is-live" data-i="0"><span>Amazing grace! How sweet the sound</span><span>That saved a wretch like me</span></div>
+<div class="slide is-next" data-i="1"><span>I once was lost, but now am found</span><span>Was blind, but now I see</span></div>
+<div class="slide" data-i="2"><span>’Twas grace that taught my heart to fear</span><span>And grace my fears relieved</span></div>
+<div class="slide" data-i="3"><span>How precious did that grace appear</span><span>The hour I first believed</span></div>
+</div>
+<div class="demo-foot">
+<div class="demo-foot__state"><span><b class="badge badge--live">LIVE</b>Verse <span data-say="live-no">1</span></span><span><b class="badge badge--next">NEXT</b>Verse <span data-say="next-no">2</span></span></div>
+<button class="btn btn--primary btn--md" type="button" data-step>Next slide<span class="kbd">Space</span></button>
+</div>
+</div>
+
+<div class="card card--remote reveal" data-spot>
+<div class="card__head"><h3 class="h3">A remote in your pocket.</h3><p>iPhone, iPad and Android. Pair with a QR code over the church's own network, and walk the room while you run the words.</p><div class="mono">iOS 18 · Android 10 · Not in the stores yet</div></div>
+<div class="phone"><img src="/assets/img/present-remote-iphone.jpg" width="804" height="1748" loading="lazy" alt="The Present remote on an iPhone, showing the live slide and the next one"></div>
+</div>
+
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap split">
+<div class="split__side reveal"><h2 class="h2">The details.</h2><p>For whoever has to make it work on Sunday.</p></div>
+<dl class="spec split__main reveal">
+<div><dt>Runs on</dt><dd>macOS 15 or later. Lite mode turns on by itself on Intel Macs and Macs under 8 GB.</dd></div>
+<div><dt>Outputs</dt><dd>Room, stage and broadcast, each with its own layout.</dd></div>
+<div><dt>Import</dt><dd>OpenLyrics, OpenSong, ChordPro, OpenLP, PowerPoint and plain text.</dd></div>
+<div><dt>Scripture</dt><dd>16 public-domain Bibles in 12 languages, by reference or by words.</dd></div>
+<div><dt>Broadcast</dt><dd>NDI with alpha in the direct download. Start and stop OBS Studio from Present.</dd></div>
+<div><dt>Remotes</dt><dd>iPhone and iPad on iOS 18, Android 10. TLS 1.3 on the church network.</dd></div>
+<div><dt>Under it</dt><dd>A Rust core and SQLite, with a native SwiftUI and AppKit interface.</dd></div>
+<div><dt>Your data</dt><dd>Saved as you go, with backup and restore. There is no Save button.</dd></div>
+<div><dt>Licence</dt><dd>Apache-2.0.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap stack" style="gap: 40px">
+<h2 class="h2 reveal">Better with the other two. <span>And whole without them.</span></h2>
+<div class="cards">
+<a class="card card--link reveal" data-spot href="/live/"><h3><img src="/assets/img/icon-live.png" alt="" width="192" height="192" loading="lazy">Send the words to Live</h3><p>Add a Broadcast output over NDI and the slide's words arrive keyed over the cameras. Live sends tally back, so Present shows when it is on the programme. Live can also follow your order of service, and marks a chapter at each new item.</p><div class="card__more">Explore Live <span class="arrow">→</span></div></a>
+<a class="card card--link reveal" data-spot href="/watch/"><h3>And on the TV at home</h3><p>What Live makes, Watch plays: the service as it happens and the library of messages afterwards, in an app with your church's own name, icon and colours.</p><div class="card__more">Explore Watch <span class="arrow">→</span></div></a>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap split">
+<h2 class="h2 split__side reveal" style="display: block">Questions.</h2>
+<div class="faq split__main reveal">
+<details><summary>Is it really free?</summary><p>Yes. There is no subscription, no trial, no watermark and no paid tier. Every feature is included, and the source is open under Apache-2.0.</p></details>
+<details><summary>Which Macs does it run on?</summary><p>Any Mac on macOS 15 or later. On Intel Macs and Macs with less than 8 GB of memory, Lite mode turns on by itself.</p></details>
+<details><summary>Can I bring my songs with me?</summary><p>Present imports OpenLyrics, OpenSong, ChordPro, OpenLP, PowerPoint and plain text.</p></details>
+<details><summary>Does it need the internet?</summary><p>No. Everything a service needs is on your Mac, and the remotes talk to it over the church's own network.</p></details>
+<details><summary>Is there a Windows version?</summary><p>Not yet. The Mac comes first, and Windows is planned after it.</p></details>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="cta__arcs" aria-hidden="true"><i></i><i></i></div>
+<div class="cta__copy reveal">
+<img src="/assets/img/icon-present.png" alt="Lumora Present" width="192" height="192" loading="lazy">
+<h2>Take the first slide.</h2>
+<p>Open the sample service, press Space, and watch the room follow.</p>
+<div class="btns"><a class="btn btn--primary" href="/download/">Download for Mac</a><a class="btn btn--ghost" href="https://github.com/lumora-hq">Read the source <span class="arrow">→</span></a></div>
+<p class="mono">macOS 15 or later · Windows is planned</p>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap foot__cols">
+<div class="foot__about">
+<a class="brand" href="/"><svg width="22" height="22" viewBox="0 0 96 96" aria-hidden="true"><path d="M19 12H24a5 5 0 0 1 5 5V69H79a5 5 0 0 1 5 5V79a5 5 0 0 1 -5 5H19a5 5 0 0 1 -5 -5V17a5 5 0 0 1 5 -5Z" fill="#f2f3f6"/><path d="M38.21 63H80.79A3 3 0 0 0 83.76 59.581A24.5 24.5 0 0 0 35.24 59.581A3 3 0 0 0 38.21 63Z" fill="url(#sun)"/></svg>Lumora</a>
+<p>Free, open-source software for church services.</p>
+</div>
+<div class="foot__col"><b>Apps</b><a class="lk" href="/present/">Present</a><a class="lk" href="/live/">Live</a><a class="lk" href="/watch/">Watch</a><a class="lk" href="/download/">Download</a></div>
+<div class="foot__col"><b>Project</b><a class="lk" href="/#free">Why it is free</a><a class="lk" href="https://github.com/lumora-hq">GitHub</a></div>
+<div class="foot__col"><b>Help</b><a class="lk" href="/support.html">Support</a><a class="lk" href="/privacy.html">Privacy</a></div>
+</div>
+<div class="wrap foot__end mono"><span>© 2026 The Lumora Authors</span><span>Apache-2.0</span></div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
