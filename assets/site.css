@@ -33,7 +33,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 96px; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 96px; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--canvas);
@@ -78,6 +78,15 @@ button { font: inherit; color: inherit; }
 .brand:hover { color: var(--text); }
 .nav__links { display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 auto; font-size: 14.5px; }
 .nav__end { display: flex; align-items: center; gap: 10px; font-size: 14.5px; }
+.nav__github { margin-left: auto; }
+.nav__toggle {
+  display: none; align-items: center; justify-content: center; width: 40px; height: 36px; padding: 0; border: 1px solid var(--line-2);
+  border-radius: 8px; background: transparent; color: var(--text); cursor: pointer;
+  transition: background var(--base) var(--ease), border-color var(--base) var(--ease);
+}
+.nav__toggle:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 255 / 0.24); }
+.nav__cross, .nav__toggle[aria-expanded="true"] .nav__bars { display: none; }
+.nav__toggle[aria-expanded="true"] .nav__cross { display: inline; }
 .lk { color: var(--text-3); transition: color var(--base) var(--ease); }
 .lk:hover, .lk[aria-current="page"] { color: var(--text); }
 
@@ -321,7 +330,7 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
 /* Home: one lyric through three apps */
 .stage { position: relative; max-width: 1240px; margin: 72px auto 0; }
 .stage__line { position: absolute; left: 4%; right: 4%; top: 46%; height: 1px; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.16) 12%, rgb(255 255 255 / 0.16) 88%, transparent); }
-.stage__line i { position: absolute; top: -1px; left: 100%; opacity: 0; width: 120px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, #ceb5ff 60%, #fff); }
+.stage__line i { position: absolute; top: -1px; left: calc(100% - 120px); opacity: 0; width: 120px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, #ceb5ff 60%, #fff); }
 .stage__line i.run { animation: glint 1.4s var(--ease) both; }
 .stage__row, .stage__notes { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 28px; align-items: center; }
 .stage__notes { margin-top: 22px; align-items: start; font-size: 14px; color: var(--text-3); }
@@ -398,8 +407,19 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
   .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 38%; }
 }
 
+/* Phones: the nav is one row, the name, Download and a menu button; the links open below. */
+@media (max-width: 720px) {
+  .nav { padding: 0 12px; }
+  .nav__bar { flex-wrap: wrap; gap: 0 10px; padding: 8px 8px 8px 14px; }
+  .nav__end { margin-left: auto; }
+  .nav__github { margin-left: 0; }
+  .js .nav__toggle { display: inline-flex; }
+  .js .nav__links { display: none; order: 3; flex: 1 0 100%; flex-direction: column; gap: 0; margin-top: 8px; padding: 4px 0; border-top: 1px solid var(--line); font-size: 16px; }
+  .js .nav.is-open .nav__links { display: flex; }
+  .js .nav__links .lk { display: flex; align-items: center; min-height: 44px; padding: 0 4px; }
+  html:not(.js) .nav { position: static; padding-top: 12px; }
+}
 @media (max-width: 900px) {
-  .nav { position: static; padding-top: 12px; }
   .strip > div, .strip > div:first-child, .strip > div:last-child { padding-inline: 0; }
   .strip > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .sec { padding-top: 96px; }

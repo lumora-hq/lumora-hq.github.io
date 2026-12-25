@@ -3,6 +3,19 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const all = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+  // Phones: the menu button opens the nav's links. A link, or Escape, closes them again.
+  const nav = document.querySelector('.nav');
+  const toggle = nav && nav.querySelector('[data-nav-toggle]');
+  if (toggle) {
+    const open = (yes) => {
+      nav.classList.toggle('is-open', yes);
+      toggle.setAttribute('aria-expanded', String(yes));
+    };
+    toggle.addEventListener('click', () => open(!nav.classList.contains('is-open')));
+    all('.nav__links a', nav).forEach((link) => link.addEventListener('click', () => open(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
+  }
+
   // A faint light that follows the pointer across a card.
   all('[data-spot]').forEach((el) => {
     el.addEventListener('pointermove', (e) => {
