@@ -333,7 +333,7 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
 @keyframes watching { from { box-shadow: 0 0 0 0 rgb(251 89 77 / 0.6); } 70%, to { box-shadow: 0 0 0 9px rgb(251 89 77 / 0); } }
 /* As in the app, a narrow bar says less: first the room's button, then the tools' names. */
 @container (max-width: 540px) { .pen-room__more { display: none; } }
-@container (max-width: 420px) { .pen-tools button { width: 44px; min-height: 44px; font-size: 0; gap: 0; } .pen-tools svg { width: 20px; height: 20px; } .pen-room { padding: 0 13px; } }
+@container (max-width: 370px) { .pen-tools button { width: 44px; min-height: 44px; font-size: 0; gap: 0; } .pen-tools svg { width: 20px; height: 20px; } .pen-room { padding: 0 13px; } }
 @container (max-width: 290px) { .pen-bar { gap: 6px; } .pen-tools { gap: 0; } .pen-tools button { width: 40px; } .pen-room { padding: 0 11px; gap: 6px; } }
 @container (max-width: 256px) { .pen-tools button { width: 34px; } .pen-room { padding: 0 8px; } }
 .cards--3 { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
