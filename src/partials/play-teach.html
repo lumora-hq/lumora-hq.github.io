@@ -12,7 +12,7 @@
 <div class="play-inks" role="group" aria-label="Ink">
 <template data-each="inks" data-as="k"><button class="play-ink" type="button" aria-label="[[k.name]]" aria-pressed="[[k.on]]" data-at="ink:[[k.no]]" data-on-click="k.pick"><i style="background: [[k.hex]]"></i></button></template>
 </div>
-<div class="play-pad__side play-pad__side--end"><button class="[[roomCls]]" type="button" data-at="hold" data-on-click="hold"><i aria-hidden="true"></i>[[roomText]]<span class="play-room__more">[[roomMore]]</span></button></div>
+<div class="play-pad__side play-pad__side--end"><button class="[[roomCls]]" type="button" data-at="hold" data-on-click="hold"><i aria-hidden="true"></i><span>[[roomText]]<span class="play-room__more">[[roomMore]]</span></span></button></div>
 </div>
 <div class="[[sheetCls]]"><template data-if="slip"><div class="play-slip"><div><small>From the booth, only to you</small>[[slip]]</div><button class="play-btn" type="button" data-at="seen" data-on-click="seen">Got it</button></div></template><canvas data-paint="page" width="1280" height="720" role="img" aria-label="The page. Draw on it with a finger, a pencil or the mouse." data-on-pointerdown="down" data-on-pointermove="move" data-on-pointerup="up" data-on-pointercancel="up" data-on-pointerleave="leave"></canvas></div>
 <div class="play-pages" role="group" aria-label="Pages">
