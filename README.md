@@ -1,6 +1,6 @@
 # Lumora website
 
-The site at <https://lumora-hq.github.io/>: the home page, a page each for Lumora Present, Lumora Live and Lumora Watch, Download, and the Privacy and Support pages the App Store listings point to.
+The site at <https://lumora-hq.github.io/>: the home page, a page each for Lumora Present, Lumora Live, Lumora Watch and Lumora Teach, Download, and the Privacy and Support pages the App Store listings point to.
 
 It is plain HTML, one stylesheet and one small script. Nothing is loaded from another site: no fonts, analytics or trackers.
 
@@ -35,4 +35,4 @@ python3 -m http.server 5320
 
 ## Where the pictures come from
 
-The app screenshots are cropped from `docs/app-store-screenshots/` in the Present and Live repositories, and the TV screenshots are `docs/screenshots/` in the Watch repository. The church stills are frames of Lumora Live's sample footage, all public domain or CC0; their sources are listed in Live's `SOURCES.md`.
+The app screenshots are cropped from `docs/app-store-screenshots/` in the Present and Live repositories, and the TV screenshots are `docs/screenshots/` in the Watch repository. The Teach pictures are the app in the iPad simulator with a sample notebook, and the output of its simulated room screen. The church stills are frames of Lumora Live's sample footage, all public domain or CC0; their sources are listed in Live's `SOURCES.md`.

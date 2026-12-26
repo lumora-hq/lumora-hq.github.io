@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumora Teach: write on the iPad while the room watches</title>
+<meta name="description" content="A free, open-source iPad app for handwritten notes and whiteboards. The speaker writes with Apple Pencil, and the room's screen shows a clean copy of the page.">
+<meta name="theme-color" content="#0a0d13">
+<link rel="canonical" href="https://lumora-hq.github.io/teach/">
+<meta property="og:title" content="Lumora Teach: write on the iPad while the room watches">
+<meta property="og:description" content="A free, open-source iPad app for handwritten notes and whiteboards. The speaker writes with Apple Pencil, and the room's screen shows a clean copy of the page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lumora-hq.github.io/teach/">
+<link rel="icon" href="/assets/favicon-teach.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<!-- Built by tools/build.mjs from src/pages/teach.html. Edit that file, then run: node tools/build.mjs -->
+<header class="nav">
+<nav class="nav__bar" aria-label="Main">
+<a class="brand" href="/" aria-label="Lumora home">
+<svg width="24" height="24" viewBox="0 0 96 96" aria-hidden="true"><defs><radialGradient id="sun" gradientUnits="userSpaceOnUse" cx="59.5" cy="63" r="24.5" gradientTransform="translate(59.5 63) scale(2 1) translate(-59.5 -63)"><stop offset="0" stop-color="#fff1d6"/><stop offset="0.5" stop-color="#ceb5ff"/><stop offset="1" stop-color="#904be4"/></radialGradient></defs><path d="M19 12H24a5 5 0 0 1 5 5V69H79a5 5 0 0 1 5 5V79a5 5 0 0 1 -5 5H19a5 5 0 0 1 -5 -5V17a5 5 0 0 1 5 -5Z" fill="#f2f3f6"/><path d="M38.21 63H80.79A3 3 0 0 0 83.76 59.581A24.5 24.5 0 0 0 35.24 59.581A3 3 0 0 0 38.21 63Z" fill="url(#sun)"/></svg>
+Lumora</a>
+<div class="nav__links" id="nav-links">
+<a class="lk" data-nav="present" href="/present/">Present</a>
+<a class="lk" data-nav="live" href="/live/">Live</a>
+<a class="lk" data-nav="watch" href="/watch/">Watch</a>
+<a class="lk" data-nav="teach" aria-current="page" href="/teach/">Teach</a>
+<a class="lk" data-nav="free" href="/#free">Why it is free</a>
+<a class="lk" data-nav="support" href="/support.html">Support</a>
+<a class="lk nav__github" href="https://github.com/lumora-hq">GitHub</a>
+</div>
+<div class="nav__end">
+<a class="btn btn--primary btn--sm" data-nav="download" href="/download/">Download</a>
+<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-toggle>
+<span class="visually-hidden">Menu</span>
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path class="nav__bars" d="M4 7h12M4 13h12"/><path class="nav__cross" d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>
+</button>
+</div>
+</nav>
+</header>
+<main>
+<section class="hero">
+<div class="arcs" aria-hidden="true"><i></i><i></i></div>
+<div class="hero__copy">
+<div class="app-id rise"><img src="/assets/img/icon-teach.png" alt="" width="192" height="192">Lumora Teach</div>
+<h1 class="display display--page rise" style="--i: 1">Write it by hand. Let the room follow.</h1>
+<p class="lead rise" style="--i: 2">A free, open-source iPad app for handwritten notes and whiteboards. You write with Apple Pencil, and the room's screen shows a clean copy of the page.</p>
+<div class="btns rise" style="--i: 3">
+<a class="btn btn--primary" href="#try">Try the pen</a>
+<a class="btn btn--ghost" href="#tour">Take the tour <span class="arrow">→</span></a>
+</div>
+<p class="mono rise" style="--i: 4">iPadOS 18 or later · Early build, not in the App Store yet</p>
+</div>
+<div class="hero__shot duo rise" style="--i: 5">
+<figure>
+<div class="ipad"><img src="/assets/img/teach-board.jpg" width="1800" height="1240" alt="Lumora Teach on an iPad. A vine with its branches and fruit is drawn on a blackboard page under the words Abide in me, with the pens above it and the notebook's pages below."></div>
+<figcaption><b>In your hands.</b> The pens, the pages and the controls.</figcaption>
+</figure>
+<figure>
+<div class="tv"><div class="tv__body"><div class="tv__screen"><img src="/assets/img/teach-room-board.jpg" width="1920" height="1080" alt="The room's screen at the same moment: the same drawing filling the screen, with no toolbars"></div></div><div class="tv__stand"></div></div>
+<figcaption><b>On the wall.</b> The page, and nothing else.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="sec sec--tight" aria-label="What Teach promises">
+<div class="wrap strip reveal">
+<div><b>A screen, not a mirror.</b><span>The room gets a picture of its own: the page, drawn to fit. Your tools and messages stay on the iPad.</span></div>
+<div><b>Hold it while you look.</b><span>Freeze the room's screen, find the page you want, then let it catch up.</span></div>
+<div><b>It works alone.</b><span>An iPad and a cable or AirPlay are enough. No account, and no internet.</span></div>
+</div>
+</section>
+
+<section class="sec" id="try">
+<div class="wrap stack" style="gap: 48px">
+<h2 class="h2 reveal">Write here. <span>The room sees it there.</span></h2>
+<div class="card card--col reveal" data-pen='[[0,61,187,65,179,69,168,75,155,80,142,85,129,90,114,94,99,99,87,103,81,106,83,109,93,111,108,113,124,115,138,117,151,120,165,122,177,123,186,124,188],[0,77,151,88,150,103,149,116,148,118,148],[0,156,84,155,93,154,105,152,119,151,133,149,146,148,161,146,175,145,185,145,187,146,172,149,157,156,144,164,134,176,134,187,144,189,156,186,170,179,181,171,190,157,190,146,187],[0,215,126,214,136,212,151,211,164,210,178,211,188,220,188],[0,220,100,221,105],[0,280,139,271,129,261,126,250,133,241,144,236,156,235,169,241,183,250,189,262,184,271,173,275,163,279,151,282,137,285,124,287,107,289,91,290,81,290,79,289,85,288,98,286,113,284,129,282,142,281,157,279,171,279,181,288,189],[0,305,162,317,160,331,157,343,151,342,140,333,130,321,133,311,142,305,155,303,168,306,182,314,192,326,189,339,183,344,181],[0,404,126,403,137,401,151,399,164,398,180,404,189,408,188],[0,408,101,408,105],[0,430,129,429,139,427,153,425,167,423,184,423,187,424,177,426,162,430,149,438,137,446,128,455,126,463,138,463,149,461,164,460,175,467,187],[0,525,133,524,143,523,157,521,171,520,187,520,190,521,179,524,164,529,151,535,138,542,131,551,139,553,153,551,168,550,183,549,190,550,184,553,168,557,154,564,141,572,132,580,134,585,147,583,160,581,174,584,187,587,191],[0,612,157,625,156,639,153,650,145,648,133,638,125,625,130,617,140,612,153,611,166,615,181,623,187,637,183,650,177,652,176],[1,66,232,73,232,80,232,89,232,99,233,109,233,120,233,132,233,144,234,157,234,171,234,184,234,198,234,212,235,226,235,240,235,254,235,268,235,281,235,294,235,307,235,319,235,332,235,345,234,358,234,372,234,386,233,400,233,414,232,428,232,442,231,455,231,469,230,482,229,494,229,506,228,517,228,527,227,537,227,546,227,553,226,560,226]]'>
+<div class="duo duo--even">
+<figure>
+<div class="ipad ipad--demo">
+<div class="pen-bar" role="group" aria-label="Tools">
+<button type="button" data-pen-tool="pen" aria-pressed="true">Pen</button>
+<button type="button" data-pen-tool="marker" aria-pressed="false">Highlighter</button>
+<button type="button" data-pen-tool="point" aria-pressed="false">Point</button>
+<button type="button" data-pen-clear>Clear</button>
+</div>
+<canvas data-pen-page width="1280" height="720" role="img" aria-label="A page to write on with a finger, a pencil or the mouse"></canvas>
+</div>
+<figcaption><b>Your page.</b> Use a finger, a pencil or the mouse.</figcaption>
+</figure>
+<figure>
+<div class="tv tv--sm"><div class="tv__body"><div class="tv__screen"><canvas data-pen-room width="1280" height="720" role="img" aria-label="The room's screen, showing the same page"></canvas></div></div><div class="tv__stand"></div></div>
+<figcaption class="pen-state"><span role="status"><i class="dot dot--live" data-pen-dot></i><span data-pen-status>On screen</span></span><button class="btn btn--ghost btn--sm" type="button" data-pen-hold aria-pressed="false">Hold the screen</button></figcaption>
+</figure>
+</div>
+<p class="mono">A sketch of the idea in your browser, not the app itself. Nothing you write here is sent anywhere.</p>
+</div>
+</div>
+</section>
+
+<section class="sec" id="tour">
+<div class="wrap stack" style="gap: 48px">
+<h2 class="h2 reveal">Everything for the page. <span>Nothing in the way of it.</span></h2>
+<div class="tour reveal" data-tour>
+<div class="tour__tabs" role="tablist" aria-label="Tour of Teach">
+<button class="tab" type="button" role="tab" aria-selected="true"><b><i>01</i>Write</b><span>Pens, a highlighter, a pencil, crayon and watercolour, with an eraser and a lasso. The notebook's pages sit along the bottom, one touch away.</span></button>
+<button class="tab" type="button" role="tab" aria-selected="false"><b><i>02</i>See the room</b><span>A small picture shows exactly what the room sees, and a red dot tells you when the page is on screen.</span></button>
+<button class="tab" type="button" role="tab" aria-selected="false"><b><i>03</i>Clear the desk</b><span>Hide the toolbars and the page has the iPad to itself. The tools come back from one small button.</span></button>
+<button class="tab" type="button" role="tab" aria-selected="false"><b><i>04</i>Start from a template</b><span>Three points, two columns, a timeline or a title. Keep any page of your own as a template too.</span></button>
+</div>
+<div class="tour__stage"><div class="ipad"><div class="shots shots--ipad">
+<img data-shot class="is-on" src="/assets/img/teach-write.jpg" width="1800" height="1240" loading="lazy" alt="A drawing called From death to life, John 5:24, with the row of pens above it and three pages below">
+<img data-shot src="/assets/img/teach-room-preview.jpg" width="1800" height="1240" loading="lazy" alt="The blackboard page, with a small picture of the room's screen in the corner marked On screen">
+<img data-shot src="/assets/img/teach-clear.jpg" width="1800" height="1240" loading="lazy" alt="A page on Romans 8:30 filling the iPad, with the toolbars hidden">
+<img data-shot src="/assets/img/teach-templates.jpg" width="1800" height="1240" loading="lazy" alt="The template picker: Title and Space, Three Points, Two Columns and Timeline">
+</div></div></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap cards">
+<div class="card card--col reveal" data-spot>
+<div class="card__head"><h3 class="h3">Made for the front of the room.</h3><p>Small things that matter when people are watching.</p></div>
+<div class="rows">
+<div><span>Point</span><span>A dot on the room's screen where your finger is</span></div>
+<div><span>Lock</span><span>A stray hand cannot close the notebook</span></div>
+<div><span>Turn the page</span><span>A flick, or a touch on its picture</span></div>
+<div><span>Blackboard</span><span>White ink on a dark page, for a dim room</span></div>
+</div>
+</div>
+<div class="card card--col reveal" data-spot>
+<div class="card__head"><h3 class="h3">The notebook is yours.</h3><p>Each notebook is a folder of ordinary files on your iPad, in a format that is written down for anyone to read.</p></div>
+<div class="rows">
+<div><span>Kept in</span><span>The Files app, on your iPad</span></div>
+<div><span>Hand it out</span><span>Share the notebook as a PDF</span></div>
+<div><span>Templates</span><span>Files too, so a church can share them</span></div>
+<div><span>Account</span><span>None</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap split">
+<div class="split__side reveal"><h2 class="h2">The details.</h2><p>What is in the app today, and what is still to come.</p></div>
+<dl class="spec split__main reveal">
+<div><dt>Runs on</dt><dd>iPad, on iPadOS 18 or later.</dd></div>
+<div><dt>Inks</dt><dd>Pen, monoline, fountain pen, highlighter, pencil, crayon and watercolour, and a reed pen on iPadOS 26 or later.</dd></div>
+<div><dt>Editing</dt><dd>Eraser, lasso, undo and redo, in any colour and three thicknesses.</dd></div>
+<div><dt>Paper</dt><dd>Blank, ruled, grid and dotted, on white or as a blackboard. Pages are widescreen, so they fill the room's screen.</dd></div>
+<div><dt>Pages</dt><dd>Add, duplicate, reorder and delete, from a row of small pictures.</dd></div>
+<div><dt>The room's screen</dt><dd>A second display, by cable or AirPlay. Point, hold, and follow your zoom if you want it to.</dd></div>
+<div><dt>With Present</dt><dd>Messages from the producer, and help with the pages, over the church's own network.</dd></div>
+<div><dt>Still to come</dt><dd>Marking up PDFs, text and pictures on the page, search of handwriting, sound recording, and ink over Present's slides.</dd></div>
+<div><dt>Licence</dt><dd>Apache-2.0.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap stack" style="gap: 40px">
+<h2 class="h2 reveal">Better with Present. <span>And whole without it.</span></h2>
+<div class="cards">
+<a class="card card--link reveal" data-spot href="/present/"><h3><img src="/assets/img/icon-present.png" alt="" width="192" height="192" loading="lazy">A word from the producer</h3><p>Pair the iPad with Lumora Present, and a stage message arrives as a small banner above your page. Touch “Got it” and it folds away. The room never sees it.</p><div class="card__more">Explore Present <span class="arrow">→</span></div></a>
+<a class="card card--link reveal" data-spot href="/present/"><h3><img src="/assets/img/icon-present.png" alt="" width="192" height="192" loading="lazy">Help without climbing the stage</h3><p>The producer can add a page, move one or rub something out from the booth. You see a note of each change with an Undo beside it, and one switch turns the help off.</p><div class="card__more">Explore Present <span class="arrow">→</span></div></a>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap split">
+<h2 class="h2 split__side reveal" style="display: block">Questions.</h2>
+<div class="faq split__main reveal">
+<details><summary>Is it really free?</summary><p>Yes. There is no subscription, no paid tier and no limit on notebooks, and the project is open source under Apache-2.0.</p></details>
+<details><summary>Can I get it now?</summary><p>Not yet. Teach is an early build and is not in the App Store. This page will link to it when it is.</p></details>
+<details><summary>Has it been used on a real iPad?</summary><p>Not yet. So far it runs in the iPad simulator, with a simulated room screen. A real iPad, a real Pencil and a real projector come next.</p></details>
+<details><summary>Do I need Lumora Present?</summary><p>No. Teach needs only the iPad and a way to reach the screen. Present adds messages and help from the producer.</p></details>
+<details><summary>Do I need an Apple Pencil?</summary><p>No. You can switch on drawing with a finger. It is made with the Pencil in mind.</p></details>
+<details><summary>Can the room see my toolbars or messages?</summary><p>No. The room's screen is drawn separately and holds only the page and, when you point, the dot.</p></details>
+<details><summary>Can I bring in a PDF?</summary><p>Not yet. A notebook can be shared as a PDF today, and marking up a PDF is planned.</p></details>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="cta__arcs" aria-hidden="true"><i></i><i></i></div>
+<div class="cta__copy reveal">
+<img src="/assets/img/icon-teach.png" alt="Lumora Teach" width="192" height="192" loading="lazy">
+<h2>Pick up the pencil.</h2>
+<p>Teach is being built in the open. Follow along, or see the apps it works beside.</p>
+<div class="btns"><a class="btn btn--primary" href="https://github.com/lumora-hq">Follow on GitHub</a><a class="btn btn--ghost" href="/#apps">See the other apps <span class="arrow">→</span></a></div>
+<p class="mono">iPadOS 18 or later · Free and open source</p>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap foot__cols">
+<div class="foot__about">
+<a class="brand" href="/"><svg width="22" height="22" viewBox="0 0 96 96" aria-hidden="true"><path d="M19 12H24a5 5 0 0 1 5 5V69H79a5 5 0 0 1 5 5V79a5 5 0 0 1 -5 5H19a5 5 0 0 1 -5 -5V17a5 5 0 0 1 5 -5Z" fill="#f2f3f6"/><path d="M38.21 63H80.79A3 3 0 0 0 83.76 59.581A24.5 24.5 0 0 0 35.24 59.581A3 3 0 0 0 38.21 63Z" fill="url(#sun)"/></svg>Lumora</a>
+<p>Free, open-source software for church services.</p>
+</div>
+<div class="foot__col"><b>Apps</b><a class="lk" href="/present/">Present</a><a class="lk" href="/live/">Live</a><a class="lk" href="/watch/">Watch</a><a class="lk" href="/teach/">Teach</a><a class="lk" href="/download/">Download</a></div>
+<div class="foot__col"><b>Project</b><a class="lk" href="/#free">Why it is free</a><a class="lk" href="https://github.com/lumora-hq">GitHub</a></div>
+<div class="foot__col"><b>Help</b><a class="lk" href="/support.html">Support</a><a class="lk" href="/privacy.html">Privacy</a></div>
+</div>
+<div class="wrap foot__end mono"><span>© 2026 The Lumora Authors</span><span>Apache-2.0</span></div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -290,6 +290,29 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
 .pills span { padding: 4px 11px; border-radius: 999px; background: rgb(255 255 255 / 0.16); color: #fff; }
 .pills span:first-child { background: var(--text); color: var(--canvas); }
 
+/* Teach: the iPad beside the room's screen, and a page to write on */
+.ipad { padding: 10px; border-radius: 22px; background: var(--raised); border: 1px solid rgb(255 255 255 / 0.12); box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.9); }
+.ipad > img { width: 100%; border-radius: 12px; }
+.ipad .shots { box-shadow: none; outline: 0; }
+.shots--ipad { aspect-ratio: 1800 / 1240; }
+.duo { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.duo--even { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+.duo figure { margin: 0; min-width: 0; }
+.duo figcaption { min-height: 36px; margin-top: 16px; font-size: 14.5px; color: var(--text-3); }
+.duo figcaption b { font-weight: 500; color: var(--text); }
+.ipad--demo { box-shadow: none; }
+.ipad canvas, .tv__screen canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.ipad canvas { border-radius: 8px; cursor: crosshair; touch-action: none; }
+.pen-bar { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 10px; }
+.pen-bar button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--text-2); font-size: 14px; cursor: pointer; transition: background var(--fast) var(--ease); }
+.pen-bar button:hover { background: rgb(255 255 255 / 0.06); }
+.pen-bar button[aria-pressed="true"] { background: rgb(173 116 255 / 0.2); color: var(--text); }
+.pen-bar [data-pen-clear] { margin-left: auto; }
+.pen-state { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pen-state > span { display: inline-flex; align-items: center; gap: 8px; }
+.btn--ghost[aria-pressed="true"] { background: rgb(173 116 255 / 0.2); }
+.cards--3 { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+
 /* Questions */
 .faq details { border-top: 1px solid var(--line); }
 .faq details:last-child { border-bottom: 1px solid var(--line); }
@@ -408,7 +431,7 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
 }
 
 /* Phones: the nav is one row, the name, Download and a menu button; the links open below. */
-@media (max-width: 720px) {
+@media (max-width: 820px) {
   .nav { padding: 0 12px; }
   .nav__bar { flex-wrap: wrap; gap: 0 10px; padding: 8px 8px 8px 14px; }
   .nav__end { margin-left: auto; }
@@ -420,11 +443,16 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
   html:not(.js) .nav { position: static; padding-top: 12px; }
 }
 @media (max-width: 900px) {
+  .duo, .duo--even { grid-template-columns: minmax(0, 1fr); }
   .strip > div, .strip > div:first-child, .strip > div:last-child { padding-inline: 0; }
   .strip > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .sec { padding-top: 96px; }
   .card { padding: 28px; }
   .chapter__shot { margin: 0 -80px -80px 0; }
+}
+@media (max-width: 480px) {
+  .pen-bar { gap: 2px; }
+  .pen-bar button { padding: 0 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

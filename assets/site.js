@@ -119,4 +119,74 @@
     }));
     write();
   });
+
+  // Teach: a page to write on, and the room's screen that follows it unless it is held.
+  all('[data-pen]').forEach((root) => {
+    const page = root.querySelector('[data-pen-page]');
+    const room = root.querySelector('[data-pen-room]');
+    const hold = root.querySelector('[data-pen-hold]');
+    const status = root.querySelector('[data-pen-status]');
+    const dot = root.querySelector('[data-pen-dot]');
+    const tools = all('[data-pen-tool]', root);
+    // A stroke is a flat list: 0 for the pen or 1 for the highlighter, then x, y, x, y…
+    let strokes = JSON.parse(root.dataset.pen);
+    let tool = 'pen';
+    let active = null;
+    let point = null;
+    const draw = (canvas) => {
+      const c = canvas.getContext('2d');
+      c.fillStyle = '#fff';
+      c.fillRect(0, 0, 1280, 720);
+      c.lineCap = c.lineJoin = 'round';
+      const ink = (kind) => strokes.filter((s) => s[0] === kind).forEach((s) => {
+        c.strokeStyle = kind ? '#ffd84d' : '#14171f';
+        c.lineWidth = kind ? 34 : 8;
+        c.beginPath();
+        c.moveTo(s[1], s[2]);
+        for (let i = 3; i + 3 < s.length; i += 2) c.quadraticCurveTo(s[i], s[i + 1], (s[i] + s[i + 2]) / 2, (s[i + 1] + s[i + 3]) / 2);
+        c.lineTo(s[s.length - 2], s[s.length - 1]);
+        c.stroke();
+      });
+      ink(1);
+      ink(0);
+      if (point) {
+        c.fillStyle = 'rgb(144 75 228 / 0.85)';
+        c.beginPath();
+        c.arc(point[0], point[1], 16, 0, Math.PI * 2);
+        c.fill();
+      }
+    };
+    const held = () => hold.getAttribute('aria-pressed') === 'true';
+    const paint = () => { draw(page); if (!held()) draw(room); };
+    const at = (e) => {
+      const r = page.getBoundingClientRect();
+      return [Math.round((e.clientX - r.left) * 1280 / r.width), Math.round((e.clientY - r.top) * 720 / r.height)];
+    };
+    page.addEventListener('pointerdown', (e) => {
+      if (e.button || active || point) return;
+      page.setPointerCapture(e.pointerId);
+      if (tool === 'point') point = at(e);
+      else strokes.push(active = [tool === 'marker' ? 1 : 0, ...at(e)]);
+      paint();
+    });
+    page.addEventListener('pointermove', (e) => {
+      if (!page.hasPointerCapture(e.pointerId)) return;
+      if (point) point = at(e);
+      else if (active) active.push(...at(e));
+      paint();
+    });
+    page.addEventListener('lostpointercapture', () => { active = point = null; paint(); });
+    tools.forEach((t) => t.addEventListener('click', () => {
+      tool = t.dataset.penTool;
+      tools.forEach((o) => o.setAttribute('aria-pressed', String(o === t)));
+    }));
+    root.querySelector('[data-pen-clear]').addEventListener('click', () => { strokes = []; paint(); });
+    hold.addEventListener('click', () => {
+      hold.setAttribute('aria-pressed', String(!held()));
+      status.textContent = held() ? 'Held. The room waits.' : 'On screen';
+      dot.classList.toggle('dot--live', !held());
+      paint();
+    });
+    paint();
+  });
 })();
