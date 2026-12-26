@@ -19,6 +19,7 @@
   --focus: #ad74ff;
   --live: #fb594d;        /* live, and nothing else */
   --live-text: #ff8577;
+  --held: #edbb64;        /* Teach: the room is held, and nothing else */
   --next: #54d8f4;        /* next and preview, and nothing else */
   --ok: #55c975;
   --sans: system-ui, -apple-system, "Segoe UI Variable", "Segoe UI", Roboto, sans-serif;
@@ -300,17 +301,41 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
 .duo figure { margin: 0; min-width: 0; }
 .duo figcaption { min-height: 36px; margin-top: 16px; font-size: 14.5px; color: var(--text-3); }
 .duo figcaption b { font-weight: 500; color: var(--text); }
-.ipad--demo { box-shadow: none; }
+.ipad--demo { box-shadow: none; container-type: inline-size; }
 .ipad canvas, .tv__screen canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
-.ipad canvas { border-radius: 8px; cursor: crosshair; touch-action: none; -webkit-user-select: none; user-select: none; }
-.pen-bar { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 10px; }
-.pen-bar button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--text-2); font-size: 14px; cursor: pointer; transition: background var(--fast) var(--ease); }
-.pen-bar button:hover { background: rgb(255 255 255 / 0.06); }
-.pen-bar button[aria-pressed="true"] { background: rgb(173 116 255 / 0.2); color: var(--text); }
-.pen-bar [data-pen-clear] { margin-left: auto; }
-.pen-state { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.pen-state > span { display: inline-flex; align-items: center; gap: 8px; }
-.btn--ghost[data-held="true"] { background: rgb(173 116 255 / 0.2); }
+.ipad canvas { border-radius: 6px; outline: 3px solid var(--live); cursor: crosshair; touch-action: none; -webkit-user-select: none; user-select: none; }
+[data-pen][data-held="true"] .ipad canvas { outline: 4px solid var(--held); }
+.pen-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 13px; }
+.pen-tools { display: flex; gap: 2px; padding: 4px; border-radius: 15px; background: var(--overlay); }
+.pen-tools button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 62px; min-height: 46px; padding: 0; border: 0; border-radius: 11px; background: transparent; color: var(--text-2); font-size: 11px; font-weight: 500; line-height: 1.3; cursor: pointer; transition: background var(--fast) var(--ease); }
+.pen-tools svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pen-tools button:hover { background: rgb(255 255 255 / 0.06); }
+.pen-tools button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.pen-room { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #400d09; color: #ffcdc6; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.pen-room i { width: 10px; height: 10px; border-radius: 50%; background: var(--live); }
+.pen-room[data-held="true"] { background: var(--held); color: #030408; }
+.pen-room[data-held="true"] i { width: 11px; height: 12px; border: solid #030408; border-width: 0 3.5px; border-radius: 0; background: none; }
+/* Teach, held both ways. The two are as tall as each other: 1800 by 1240, and 1240 by 1800. */
+.either { display: grid; grid-template-columns: minmax(0, 2.107fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+.either figure { margin: 0; min-width: 0; }
+.either figcaption { margin-top: 16px; font-size: 14.5px; color: var(--text-3); }
+.either figcaption b { font-weight: 500; color: var(--text); }
+.lead--left { margin: 0; max-width: 640px; text-align: left; }
+.opens { position: relative; border-radius: 12px; overflow: hidden; }
+.opens img { width: 100%; }
+.opens img + img { position: absolute; inset: 0; height: 100%; }
+.is-armed.opens img + img { opacity: 0; transform: scale(0.97); }
+.is-seen.opens img + img { opacity: 1; transform: none; transition: opacity 600ms var(--ease) 1200ms, transform 900ms var(--ease) 1200ms; }
+.tv--follows .tv__screen img { animation: tune 900ms var(--ease) 900ms both; }
+@keyframes tune { from { opacity: 0; } }
+.pen-room i { animation: watching 2.4s var(--ease) 3; }
+.pen-room[data-held="true"] i { animation: none; }
+@keyframes watching { from { box-shadow: 0 0 0 0 rgb(251 89 77 / 0.6); } 70%, to { box-shadow: 0 0 0 9px rgb(251 89 77 / 0); } }
+/* As in the app, a narrow bar says less: first the room's button, then the tools' names. */
+@container (max-width: 540px) { .pen-room__more { display: none; } }
+@container (max-width: 420px) { .pen-tools button { width: 44px; min-height: 44px; font-size: 0; gap: 0; } .pen-tools svg { width: 20px; height: 20px; } .pen-room { padding: 0 13px; } }
+@container (max-width: 290px) { .pen-bar { gap: 6px; } .pen-tools { gap: 0; } .pen-tools button { width: 40px; } .pen-room { padding: 0 11px; gap: 6px; } }
+@container (max-width: 256px) { .pen-tools button { width: 34px; } .pen-room { padding: 0 8px; } }
 .cards--3 { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
 
 .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
@@ -451,6 +476,7 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
 }
 @media (max-width: 900px) {
   .duo, .duo--even { grid-template-columns: minmax(0, 1fr); }
+  .either { gap: 20px; }
   .strip > div, .strip > div:first-child, .strip > div:last-child { padding-inline: 0; }
   .strip > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .sec { padding-top: 96px; }
@@ -458,8 +484,9 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
   .chapter__shot { margin: 0 -80px -80px 0; }
 }
 @media (max-width: 480px) {
-  .pen-bar { gap: 2px; }
-  .pen-bar button { padding: 0 8px; }
+  .either { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .either figure:last-child { width: 68%; justify-self: center; }
+  .card[data-pen] { padding: 24px 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

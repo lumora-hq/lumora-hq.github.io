@@ -38,4 +38,4 @@ python3 -m http.server 5320
 
 ## Where the pictures come from
 
-The app screenshots are cropped from `docs/app-store-screenshots/` in the Present and Live repositories, and the TV screenshots are `docs/screenshots/` in the Watch repository. The Teach pictures are the app in the iPad simulator with a sample notebook, and the output of its simulated room screen. The church stills are frames of Lumora Live's sample footage, all public domain or CC0; their sources are listed in Live's `SOURCES.md`.
+The app screenshots are cropped from `docs/app-store-screenshots/` in the Present and Live repositories, and the TV screenshots are `docs/screenshots/` in the Watch repository. The Teach pictures are the app in the iPad simulator with sample notebooks, upright and on its side, and the output of its simulated room screen; the lighthouse in them is a frame of Watch's sample footage, CC0. The church stills are frames of Lumora Live's sample footage, all public domain or CC0; their sources are listed in Live's `SOURCES.md`.
