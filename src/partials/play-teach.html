@@ -1,0 +1,23 @@
+<!-- The simulation of Teach. [[name]] is filled from view() in assets/play.js, which also reads data-if, data-each and data-on-*. What follows the rail mark goes beside the app. -->
+<section class="play-win play-pad" aria-label="Lumora Teach on an iPad">
+<div class="play-pad__bar">
+<div class="play-pad__side"><div class="play-pad__name"><b>Sunday message</b><span class="play-lab">Page [[pageNo]] of 3</span></div>
+<button class="play-btn play-btn--quiet" type="button" aria-label="Undo" data-on-click="undo" style="padding: 0 13px; margin-left: 8px"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a5.5 5.5 0 0 1 0 11h-3"/></svg></button></div>
+<div class="play-tools" role="group" aria-label="Tools">
+<button class="play-tool" type="button" aria-pressed="[[tool.pen]]" data-at="pen" data-on-click="pick.pen"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16.6 4a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/></svg>Pen</button>
+<button class="play-tool" type="button" aria-pressed="[[tool.marker]]" data-at="marker" data-on-click="pick.marker"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l7-7 4 4-7 7H9zM9 13l-3 3 2 2 3-3M4 21h9"/></svg>Highlight</button>
+<button class="play-tool" type="button" aria-pressed="[[tool.erase]]" data-at="erase" data-on-click="pick.erase"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 20 3.8 15.3a1.6 1.6 0 0 1 0-2.3l9-9a1.6 1.6 0 0 1 2.3 0l5.2 5.2a1.6 1.6 0 0 1 0 2.3L12 20zM8.5 8.5l7 7"/></svg>Erase</button>
+<button class="play-tool" type="button" aria-pressed="[[tool.point]]" data-at="point" data-on-click="pick.point"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>Point</button>
+</div>
+<div class="play-inks" role="group" aria-label="Ink">
+<template data-each="inks" data-as="k"><button class="play-ink" type="button" aria-label="[[k.name]]" aria-pressed="[[k.on]]" data-at="ink:[[k.no]]" data-on-click="k.pick"><i style="background: [[k.hex]]"></i></button></template>
+</div>
+<div class="play-pad__side play-pad__side--end"><button class="[[roomCls]]" type="button" data-at="hold" data-on-click="hold"><i aria-hidden="true"></i>[[roomText]]<span class="play-room__more">[[roomMore]]</span></button></div>
+</div>
+<div class="[[sheetCls]]"><template data-if="slip"><div class="play-slip"><div><small>From the booth, only to you</small>[[slip]]</div><button class="play-btn" type="button" data-at="seen" data-on-click="seen">Got it</button></div></template><canvas data-paint="page" width="1280" height="720" role="img" aria-label="The page. Draw on it with a finger, a pencil or the mouse." data-on-pointerdown="down" data-on-pointermove="move" data-on-pointerup="up" data-on-pointercancel="up" data-on-pointerleave="leave"></canvas></div>
+<div class="play-pages" role="group" aria-label="Pages">
+<template data-each="pages" data-as="p"><button class="play-page" type="button" aria-label="[[p.name]]" aria-pressed="[[p.on]]" data-at="[[p.paint]]" data-on-click="p.pick"><canvas data-paint="[[p.paint]]" width="240" height="135"></canvas></button></template>
+</div>
+</section>
+<!-- rail -->
+<figure class="play-out" data-out="room"><div class="play-out__pic"><canvas data-paint="room" width="640" height="360" role="img" aria-label="The room"></canvas></div><figcaption><b>The room</b> <span>[[roomNow]]</span></figcaption></figure>

@@ -15,7 +15,8 @@
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="/assets/site.css?v=c636c7103e">
+<link rel="stylesheet" href="/assets/site.css?v=43bb151650">
+<link rel="stylesheet" href="/assets/play.css?v=f31a63054c">
 </head>
 <body>
 <!-- Built by tools/build.mjs from src/pages/present.html. Edit that file, then run: node tools/build.mjs -->
@@ -72,6 +73,59 @@ Lumora</a>
 <div><b>Live and next, never in doubt.</b><span>Live wears a solid red ring. Next wears a dashed one. Nobody has to guess.</span></div>
 <div><b>The room's screens carry on.</b><span>The output runs as its own process. If the app restarts mid-service, the screens stay up.</span></div>
 <div><b>It works offline, always.</b><span>Songs, Bibles, media and the plan live on your Mac. Nothing waits on a server.</span></div>
+</div>
+</section>
+
+<section class="sec" id="playground">
+<div class="wrap stack" style="gap: 48px">
+<h2 class="h2 reveal">Watch it run a service. <span>Then take the next slide yourself.</span></h2>
+<div class="play play--present" data-play="present">
+<p class="body play-wait">The simulation could not start here. The pictures on this page show the app itself.</p>
+<template>
+<div class="play-main" data-main tabindex="-1">
+<!-- The simulation of Present. [[name]] is filled from view() in assets/play.js, which also reads data-if, data-each and data-on-*. What follows the rail mark goes beside the app. -->
+<section class="play-win" aria-label="Lumora Present on a Mac">
+<div class="play-win__bar"><span class="play-lights" aria-hidden="true"><i></i><i></i><i></i></span><b>Sunday morning</b><span class="play-lab">Slide [[liveNo]] of [[slideCount]]</span><span class="play-grow"></span>
+<div class="play-find"><input type="text" data-at="find" aria-label="Find a song or passage" placeholder="Find a song or passage" value="[[query]]" data-on-input="search">
+<template data-if="query"><div class="play-found">
+<template data-each="found" data-as="f"><button type="button" data-at="found" data-on-click="f.add">[[f.name]]<small>[[f.first]]</small></button></template>
+<template data-if="nothing"><p>Not in this sample library. Try Psalm 23, John 3:16 or Holy, Holy, Holy.</p></template>
+</div></template>
+</div></div>
+<div class="play-present">
+<div class="play-deck">
+<template data-each="slides" data-as="s">
+<button class="[[s.cls]]" type="button" aria-label="[[s.label]]" data-at="[[s.paint]]" data-on-click="s.take"><span class="play-sl__pic"><canvas data-paint="[[s.paint]]" width="400" height="225"></canvas></span><span class="play-sl__cap"><span>[[s.name]]</span><template data-if="s.live"><span class="play-pill play-pill--live">LIVE</span></template><template data-if="s.next"><span class="play-pill play-pill--next">NEXT</span></template></span></button>
+</template>
+</div>
+<div class="play-side">
+<div class="play-side__next"><div style="display: flex; align-items: center; gap: 10px; min-height: 32px"><span class="play-pill play-pill--next">NEXT</span><span class="play-lab">[[nextName]]</span></div><div class="play-side__pic"><canvas data-paint="next" width="480" height="270" role="img" aria-label="The next slide"></canvas></div></div>
+<button class="play-btn play-btn--go" type="button" data-at="next" data-on-click="next" disabled="[[atEnd]]">Next slide <span class="play-key">→</span></button>
+<div class="play-pair"><button class="play-btn" type="button" aria-pressed="[[black]]" data-at="black" data-on-click="toggleBlack">Black <span class="play-key">B</span></button><button class="play-btn" type="button" aria-pressed="[[clear]]" data-at="clear" data-on-click="toggleClear">Clear <span class="play-key">C</span></button></div>
+<div class="play-sep"></div>
+<span class="play-lab">Look of the slides</span>
+<div class="play-looks"><template data-each="looks" data-as="l"><button class="play-look" type="button" aria-label="[[l.name]]" aria-pressed="[[l.on]]" data-at="look:[[l.id]]" data-on-click="l.pick" style="background: [[l.css]]"></button></template></div>
+<div class="play-sep"></div>
+<span class="play-lab">Tell the speaker, privately</span>
+<button class="play-btn" type="button" data-at="tell" data-on-click="tell.five">5 minutes left</button>
+<button class="play-btn" type="button" data-on-click="tell.band">The band is ready</button>
+</div>
+</div>
+</section>
+</div>
+<div class="play-rail">
+<figure class="play-out" data-out="room"><div class="play-out__pic"><canvas data-paint="room" width="640" height="360" role="img" aria-label="The room"></canvas></div><figcaption><b>The room</b> <span>[[roomNow]]</span></figcaption></figure>
+<div class="play-ipad"><b>The speaker’s iPad</b><span class="[[ipadCls]]">[[ipadSays]]</span></div>
+<div class="play-now"><button class="btn btn--ghost btn--md" type="button" data-on-click="toggle"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="[[playIcon]]"/></svg>[[playWord]]</button><p>[[playSays]]</p></div>
+<p class="play-about"><b>[[about]]</b> [[aboutSays]]</p>
+<ol class="play-steps" aria-label="What it shows">
+<template data-each="steps" data-as="s"><li><button class="[[s.cls]]" type="button" aria-current="[[s.now]]" data-on-click="s.go"><b>[[s.name]]</b><span>[[s.says]]</span><i aria-hidden="true"><i data-bar="[[s.no]]"></i></i></button></li></template>
+</ol>
+</div>
+<svg class="play-cursor" data-cursor viewBox="0 0 28 28" aria-hidden="true"><path class="play-cursor__arrow" d="M5 3v18.5l5-4.6 3.3 7.3 3.4-1.5-3.3-7.1h6.8z"/><circle class="play-cursor__touch" cx="14" cy="14" r="11"/><path class="play-cursor__pencil" d="M2 26l2.4-7.4L19.6 3.4a2.4 2.4 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4L9.4 23.6z"/></svg>
+</template>
+</div>
+<p class="play-small">A small simulation of the app in your browser, not the app itself. Nothing you write or type here is sent anywhere.</p>
 </div>
 </section>
 
@@ -186,6 +240,7 @@ Lumora</a>
 </div>
 <div class="wrap foot__end mono"><span>© 2026 The Lumora Authors</span><span>Apache-2.0</span></div>
 </footer>
-<script src="/assets/site.js?v=d67ecbb060" defer></script>
+<script src="/assets/site.js?v=b0ceddc8ae" defer></script>
+<script src="/assets/play.js?v=6f0bdc0c0d" defer></script>
 </body>
 </html>

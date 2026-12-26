@@ -1,0 +1,28 @@
+<!-- The simulation of Live. [[name]] is filled from view() in assets/play.js, which also reads data-if, data-each and data-on-*. What follows the rail mark goes beside the app. -->
+<div hidden>
+<img data-cam="wide" src="/assets/img/cam-wide.jpg" alt="" data-on-load="repaint">
+<img data-cam="keys" src="/assets/img/cam-keys.jpg" alt="" data-on-load="repaint">
+<img data-cam="roam" src="/assets/img/cam-roam.jpg" alt="" data-on-load="repaint">
+<img data-cam="pulpit" src="/assets/img/cam-pulpit.jpg" alt="" data-on-load="repaint">
+</div>
+<section class="play-win" aria-label="Lumora Live on a Mac">
+<div class="play-win__bar"><span class="play-lights" aria-hidden="true"><i></i><i></i><i></i></span><b>Sunday morning</b><span class="[[airCls]]">[[airText]]</span><span class="play-grow"></span><button class="play-btn" type="button" style="min-height: 40px" data-at="air" data-on-click="toggleAir">[[airDo]]</button></div>
+<div class="play-desk">
+<div class="play-buses">
+<div class="play-bus--prev"><div class="play-bus__cap"><span class="play-pill play-pill--next">PREVIEW</span>[[prevName]]</div><div class="play-bus__pic"><canvas data-paint="prev" width="800" height="450" role="img" aria-label="Preview"></canvas></div></div>
+<div class="play-take"><button class="play-btn play-btn--go" type="button" data-at="take" data-on-click="take"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Take</button><button class="play-btn" type="button" data-at="cut" data-on-click="cut"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8 8l12 9M8 16 20 7"/></svg>Cut</button><button class="play-btn" type="button" aria-pressed="[[progBlack]]" data-on-click="toggleProgBlack"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10 6.2A9 9 0 0 1 21 12a12 12 0 0 1-2.4 3.2M6.2 7.8A12 12 0 0 0 3 12a9.4 9.4 0 0 0 12.4 5.2"/></svg>Black</button></div>
+<div class="play-bus--prog"><div class="play-bus__cap"><span class="play-pill play-pill--live">PROGRAM</span>[[progName]]</div><div class="play-bus__pic"><canvas data-paint="prog" width="800" height="450" role="img" aria-label="Program, what goes out"></canvas></div></div>
+</div>
+<div class="play-scenes" role="group" aria-label="Scenes. Press one to put it in preview.">
+<template data-each="scenes" data-as="s"><button class="[[s.cls]]" type="button" data-at="[[s.paint]]" data-on-click="s.arm"><span class="play-sl__pic"><canvas data-paint="[[s.paint]]" width="320" height="180"></canvas></span><span class="play-sl__cap"><span>[[s.name]]</span><span class="play-key" aria-hidden="true">[[s.no]]</span></span></button></template>
+</div>
+<div class="play-lower">
+<div class="play-mix">
+<template data-each="channels" data-as="c"><div class="play-ch"><b>[[c.name]]</b><span class="play-ch__meter" aria-hidden="true"><i data-meter="[[c.id]]"></i></span><input type="range" data-at="fader:[[c.id]]" min="0" max="100" value="[[c.level]]" aria-label="[[c.fader]]" data-on-input="c.set"><button class="play-btn" type="button" aria-pressed="[[c.muted]]" data-at="mute:[[c.id]]" data-on-click="c.mute">[[c.word]]</button></div></template>
+</div>
+<div class="play-extras"><span class="play-lab">Over the picture</span><button class="play-btn" type="button" aria-pressed="[[nameUp]]" data-at="name" data-on-click="toggleName">Speaker’s name</button><button class="play-btn" type="button" aria-pressed="[[bugUp]]" data-on-click="toggleBug">Church logo</button></div>
+</div>
+</div>
+</section>
+<!-- rail -->
+<figure class="play-out" data-out="home"><div class="play-out__pic"><canvas data-paint="home" width="640" height="360" role="img" aria-label="At home"></canvas></div><figcaption><b>At home</b> <span>[[homeNow]]</span></figcaption></figure>

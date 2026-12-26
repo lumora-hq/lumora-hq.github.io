@@ -1,0 +1,43 @@
+<!-- The simulation of Watch. [[name]] is filled from view() in assets/play.js, which also reads data-if, data-each and data-on-*. What follows the rail mark goes beside the app. -->
+<div hidden>
+<img data-cam="wide" src="/assets/img/cam-wide.jpg" alt="" data-on-load="repaint">
+<img data-cam="keys" src="/assets/img/cam-keys.jpg" alt="" data-on-load="repaint">
+<img data-cam="roam" src="/assets/img/cam-roam.jpg" alt="" data-on-load="repaint">
+<img data-cam="pulpit" src="/assets/img/cam-pulpit.jpg" alt="" data-on-load="repaint">
+</div>
+<section class="play-home" aria-label="Lumora Watch on a TV">
+<div class="play-screen"><div class="play-set"><div class="play-tv">
+<template data-if="tv.home">
+<canvas data-paint="hero" width="1280" height="720" aria-hidden="true"></canvas>
+<div class="play-tv__ui">
+<div class="play-tv__church"><i>[[church.initial]]</i>[[church.name]]</div>
+<div class="play-tv__hero">
+<div class="play-tv__now"><span class="[[airTvCls]]">[[airTvText]]</span>[[tvNow]]</div>
+<div class="play-tv__title">Abide in Me</div>
+<div class="play-tv__by">Dana Okafor · John 15:1–8</div>
+<button class="[[tv.watchCls]]" type="button" data-on-click="tv.watch"><svg viewBox="0 0 12 12" style="width: 1.6cqw; min-width: 10px" aria-hidden="true"><path d="M2 1v10l9-5z" fill="currentColor"/></svg>[[tv.watchText]]</button>
+</div>
+<div class="play-tv__row"><template data-each="posters" data-as="p"><button class="[[p.cls]]" type="button" aria-label="[[p.name]]" data-on-click="p.open"><span><canvas data-paint="[[p.paint]]" width="400" height="225"></canvas></span><small>[[p.left]]</small></button></template></div>
+</div>
+</template>
+<template data-if="tv.live">
+<canvas data-paint="home" width="1280" height="720" role="img" aria-label="The live service"></canvas>
+<template data-if="tv.info"><div class="play-bar"><span class="[[airTvCls]]" style="margin-bottom: 0.8cqw">[[airTvText]]</span><div>Abide in Me</div><small>[[church.name]] · [[soundText]]</small></div></template>
+</template>
+<template data-if="tv.msg">
+<canvas data-paint="msg" width="1280" height="720" role="img" aria-label="A message from the library"></canvas>
+<div class="play-bar"><div>[[tv.name]]</div><small>[[tv.at]]</small><div class="play-bar__line"><i style="width: [[tv.pct]]"></i></div></div>
+</template>
+</div></div><div class="play-set__stand"></div></div>
+<div class="play-yours">
+<label class="play-field"><span class="play-lab">Your church’s name</span><input type="text" data-at="church" maxlength="28" value="[[church.typed]]" placeholder="Harbor Light" data-on-input="church.write"></label>
+<div><span class="play-lab">Its colour</span><div class="play-sws"><template data-each="colours" data-as="c"><button class="play-sw" type="button" aria-label="[[c.name]]" aria-pressed="[[c.on]]" data-at="colour:[[c.no]]" data-on-click="c.pick"><i style="background: [[c.hex]]"></i></button></template></div></div>
+<p class="play-lab" style="flex: 1 1 240px; padding: 0 0 10px">The TV app is your church’s own. Lumora is a small credit in it.</p>
+</div>
+</section>
+<!-- rail -->
+<div class="play-remote" role="group" aria-label="The TV’s remote">
+<div class="play-dpad"><button class="play-d-up" type="button" aria-label="Up" data-at="up" data-on-click="press.up"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button class="play-d-left" type="button" aria-label="Left" data-at="left" data-on-click="press.left"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="play-d-ok" type="button" data-at="ok" data-on-click="press.ok">OK</button><button class="play-d-right" type="button" aria-label="Right" data-at="right" data-on-click="press.right"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="play-d-down" type="button" aria-label="Down" data-at="down" data-on-click="press.down"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+<button class="play-btn" type="button" data-at="back" data-on-click="press.back" style="border-radius: 999px">Back</button>
+<span class="play-lab" style="text-align: center">Or use your arrow keys</span>
+</div>

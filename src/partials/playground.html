@@ -1,0 +1,18 @@
+<div class="play play--{{play}}" data-play="{{play}}">
+<p class="body play-wait">The simulation could not start here. The pictures on this page show the app itself.</p>
+<template>
+<div class="play-main" data-main tabindex="-1">
+{{play_app}}
+</div>
+<div class="play-rail">
+{{play_rail}}
+<div class="play-now"><button class="btn btn--ghost btn--md" type="button" data-on-click="toggle"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="[[playIcon]]"/></svg>[[playWord]]</button><p>[[playSays]]</p></div>
+<p class="play-about"><b>[[about]]</b> [[aboutSays]]</p>
+<ol class="play-steps" aria-label="What it shows">
+<template data-each="steps" data-as="s"><li><button class="[[s.cls]]" type="button" aria-current="[[s.now]]" data-on-click="s.go"><b>[[s.name]]</b><span>[[s.says]]</span><i aria-hidden="true"><i data-bar="[[s.no]]"></i></i></button></li></template>
+</ol>
+</div>
+<svg class="play-cursor" data-cursor viewBox="0 0 28 28" aria-hidden="true"><path class="play-cursor__arrow" d="M5 3v18.5l5-4.6 3.3 7.3 3.4-1.5-3.3-7.1h6.8z"/><circle class="play-cursor__touch" cx="14" cy="14" r="11"/><path class="play-cursor__pencil" d="M2 26l2.4-7.4L19.6 3.4a2.4 2.4 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4L9.4 23.6z"/></svg>
+</template>
+</div>
+<p class="play-small">A small simulation of the app in your browser, not the app itself.{{play_note}} Nothing you write or type here is sent anywhere.</p>

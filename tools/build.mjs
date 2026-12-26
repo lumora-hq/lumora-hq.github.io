@@ -29,11 +29,21 @@ for (const file of fs.readdirSync(path.join(root, 'src/pages')).filter((f) => f.
     if (!(key in values)) throw new Error(`${file}: nothing is called {{${key}}}`);
     return values[key];
   });
+  // "play" in a page's first line names the app whose simulation {{playground}} puts on it.
+  if (page.play) {
+    page.styles = ['assets/play.css'];
+    page.scripts = [...(page.play === 'teach' ? ['assets/play-vine.js'] : []), 'assets/play.js'];
+    const [app, rail] = partial[`play-${page.play}`].split('<!-- rail -->');
+    Object.assign(values, { play_app: app.trim(), play_rail: rail.trim(), play_note: page.play === 'teach' || page.play === 'present' ? '' : ' The cameras are still pictures, and there is no sound.' });
+    values.playground = fill(partial.playground);
+  }
+  const styles = (page.styles || []).map((p) => `\n<link rel="stylesheet" href="${versioned(p)}">`).join('');
+  const scripts = (page.scripts || []).map((p) => `\n<script src="${versioned(p)}" defer></script>`).join('');
   const nav = partial.nav.replace(new RegExp(`data-nav="${page.nav}"`), `data-nav="${page.nav}" aria-current="page"`);
   const html = fill(`<!doctype html>
 <html lang="en">
 <head>
-${partial.head}
+${partial.head}${styles}
 </head>
 <body>
 <!-- Built by tools/build.mjs from src/pages/${file}. Edit that file, then run: node tools/build.mjs -->
@@ -42,7 +52,7 @@ ${nav}
 ${source.slice(front[0].length).trim()}
 </main>
 ${partial.footer}
-<script src="{{js}}" defer></script>
+<script src="{{js}}" defer></script>${scripts}
 </body>
 </html>
 `);

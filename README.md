@@ -2,15 +2,18 @@
 
 The site at <https://lumorahq.xyz/>: the home page, a page each for Lumora Present, Lumora Live, Lumora Watch and Lumora Teach, Download, and the Privacy and Support pages the App Store listings point to.
 
-It is plain HTML, one stylesheet and one small script. Nothing is loaded from another site: no fonts, analytics or trackers.
+It is plain HTML, one stylesheet and one small script, and one more of each on the four app pages for their simulations. Nothing is loaded from another site: no fonts, analytics or trackers.
 
 | Path | What is there |
 |---|---|
-| `src/pages/` | One file per page. Its first line is a comment holding the page's `out` path, `title` and `description`. |
+| `src/pages/` | One file per page. Its first line is a comment holding the page's `out` path, `title` and `description`. `"play": "teach"` (or `present`, `live`, `watch`) names the simulation that `{{playground}}` puts on the page. |
 | `src/partials/` | The head, nav and footer every page shares, and `stores.html`, the App Store and Google Play buttons on the Teach page. They are plain labels until Teach is in a store: then put a link to the store inside each one. |
 | `src/site.json` | The links the pages use (GitHub, issues) and the copyright year. |
 | `assets/site.css` | The stylesheet. Colours, radii and timings follow [lumora-hq/design](https://github.com/lumora-hq/design). |
 | `assets/site.js` | The tours, the demos and the pointer light on cards. |
+| `src/partials/playground.html`, `play-*.html` | The simulations on the four app pages: the frame they share, and one app each. |
+| `assets/play.css`, `assets/play.js` | How the simulations look and work. What each one shows, step by step, is the `SHOWS` list in the script. |
+| `assets/play-vine.js` | The strokes of the vine in Teach's simulation. |
 | `assets/img/` | Real screenshots of the apps and the sample footage's stills. |
 | `tools/build.mjs` | Puts each page together and writes it at the repository root. |
 
@@ -22,7 +25,7 @@ Edit the file in `src/pages/` (never the built `.html` at the root), then build:
 node tools/build.mjs
 ```
 
-Build after changing `assets/site.css` or `assets/site.js` too: their addresses in the pages carry a hash of their contents, so that nobody sees a new page with an old stylesheet.
+Build after changing a stylesheet or a script in `assets/` too: their addresses in the pages carry a hash of their contents, so that nobody sees a new page with an old stylesheet.
 
 `node tools/build.mjs --check` fails if a built page is out of date. To look at the site, serve the folder and open <http://localhost:5320/>:
 
