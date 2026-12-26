@@ -7,7 +7,7 @@ It is plain HTML, one stylesheet and one small script. Nothing is loaded from an
 | Path | What is there |
 |---|---|
 | `src/pages/` | One file per page. Its first line is a comment holding the page's `out` path, `title` and `description`. |
-| `src/partials/` | The head, nav and footer every page shares. |
+| `src/partials/` | The head, nav and footer every page shares, and `stores.html`, the App Store and Google Play buttons on the Teach page. They are plain labels until Teach is in a store: then put a link to the store inside each one. |
 | `src/site.json` | The links the pages use (GitHub, issues) and the copyright year. |
 | `assets/site.css` | The stylesheet. Colours, radii and timings follow [lumora-hq/design](https://github.com/lumora-hq/design). |
 | `assets/site.js` | The tours, the demos and the pointer light on cards. |

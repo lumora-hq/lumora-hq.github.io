@@ -313,6 +313,13 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
 .btn--ghost[data-held="true"] { background: rgb(173 116 255 / 0.2); }
 .cards--3 { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
 
+.stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.store { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 20px 8px 16px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--sunken); text-align: left; }
+.store svg { flex: none; }
+.store span { display: flex; flex-direction: column; line-height: 1.2; }
+.store small { font-size: 12px; color: var(--text-3); }
+.store b { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+
 /* Questions */
 .faq details { border-top: 1px solid var(--line); }
 .faq details:last-child { border-bottom: 1px solid var(--line); }

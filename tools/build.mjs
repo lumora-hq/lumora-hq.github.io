@@ -24,7 +24,7 @@ for (const file of fs.readdirSync(path.join(root, 'src/pages')).filter((f) => f.
   const front = source.match(/^<!--\s*(\{[\s\S]*?\})\s*-->\n?/);
   if (!front) throw new Error(`${file}: the first line must be a comment holding the page's JSON (out, title, description)`);
   const page = { nav: '', favicon: '/assets/favicon.svg', ...JSON.parse(front[1]) };
-  const values = { ...site, ...page, canonical: site.url + '/' + page.out.replace(/index\.html$/, '') };
+  const values = { ...site, stores: partial.stores, ...page, canonical: site.url + '/' + page.out.replace(/index\.html$/, '') };
   const fill = (text) => text.replace(/\{\{\s*([\w]+)\s*\}\}/g, (m, key) => {
     if (!(key in values)) throw new Error(`${file}: nothing is called {{${key}}}`);
     return values[key];
