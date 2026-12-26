@@ -135,6 +135,11 @@
       el.classList.add('is-armed');
       once(el, () => el.classList.add('is-seen'));
     });
+    // A tour whose first picture is a moment holds it until someone is looking.
+    all('[data-tour]').filter((tour) => tour.querySelector('.moment')).forEach((tour) => {
+      tour.classList.add('is-waiting');
+      once(tour.querySelector('.shots'), () => tour.classList.remove('is-waiting'), 0.6);
+    });
   }
 
   // Teach: a page to write on, and the room's screen beside it. The drawing on it is made

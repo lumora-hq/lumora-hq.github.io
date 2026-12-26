@@ -227,6 +227,13 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
 .tv .shots { aspect-ratio: auto; position: absolute; inset: 0; border-radius: 0; outline: 0; box-shadow: none; }
 .shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; opacity: 0; transition: opacity var(--slow) var(--ease); }
 .shots img.is-on { opacity: 1; }
+/* A picture of something happening: how the page was lies over how it became, and fades. */
+.moment { position: absolute; inset: 0; opacity: 0; transition: opacity var(--slow) var(--ease); }
+.moment.is-on, .moment img { opacity: 1; }
+.moment .moment__before { opacity: 0; }
+.moment.is-on .moment__before { animation: before 500ms var(--ease) 1100ms backwards; }
+.is-waiting .moment.is-on .moment__before { animation: none; opacity: 1; }
+@keyframes before { from { opacity: 1; } }
 
 /* Demos: a take moves live and next along */
 .slides { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
@@ -301,6 +308,9 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
 .duo figure { margin: 0; min-width: 0; }
 .duo figcaption { min-height: 36px; margin-top: 16px; font-size: 14.5px; color: var(--text-3); }
 .duo figcaption b { font-weight: 500; color: var(--text); }
+.duo.booth { align-items: end; }
+.aside { margin: 0; max-width: 760px; font-size: 15px; line-height: 1.55; color: var(--text-3); }
+.aside a { color: var(--text); }
 .ipad--demo { box-shadow: none; container-type: inline-size; }
 .ipad canvas, .tv__screen canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .ipad canvas { border-radius: 6px; outline: 3px solid var(--live); cursor: crosshair; touch-action: none; -webkit-user-select: none; user-select: none; }
