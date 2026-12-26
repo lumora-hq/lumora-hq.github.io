@@ -2,6 +2,7 @@
 // wrapped in the shared head, nav and footer from src/partials.
 //   node tools/build.mjs          write the pages
 //   node tools/build.mjs --check  fail if a written page is stale; write nothing
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +11,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const site = JSON.parse(read('src/site.json'));
 const partial = Object.fromEntries(fs.readdirSync(path.join(root, 'src/partials')).map((f) => [path.basename(f, '.html'), read(`src/partials/${f}`).trim()]));
+// The stylesheet's and the script's addresses carry a hash of what is in them. Browsers keep
+// both for a while, and without this a page that has changed could be shown with old ones.
+const versioned = (p) => `/${p}?v=${crypto.createHash('sha256').update(read(p)).digest('hex').slice(0, 10)}`;
+site.css = versioned('assets/site.css');
+site.js = versioned('assets/site.js');
 const check = process.argv.includes('--check');
 let stale = 0;
 
@@ -36,7 +42,7 @@ ${nav}
 ${source.slice(front[0].length).trim()}
 </main>
 ${partial.footer}
-<script src="/assets/site.js" defer></script>
+<script src="{{js}}" defer></script>
 </body>
 </html>
 `);

@@ -22,6 +22,8 @@ Edit the file in `src/pages/` (never the built `.html` at the root), then build:
 node tools/build.mjs
 ```
 
+Build after changing `assets/site.css` or `assets/site.js` too: their addresses in the pages carry a hash of their contents, so that nobody sees a new page with an old stylesheet.
+
 `node tools/build.mjs --check` fails if a built page is out of date. To look at the site, serve the folder and open <http://localhost:5320/>:
 
 ```sh

@@ -156,25 +156,28 @@
         c.fill();
       }
     };
-    const held = () => hold.getAttribute('aria-pressed') === 'true';
+    const held = () => hold.dataset.held === 'true';
     const paint = () => { draw(page); if (!held()) draw(room); };
     const at = (e) => {
       const r = page.getBoundingClientRect();
       return [Math.round((e.clientX - r.left) * 1280 / r.width), Math.round((e.clientY - r.top) * 720 / r.height)];
     };
     page.addEventListener('pointerdown', (e) => {
-      if (e.button || active || point) return;
+      if (e.button || active) return;
+      e.preventDefault();
       page.setPointerCapture(e.pointerId);
       if (tool === 'point') point = at(e);
       else strokes.push(active = [tool === 'marker' ? 1 : 0, ...at(e)]);
       paint();
     });
     page.addEventListener('pointermove', (e) => {
-      if (!page.hasPointerCapture(e.pointerId)) return;
-      if (point) point = at(e);
-      else if (active) active.push(...at(e));
+      // A mouse points by hovering; a finger or a pencil has to touch.
+      if (tool === 'point' && (e.pointerType === 'mouse' || page.hasPointerCapture(e.pointerId))) point = at(e);
+      else if (active && page.hasPointerCapture(e.pointerId)) active.push(...at(e));
+      else return;
       paint();
     });
+    page.addEventListener('pointerleave', () => { if (point) { point = null; paint(); } });
     page.addEventListener('lostpointercapture', () => { active = point = null; paint(); });
     tools.forEach((t) => t.addEventListener('click', () => {
       tool = t.dataset.penTool;
@@ -182,7 +185,8 @@
     }));
     root.querySelector('[data-pen-clear]').addEventListener('click', () => { strokes = []; paint(); });
     hold.addEventListener('click', () => {
-      hold.setAttribute('aria-pressed', String(!held()));
+      hold.dataset.held = String(!held());
+      hold.textContent = held() ? 'Let it catch up' : 'Hold the screen';
       status.textContent = held() ? 'Held. The room waits.' : 'On screen';
       dot.classList.toggle('dot--live', !held());
       paint();

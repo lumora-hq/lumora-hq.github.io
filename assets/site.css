@@ -302,7 +302,7 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
 .duo figcaption b { font-weight: 500; color: var(--text); }
 .ipad--demo { box-shadow: none; }
 .ipad canvas, .tv__screen canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
-.ipad canvas { border-radius: 8px; cursor: crosshair; touch-action: none; }
+.ipad canvas { border-radius: 8px; cursor: crosshair; touch-action: none; -webkit-user-select: none; user-select: none; }
 .pen-bar { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 10px; }
 .pen-bar button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--text-2); font-size: 14px; cursor: pointer; transition: background var(--fast) var(--ease); }
 .pen-bar button:hover { background: rgb(255 255 255 / 0.06); }
@@ -310,7 +310,7 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
 .pen-bar [data-pen-clear] { margin-left: auto; }
 .pen-state { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .pen-state > span { display: inline-flex; align-items: center; gap: 8px; }
-.btn--ghost[aria-pressed="true"] { background: rgb(173 116 255 / 0.2); }
+.btn--ghost[data-held="true"] { background: rgb(173 116 255 / 0.2); }
 .cards--3 { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
 
 /* Questions */
