@@ -1,6 +1,6 @@
 # Lumora website
 
-The site at <https://lumora-hq.github.io/>: the home page, a page each for Lumora Present, Lumora Live, Lumora Watch and Lumora Teach, Download, and the Privacy and Support pages the App Store listings point to.
+The site at <https://lumorahq.xyz/>: the home page, a page each for Lumora Present, Lumora Live, Lumora Watch and Lumora Teach, Download, and the Privacy and Support pages the App Store listings point to.
 
 It is plain HTML, one stylesheet and one small script. Nothing is loaded from another site: no fonts, analytics or trackers.
 
@@ -32,6 +32,7 @@ python3 -m http.server 5320
 
 ## URLs that must keep working
 
+- `lumorahq.xyz` is the site's address, set by the `CNAME` file: keep that file. GitHub Pages sends `www.lumorahq.xyz` and `lumora-hq.github.io`, which the apps and their App Store listings link to, on to it.
 - `/privacy.html` and `/support.html`: the App Store listings of Present and Live link to them.
 - `/live/appcast.xml`: reserved for Lumora Live's update feed. `/live/` is also the Live page, so keep that file when it arrives.
 
