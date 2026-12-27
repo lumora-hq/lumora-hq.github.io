@@ -1,0 +1,35 @@
+<!-- The simulation of Display. [[name]] is filled from view() in assets/play.js, which also reads data-if, data-each and data-on-*. What follows the rail mark goes beside the app. -->
+<div hidden>
+<img data-cam="harbor" src="/assets/img/harbor.jpg" alt="" data-on-load="repaint">
+<img data-cam="keys" src="/assets/img/cam-keys.jpg" alt="" data-on-load="repaint">
+<img data-cam="wide" src="/assets/img/cam-wide.jpg" alt="" data-on-load="repaint">
+</div>
+<div class="play-wall" role="group" aria-label="The screens in the building">
+<template data-each="signs" data-as="g"><figure class="[[g.cls]]"><div class="play-sign__pic"><canvas data-paint="sign:[[g.id]]" width="[[g.w]]" height="[[g.h]]" role="img" aria-label="[[g.says]]"></canvas></div><figcaption><b>[[g.name]]</b><span>[[g.now]]</span></figcaption></figure></template>
+</div>
+<section class="play-win" aria-label="Lumora Display on a Mac">
+<div class="play-win__bar"><span class="play-lights" aria-hidden="true"><i></i><i></i><i></i></span><b>Harbor picnic</b><span class="play-lab">[[pubSays]]</span><span class="play-grow"></span><button class="play-btn play-btn--go" type="button" data-at="publish" data-on-click="publish" disabled="[[published]]">Publish</button></div>
+<div class="play-present play-signs">
+<div class="play-edit">
+<div class="play-table"><div class="[[editCls]]"><canvas data-paint="edit" width="960" height="540" role="img" aria-label="The layout, as a screen will show it"></canvas>
+<template data-each="parts" data-as="p"><button class="[[p.cls]]" type="button" aria-label="[[p.label]]" data-at="part:[[p.id]]" style="[[p.box]]" data-on-pointerdown="p.grab" data-on-pointermove="p.drag" data-on-pointerup="p.drop" data-on-pointercancel="p.drop" data-on-keydown="p.nudge"></button></template></div></div>
+<div class="play-form">
+<label class="play-field"><span class="play-lab">Name</span><input type="text" data-at="title" maxlength="32" value="[[draft.title]]" data-on-input="write.title"></label>
+<label class="play-field"><span class="play-lab">When and where</span><input type="text" maxlength="40" value="[[draft.when]]" data-on-input="write.when"></label>
+<div><span class="play-lab">Picture</span><div class="play-looks"><template data-each="grounds" data-as="b"><button class="play-look" type="button" aria-label="[[b.name]]" aria-pressed="[[b.on]]" data-at="ground:[[b.id]]" data-on-click="b.pick" style="background: [[b.css]]"></button></template></div></div>
+<div><span class="play-lab">Your church’s colours</span><div class="play-looks"><template data-each="brands" data-as="b"><button class="play-look" type="button" aria-label="[[b.name]]" aria-pressed="[[b.on]]" data-at="brand:[[b.no]]" data-on-click="b.pick" style="background: [[b.css]]"></button></template></div></div>
+</div>
+</div>
+<div class="play-side">
+<span class="play-lab">What time is it?</span>
+<template data-each="moments" data-as="m"><button class="play-btn play-btn--row" type="button" aria-pressed="[[m.on]]" data-at="moment:[[m.id]]" data-on-click="m.pick">[[m.name]]<small>[[m.time]]</small></button></template>
+<button class="play-btn" type="button" data-at="next" data-on-click="next" disabled="[[noSlides]]">Next slide in Present</button>
+<div class="play-sep"></div>
+<label class="play-field"><span class="play-lab">A message for every screen</span><input type="text" data-at="say" maxlength="44" value="[[say]]" data-on-input="write.say"></label>
+<button class="play-btn" type="button" aria-pressed="[[saying]]" data-at="send" data-on-click="send" disabled="[[cannotSay]]">[[sayWord]]</button>
+<div class="play-sep"></div>
+<button class="play-btn" type="button" aria-pressed="[[unplugged]]" data-at="net" data-on-click="unplug">[[netWord]]</button>
+</div>
+</div>
+</section>
+<!-- rail -->

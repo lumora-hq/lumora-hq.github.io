@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumora Display: signs for the lobby, the hallways and the overflow room</title>
+<meta name="description" content="Digital signage for churches. Make what is on the screens around the building, say when it plays, and let them follow the service in Lumora Present. Free and open source.">
+<meta name="theme-color" content="#0a0d13">
+<link rel="canonical" href="https://lumorahq.xyz/display/">
+<meta property="og:title" content="Lumora Display: signs for the lobby, the hallways and the overflow room">
+<meta property="og:description" content="Digital signage for churches. Make what is on the screens around the building, say when it plays, and let them follow the service in Lumora Present. Free and open source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lumorahq.xyz/display/">
+<link rel="icon" href="/assets/favicon-display.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/assets/site.css?v=c329c392af">
+<link rel="stylesheet" href="/assets/play.css?v=0ede043410">
+</head>
+<body>
+<!-- Built by tools/build.mjs from src/pages/display.html. Edit that file, then run: node tools/build.mjs -->
+<header class="nav">
+<nav class="nav__bar" aria-label="Main">
+<a class="brand" href="/" aria-label="Lumora home">
+<svg width="24" height="24" viewBox="0 0 96 96" aria-hidden="true"><defs><radialGradient id="sun" gradientUnits="userSpaceOnUse" cx="59.5" cy="63" r="24.5" gradientTransform="translate(59.5 63) scale(2 1) translate(-59.5 -63)"><stop offset="0" stop-color="#fff1d6"/><stop offset="0.5" stop-color="#ceb5ff"/><stop offset="1" stop-color="#904be4"/></radialGradient></defs><path d="M19 12H24a5 5 0 0 1 5 5V69H79a5 5 0 0 1 5 5V79a5 5 0 0 1 -5 5H19a5 5 0 0 1 -5 -5V17a5 5 0 0 1 5 -5Z" fill="#f2f3f6"/><path d="M38.21 63H80.79A3 3 0 0 0 83.76 59.581A24.5 24.5 0 0 0 35.24 59.581A3 3 0 0 0 38.21 63Z" fill="url(#sun)"/></svg>
+Lumora</a>
+<div class="nav__links" id="nav-links">
+<a class="lk" data-nav="present" href="/present/">Present</a>
+<a class="lk" data-nav="live" href="/live/">Live</a>
+<a class="lk" data-nav="watch" href="/watch/">Watch</a>
+<a class="lk" data-nav="teach" href="/teach/">Teach</a>
+<a class="lk" data-nav="display" aria-current="page" href="/display/">Display</a>
+<a class="lk" data-nav="free" href="/#free">Why it is free</a>
+<a class="lk" data-nav="support" href="/support.html">Support</a>
+<a class="lk nav__github" href="https://github.com/lumora-hq">GitHub</a>
+</div>
+<div class="nav__end">
+<a class="btn btn--primary btn--sm" data-nav="download" href="/download/">Download</a>
+<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-toggle>
+<span class="visually-hidden">Menu</span>
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path class="nav__bars" d="M4 7h12M4 13h12"/><path class="nav__cross" d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>
+</button>
+</div>
+</nav>
+</header>
+<main>
+<section class="hero">
+<div class="arcs" aria-hidden="true"><i></i><i></i></div>
+<div class="hero__copy">
+<div class="app-id rise"><img src="/assets/img/icon-display.png" alt="" width="192" height="192">Lumora Display</div>
+<h1 class="display display--page rise" style="--i: 1">Every screen in the building, up to date.</h1>
+<p class="lead rise" style="--i: 2">Make what is on the screens in your lobby, hallways and overflow room, say when it plays, and let them follow the service. Free and open source.</p>
+<div class="btns rise" style="--i: 3">
+<a class="btn btn--primary" href="#playground">See it work</a>
+<a class="btn btn--ghost" href="#tour">Take the tour <span class="arrow">→</span></a>
+</div>
+<p class="mono rise" style="--i: 4">For the Mac, macOS 15 or later · Early build, not released yet</p>
+</div>
+<div class="hero__shot rise" style="--i: 5">
+<img class="shot" src="/assets/img/display-screens.jpg" width="2000" height="1250" alt="Lumora Display on a Mac, with the screens of the sample church Harbor Light: a picnic notice in the coffee corner, a welcome at the front doors, and service times on an upright screen at the welcome desk.">
+</div>
+</section>
+
+<section class="sec sec--tight" aria-label="What Display promises">
+<div class="wrap strip reveal">
+<div><b>Plays on without the network.</b><span>Each screen keeps what it needs on its own disk, and goes on showing it.</span></div>
+<div><b>Nothing changes by accident.</b><span>Saving changes nothing on a screen. Publishing does, and you can go back.</span></div>
+<div><b>One Mac is enough.</b><span>The app has the server and a screen inside. There is no monthly fee for each screen.</span></div>
+</div>
+</section>
+
+<section class="sec" id="playground">
+<div class="wrap stack" style="gap: 48px">
+<h2 class="h2 reveal">Four screens and one Mac. <span>Watch them change, then run the building yourself.</span></h2>
+<div class="play play--display" data-play="display">
+<p class="body play-wait">The simulation could not start here. The pictures on this page show the app itself.</p>
+<template>
+<div class="play-main" data-main tabindex="-1">
+<!-- The simulation of Display. [[name]] is filled from view() in assets/play.js, which also reads data-if, data-each and data-on-*. What follows the rail mark goes beside the app. -->
+<div hidden>
+<img data-cam="harbor" src="/assets/img/harbor.jpg" alt="" data-on-load="repaint">
+<img data-cam="keys" src="/assets/img/cam-keys.jpg" alt="" data-on-load="repaint">
+<img data-cam="wide" src="/assets/img/cam-wide.jpg" alt="" data-on-load="repaint">
+</div>
+<div class="play-wall" role="group" aria-label="The screens in the building">
+<template data-each="signs" data-as="g"><figure class="[[g.cls]]"><div class="play-sign__pic"><canvas data-paint="sign:[[g.id]]" width="[[g.w]]" height="[[g.h]]" role="img" aria-label="[[g.says]]"></canvas></div><figcaption><b>[[g.name]]</b><span>[[g.now]]</span></figcaption></figure></template>
+</div>
+<section class="play-win" aria-label="Lumora Display on a Mac">
+<div class="play-win__bar"><span class="play-lights" aria-hidden="true"><i></i><i></i><i></i></span><b>Harbor picnic</b><span class="play-lab">[[pubSays]]</span><span class="play-grow"></span><button class="play-btn play-btn--go" type="button" data-at="publish" data-on-click="publish" disabled="[[published]]">Publish</button></div>
+<div class="play-present play-signs">
+<div class="play-edit">
+<div class="play-table"><div class="[[editCls]]"><canvas data-paint="edit" width="960" height="540" role="img" aria-label="The layout, as a screen will show it"></canvas>
+<template data-each="parts" data-as="p"><button class="[[p.cls]]" type="button" aria-label="[[p.label]]" data-at="part:[[p.id]]" style="[[p.box]]" data-on-pointerdown="p.grab" data-on-pointermove="p.drag" data-on-pointerup="p.drop" data-on-pointercancel="p.drop" data-on-keydown="p.nudge"></button></template></div></div>
+<div class="play-form">
+<label class="play-field"><span class="play-lab">Name</span><input type="text" data-at="title" maxlength="32" value="[[draft.title]]" data-on-input="write.title"></label>
+<label class="play-field"><span class="play-lab">When and where</span><input type="text" maxlength="40" value="[[draft.when]]" data-on-input="write.when"></label>
+<div><span class="play-lab">Picture</span><div class="play-looks"><template data-each="grounds" data-as="b"><button class="play-look" type="button" aria-label="[[b.name]]" aria-pressed="[[b.on]]" data-at="ground:[[b.id]]" data-on-click="b.pick" style="background: [[b.css]]"></button></template></div></div>
+<div><span class="play-lab">Your church’s colours</span><div class="play-looks"><template data-each="brands" data-as="b"><button class="play-look" type="button" aria-label="[[b.name]]" aria-pressed="[[b.on]]" data-at="brand:[[b.no]]" data-on-click="b.pick" style="background: [[b.css]]"></button></template></div></div>
+</div>
+</div>
+<div class="play-side">
+<span class="play-lab">What time is it?</span>
+<template data-each="moments" data-as="m"><button class="play-btn play-btn--row" type="button" aria-pressed="[[m.on]]" data-at="moment:[[m.id]]" data-on-click="m.pick">[[m.name]]<small>[[m.time]]</small></button></template>
+<button class="play-btn" type="button" data-at="next" data-on-click="next" disabled="[[noSlides]]">Next slide in Present</button>
+<div class="play-sep"></div>
+<label class="play-field"><span class="play-lab">A message for every screen</span><input type="text" data-at="say" maxlength="44" value="[[say]]" data-on-input="write.say"></label>
+<button class="play-btn" type="button" aria-pressed="[[saying]]" data-at="send" data-on-click="send" disabled="[[cannotSay]]">[[sayWord]]</button>
+<div class="play-sep"></div>
+<button class="play-btn" type="button" aria-pressed="[[unplugged]]" data-at="net" data-on-click="unplug">[[netWord]]</button>
+</div>
+</div>
+</section>
+</div>
+<div class="play-rail">
+
+<div class="play-now"><button class="btn btn--ghost btn--md" type="button" data-on-click="toggle"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="[[playIcon]]"/></svg>[[playWord]]</button><p>[[playSays]]</p></div>
+<p class="play-about"><b>[[about]]</b> [[aboutSays]]</p>
+<ol class="play-steps" aria-label="What it shows">
+<template data-each="steps" data-as="s"><li><button class="[[s.cls]]" type="button" aria-current="[[s.now]]" data-on-click="s.go"><b>[[s.name]]</b><span>[[s.says]]</span><i aria-hidden="true"><i data-bar="[[s.no]]"></i></i></button></li></template>
+</ol>
+</div>
+<svg class="play-cursor" data-cursor viewBox="0 0 28 28" aria-hidden="true"><path class="play-cursor__arrow" d="M5 3v18.5l5-4.6 3.3 7.3 3.4-1.5-3.3-7.1h6.8z"/><circle class="play-cursor__touch" cx="14" cy="14" r="11"/><path class="play-cursor__pencil" d="M2 26l2.4-7.4L19.6 3.4a2.4 2.4 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4L9.4 23.6z"/></svg>
+</template>
+</div>
+<p class="play-small">A small simulation of the app in your browser, not the app itself. Nothing you write or type here is sent anywhere.</p>
+</div>
+</section>
+
+<section class="sec" id="tour">
+<div class="wrap stack" style="gap: 48px">
+<h2 class="h2 reveal">From an idea to the hallway. <span>The whole job, in one window.</span></h2>
+<div class="tour reveal" data-tour>
+<div class="tour__tabs" role="tablist" aria-label="Tour of Display">
+<button class="tab" type="button" role="tab" aria-selected="true"><b><i>01</i>Make a layout</b><span>Words, pictures, video, a clock, a countdown or a QR code, on a grid that keeps things straight. Wide and upright screens each get their own arrangement.</span></button>
+<button class="tab" type="button" role="tab" aria-selected="false"><b><i>02</i>Line up a playlist</b><span>Put layouts in order, say how long each one stays, and play it through before anyone else sees it.</span></button>
+<button class="tab" type="button" role="tab" aria-selected="false"><b><i>03</i>Say when it plays</b><span>Sunday morning, youth night, or all week. The calendar shows each group of screens and warns when two things clash.</span></button>
+<button class="tab" type="button" role="tab" aria-selected="false"><b><i>04</i>Publish</b><span>Now, or at a time you choose. See which screens have it, and go back to an earlier version if you need to.</span></button>
+<button class="tab" type="button" role="tab" aria-selected="false"><b><i>05</i>Send a message</b><span>“Please use the side doors”, over whatever is on. Every message has an end, which the screens keep by themselves.</span></button>
+<button class="tab" type="button" role="tab" aria-selected="false"><b><i>06</i>Check on the screens</b><span>The ones that need a look come first, with what is wrong in plain words.</span></button>
+</div>
+<div class="tour__stage">
+<div class="shots">
+<img data-shot class="is-on" src="/assets/img/display-editor.jpg" width="2000" height="1250" loading="lazy" alt="The layout editor, with a picnic notice over a lighthouse at sunset and a sign-up code">
+<img data-shot src="/assets/img/display-playlists.jpg" width="2000" height="1250" loading="lazy" alt="A playlist of two layouts, with how long each one stays">
+<img data-shot src="/assets/img/display-schedules.jpg" width="2000" height="1250" loading="lazy" alt="The week's schedule for the lobby, with Sunday morning and Youth night marked">
+<img data-shot src="/assets/img/display-publish.jpg" width="2000" height="1250" loading="lazy" alt="The Publish page, showing that every group of screens has the picnic notice">
+<img data-shot src="/assets/img/display-message.jpg" width="2000" height="1250" loading="lazy" alt="A message on the lobby and hallway screens that ends in 15 minutes">
+<img data-shot src="/assets/img/display-health.jpg" width="2000" height="1250" loading="lazy" alt="The Health page, with an offline screen first and the working ones below">
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="service">
+<div class="wrap stack" style="gap: 48px">
+<h2 class="h2 reveal">They know when church has started.</h2>
+<div class="cards">
+<div class="card card--col reveal" data-spot style="padding-bottom: 0; overflow: hidden">
+<div class="card__head"><h3 class="h3">Follow Lumora Present.</h3><p>Pair the two once. Each group of screens can show one thing before the service, another during it, and the live slides when you want them. When Present stops, the screens go back to their schedule by themselves.</p></div>
+<img class="shot shot--sm" style="margin: auto 0 -40px" src="/assets/img/display-follow.jpg" width="2000" height="1250" loading="lazy" alt="The settings for the lobby's screens: a playlist before the service, live slides during it, and a rule for the announcements">
+</div>
+<div class="card card--col reveal" data-spot style="padding-bottom: 0; overflow: hidden">
+<div class="card__head"><h3 class="h3">Your colours, chosen once.</h3><p>Give the church's name, logo, colours and lettering in one place, and every layout wears them. Display checks that people can read the words from across the room.</p></div>
+<img class="shot shot--sm" style="margin: auto 0 -40px" src="/assets/img/display-brand.jpg" width="2000" height="1250" loading="lazy" alt="The Brand page, with the church's colours and how well each one can be read">
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap split">
+<div class="split__side reveal"><h2 class="h2">The details.</h2><p>For whoever has to put the screens up.</p></div>
+<dl class="spec split__main reveal">
+<div><dt>The app</dt><dd>A native Mac app, for macOS 15 or later on Apple silicon. The server is inside it.</dd></div>
+<div><dt>What can be a screen</dt><dd>A display on a Mac that runs Lumora Display, or a Linux computer with the player. The player is meant for a Raspberry Pi too, and has not been tried on one yet.</dd></div>
+<div><dt>In a layout</dt><dd>Text, pictures, video, a clock, a countdown, a QR code, and the live slide from Present.</dd></div>
+<div><dt>Schedules</dt><dd>By day and time, for each group of screens, in the group's own time zone. They keep right when the clocks change.</dd></div>
+<div><dt>Adding a screen</dt><dd>It shows a six-character code. Type the code on the Mac, name the screen, and choose its group.</dd></div>
+<div><dt>Without a network</dt><dd>A screen plays on from its own disk, on schedule. After a power cut it starts again with what it had.</dd></div>
+<div><dt>Trust</dt><dd>What is published is signed, and a screen checks it before showing it. A lost screen can be removed.</dd></div>
+<div><dt>From Present</dt><dd>Live slides as still pictures, without sound, and Present's timers.</dd></div>
+<div><dt>Licence</dt><dd>Apache-2.0.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap stack" style="gap: 40px">
+<h2 class="h2 reveal">Better with Present.</h2>
+<div class="cards">
+<a class="card card--link reveal" data-spot href="/present/"><h3><img src="/assets/img/icon-present.png" alt="" width="192" height="192" loading="lazy">The words, in the overflow room</h3><p>Whatever slide is live in Present is on the screens that follow it, and goes black when the room does.</p><div class="card__more">Explore Present <span class="arrow">→</span></div></a>
+<a class="card card--link reveal" data-spot href="/watch/"><h3><img src="/assets/img/icon-watch.png" alt="" width="192" height="192" loading="lazy">For the people at home</h3><p>Display is for the building. Lumora Watch is the church's own channel on the TV in the living room.</p><div class="card__more">Explore Watch <span class="arrow">→</span></div></a>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap split">
+<h2 class="h2 split__side reveal" style="display: block">Questions.</h2>
+<div class="faq split__main reveal">
+<details><summary>Can I download it?</summary><p>Not yet. Display is an early build. So far it has been tried only with a made-up church, not in a real one.</p></details>
+<details><summary>Is it really free?</summary><p>Yes. The app, the server and the players are free and open source under Apache-2.0, for as many screens as you have.</p></details>
+<details><summary>Do I need the other Lumora apps?</summary><p>No. Display works by itself. With Lumora Present, the screens can follow the service too.</p></details>
+<details><summary>Can a smart TV or a web browser be a screen?</summary><p>Not from the Mac app yet. For now a screen needs another Mac with Lumora Display, or a Linux computer with the player.</p></details>
+<details><summary>Will videos from Present play on the screens?</summary><p>Not yet. A live slide arrives as a still picture. Videos you add to a layout in Display do play.</p></details>
+<details><summary>Can it be our fire alarm?</summary><p>No. It has an emergency message that goes over everything, but a screen can be off or out of sight. It never replaces the alarms and exit signs that the law requires.</p></details>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="cta__arcs" aria-hidden="true"><i></i><i></i></div>
+<div class="cta__copy reveal">
+<img src="/assets/img/icon-display.png" alt="Lumora Display" width="192" height="192" loading="lazy">
+<h2>Put the hallway to work.</h2>
+<p>Display is still being built. Try the screens here, or follow along as it grows.</p>
+<div class="btns">
+<a class="btn btn--primary" href="#playground">Try the simulation</a>
+<a class="btn btn--ghost" href="https://github.com/lumora-hq">Follow on GitHub <span class="arrow">→</span></a>
+</div>
+<p class="mono">macOS 15 or later · Apple silicon · Not released yet</p>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap foot__cols">
+<div class="foot__about">
+<a class="brand" href="/"><svg width="22" height="22" viewBox="0 0 96 96" aria-hidden="true"><path d="M19 12H24a5 5 0 0 1 5 5V69H79a5 5 0 0 1 5 5V79a5 5 0 0 1 -5 5H19a5 5 0 0 1 -5 -5V17a5 5 0 0 1 5 -5Z" fill="#f2f3f6"/><path d="M38.21 63H80.79A3 3 0 0 0 83.76 59.581A24.5 24.5 0 0 0 35.24 59.581A3 3 0 0 0 38.21 63Z" fill="url(#sun)"/></svg>Lumora</a>
+<p>Free, open-source software for church services.</p>
+</div>
+<div class="foot__col"><b>Apps</b><a class="lk" href="/present/">Present</a><a class="lk" href="/live/">Live</a><a class="lk" href="/watch/">Watch</a><a class="lk" href="/teach/">Teach</a><a class="lk" href="/display/">Display</a><a class="lk" href="/download/">Download</a></div>
+<div class="foot__col"><b>Project</b><a class="lk" href="/#free">Why it is free</a><a class="lk" href="https://github.com/lumora-hq">GitHub</a></div>
+<div class="foot__col"><b>Help</b><a class="lk" href="/support.html">Support</a><a class="lk" href="/privacy.html">Privacy</a></div>
+</div>
+<div class="wrap foot__end mono"><span>© 2026 The Lumora Authors</span><span>Apache-2.0</span></div>
+</footer>
+<script src="/assets/site.js?v=b0ceddc8ae" defer></script>
+<script src="/assets/play.js?v=8764e0eb2e" defer></script>
+</body>
+</html>

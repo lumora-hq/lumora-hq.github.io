@@ -121,6 +121,28 @@ const LOOKS = [
 const INKS = [{ name: 'White or black', hex: '#ffffff' }, { name: 'Yellow', hex: '#ffcc1a' }, { name: 'Green', hex: '#80de8f' }, { name: 'Purple', hex: '#ccadff' }];
 const COLOURS = [{ name: 'Navy', hex: '#24406f' }, { name: 'Green', hex: '#1f6b4a' }, { name: 'Wine', hex: '#8c2f45' }, { name: 'Purple', hex: '#6a3fb5' }, { name: 'Ochre', hex: '#96631a' }];
 const CHANNELS = [{ id: 'mic', name: 'Pulpit mic' }, { id: 'band', name: 'Band' }, { id: 'amb', name: 'Room mics' }, { id: 'main', name: 'Master' }];
+// Display: a made-up church's screens, in its colours, and what is on them at three moments of the week.
+const SIGNS = [
+  { id: 'front', name: 'Front doors', w: 1920, h: 1080, at: 0 }, { id: 'desk', name: 'Welcome desk', w: 1080, h: 1920, at: 1 },
+  { id: 'hall', name: 'East hallway', w: 1920, h: 1080, at: 2 }, { id: 'over', name: 'Overflow room', w: 1920, h: 1080, at: 3 },
+];
+const MOMENTS = [
+  { id: 'week', name: 'A weekday', time: 'Wed 14:10', items: ['picnic', 'times', 'picnic', 'music'] },
+  { id: 'before', name: 'Before church', time: 'Sun 8:52', items: ['countdown'] },
+  { id: 'service', name: 'In the service', time: 'Sun 9:15', items: ['welcome', 'picnic', 'music'] },
+];
+const SIGN_NAMES = { picnic: 'Harbor picnic', times: 'Sunday times', music: 'Join the music team', countdown: 'Next service', welcome: 'Welcome', home: 'The built-in welcome' };
+const BRANDS = [
+  { name: 'Harbor blue', ground: '#0f2430', text: '#f7f4ec', muted: '#b5c4c9', accent: '#f2b84b' },
+  { name: 'Wine', ground: '#3a1220', text: '#fbf1ea', muted: '#dcbcc0', accent: '#ff9d7a' },
+  { name: 'Forest', ground: '#12301f', text: '#f3f6ea', muted: '#b9cdb8', accent: '#c9e265' },
+];
+const GROUNDS = [{ id: 'harbor', name: 'Lighthouse at sunset', src: 'harbor' }, { id: 'keys', name: 'Hands on the piano', src: 'cam-keys' }, { id: 'plain', name: 'No picture' }];
+const LAYOUT = { title: 'Picnic', when: 'Saturday at noon, on the green', ground: 'plain', brand: 0, words: [4, 15], qr: [20, 2] };
+// How much of the layout's grid, 48 by 27, each part takes.
+const PARTS = { words: [30, 9], qr: [8, 10] };
+// The address of Display's page as a QR code: 29 rows of 29 modules, each row a number.
+const QR = '8u1k73 4igx1d 6he4pp 6hh0m5 6gh1zx 4jcta9 8tz2pr 152io 31rvfx 5a6v9p 1go6la 5c4lpi 48e25k 6uyc2w 403if7 46gqar 3qbern r8dbf 5n74j3 20b8k9 6cv8qm mxhv 8u8uak 4jj66s 6gfrp5 6h0a1h 6gfbbp 4jdxgq 8tfcgq'.split(' ').map((n) => parseInt(n, 36));
 const fresh = (app) => ({
   tool: 'pen', ink: 0, page: 0, held: false, slip: '',
   slides: PLAN, live: 'ag1', next: null, black: false, clear: false, look: 'dawn', query: '',
@@ -128,6 +150,7 @@ const fresh = (app) => ({
   level: { mic: 78, band: 30, amb: 45, main: 80 }, muted: {},
   view: 'home', row: 0, col: 0, info: true, msg: 0, pct: 34,
   church: '', colour: '#24406f',
+  draft: LAYOUT, sent: LAYOUT, shown: LAYOUT, grab: '', moment: 'week', turn: 0, left: 482, say: 'Use the side doors', saying: '', net: true,
 });
 
 // What a simulation can do. Time stands still while it is paused or off the screen.
@@ -179,7 +202,7 @@ const hands = (play, run) => {
     },
     async type(at, key, text) {
       await glide(() => { const el = find(at); return el && middle(el, 0.2); });
-      for (let i = 1; i <= text.length; i += 1) { if (!run.dry) play.setState({ [key]: text.slice(0, i) }); await wait(95); }
+      for (let i = 1; i <= text.length; i += 1) { if (!run.dry) play.setState((s) => (key === 'draft.title' ? { draft: { ...s.draft, title: text.slice(0, i) } } : { [key]: text.slice(0, i) })); await wait(95); }
       await wait(400);
     },
     // Along points on the page, with the tool that is picked.
@@ -192,6 +215,19 @@ const hands = (play, run) => {
       await wait(ms, (t) => { const xy = at(t); play.drag(xy); const spot = onPage(xy); if (spot) put(...spot); });
       if (!run.dry) { play.lift(); if (play.dot) { play.dot = null; play.repaint(); } }
       await wait(250);
+    },
+    // A part of Display's layout, to another place on its grid.
+    async carry(id, to, ms) {
+      await glide(() => { const el = find(`part:${id}`); return el && middle(el); });
+      if (!run.dry) { press(true); play.setState({ grab: id }); }
+      const from = play.state.draft[id];
+      await wait(ms, (t) => {
+        play.place(id, from.map((v, k) => v + (to[k] - v) * ease(t)));
+        const el = play.root.querySelector('.play-canvas'), part = PARTS[id], spot = el && middle(el, (from[0] + (to[0] - from[0]) * ease(t) + part[0] / 2) / 48, (from[1] + (to[1] - from[1]) * ease(t) + part[1] / 2) / 27);
+        if (spot) put(...spot);
+      });
+      if (!run.dry) { press(false); play.setState({ grab: '' }); }
+      await wait(350);
     },
     async grow(ms) {
       await wait(ms, (t) => {
@@ -211,6 +247,9 @@ const hands = (play, run) => {
   };
 };
 const ring = (x, y, rx, ry, turns = 1.08) => Array.from({ length: 41 }, (_, i) => { const a = -2.2 + (i / 40) * turns * Math.PI * 2; return [x + Math.cos(a) * rx, y + Math.sin(a) * ry]; });
+
+const PICNIC = { ...LAYOUT, title: 'Picnic by the harbor', ground: 'harbor', qr: [37, 14] };
+const DONE = { draft: PICNIC, sent: PICNIC, shown: PICNIC };
 
 // What each simulation shows: a name, a line about it, and what happens. Each starts afresh.
 const SHOWS = {
@@ -252,6 +291,24 @@ const SHOWS = {
     ['Carry on with a message', 'Older messages keep your place, a few presses down.', async (h) => { await h.wait(400); await h.tap('down', 350); await h.tap('right', 250); await h.tap('right', 350); await h.tap('ok', 1000); await h.tap('right', 250); await h.tap('right', 700); await h.tap('back', 700); }],
     ['Make it your church’s own', 'Its name, its icon and its colours. The app on the TV is yours.', async (h) => { await h.wait(400); await h.type('church', 'church', 'Grace Chapel'); await h.tap('colour:2', 700); await h.tap('colour:1', 1500); }],
   ],
+  display: [
+    ['Make it, then publish', 'Write it, pick a picture, and put each part where you want it. The screens change when you publish, not before.', async (h) => {
+      h.set({ draft: { ...LAYOUT, title: '' } }); await h.wait(300); await h.type('title', 'draft.title', 'Picnic by the harbor'); await h.tap('ground:harbor', 500);
+      await h.carry('qr', [37, 14], 1200); await h.tap('publish', 2400);
+    }],
+    ['The right thing at the right time', 'Playlists follow a schedule: the picnic on a weekday, a countdown on Sunday.', async (h) => {
+      h.set({ ...DONE }); await h.wait(900); await h.tap('moment:before', 3200); await h.tap('moment:service', 1800);
+    }],
+    ['Follow the service', 'The overflow room shows the slide that is live in Lumora Present, while the hallway keeps its own playlist.', async (h) => {
+      h.set({ ...DONE, moment: 'service' }); await h.wait(1200); await h.tap('next', 1500); await h.tap('next', 1500); await h.tap('next', 1600);
+    }],
+    ['Say something at once', 'A message goes over everything. In the app each one has an end, so it can’t be left up by mistake.', async (h) => {
+      h.set({ ...DONE }); await h.wait(700); await h.tap('send', 2800); await h.tap('send', 1200);
+    }],
+    ['Lose the network', 'Each screen keeps what it needs and plays on. What you publish meanwhile waits for it.', async (h) => {
+      h.set({ ...DONE }); await h.wait(600); await h.tap('net', 1500); await h.tap('brand:1', 500); await h.tap('publish', 2000); await h.tap('net', 2400);
+    }],
+  ],
 };
 
 class Playground extends View {
@@ -290,13 +347,15 @@ class Playground extends View {
       const { intersectionRect: r, boundingClientRect: b } = seen[seen.length - 1];
       this.onScreen = r.height > Math.min(b.height, innerHeight) * 0.4;
       if (this.onScreen && this.state.mode === 'ready' && !this.still()) this.play(0);
-    }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8] }).observe(this.main.querySelector('.play-pad, .play-win, .play-set'));
+    }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8] }).observe(this.main.querySelector('.play-wall, .play-pad, .play-win, .play-set'));
+    if (this.app === 'display') setInterval(() => this.second(), 1000);
   }
   updated() {
     this.root.dataset.mode = this.state.mode;
     this.root.style.setProperty('--church', this.state.colour); this.repaint(); this.ring(); }
   make() {
     this.roomCv = this.sheet(); this.progCv = this.sheet(); this.mixCv = this.sheet();
+    this.signs = {};
     if (this.app !== 'teach') return;
     this.pageCv = this.sheet(); this.sentCv = this.sheet();
     const vine = window.LUMORA_VINE || { strokes: [], inks: [] };
@@ -385,6 +444,128 @@ class Playground extends View {
     if (p.strokes.length !== n) this.redraw(p);
   }
   undo = () => { this.settle(); const p = this.pages[this.state.page]; p.strokes.pop(); this.redraw(p); this.repaint(); };
+  // Display
+  // One second of the building's time: the countdown, and for a reader the playlists' next turn.
+  second() {
+    const s = this.state;
+    if (!this.onScreen || document.hidden || s.mode === 'paused' || s.mode === 'ready') return;
+    this.beat = (this.beat || 0) + 1;
+    const turns = s.mode === 'yours' && !this.still() && !s.grab && this.beat % 8 === 0;
+    if (s.moment === 'before' || turns) this.setState({ left: Math.max(0, s.left - (s.moment === 'before' ? 1 : 0)), turn: s.turn + (turns ? 1 : 0) });
+  }
+  place(id, [x, y]) {
+    const [w, h] = PARTS[id], at = [Math.max(0, Math.min(48 - w, Math.round(x))), Math.max(0, Math.min(27 - h, Math.round(y)))];
+    this.setState((s) => ({ draft: { ...s.draft, [id]: at } }));
+  }
+  cell(e) { const r = e.currentTarget.parentElement.getBoundingClientRect(); return [((e.clientX - r.left) * 48) / r.width, ((e.clientY - r.top) * 27) / r.height]; }
+  part(id) {
+    return {
+      grab: (e) => { if (e.button) return; if (e.isTrusted) this.own(); e.currentTarget.setPointerCapture(e.pointerId); const [x, y] = this.cell(e), at = this.state.draft[id]; this.hold = [x - at[0], y - at[1]]; this.setState({ grab: id }); },
+      drag: (e) => { if (this.state.grab !== id || !this.hold) return; const [x, y] = this.cell(e); this.place(id, [x - this.hold[0], y - this.hold[1]]); },
+      drop: () => { this.hold = null; if (this.state.grab) this.setState({ grab: '' }); },
+      nudge: (e) => { const by = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!by) return; e.preventDefault(); this.place(id, this.state.draft[id].map((v, k) => v + by[k])); },
+    };
+  }
+  publish = () => this.setState((s) => ({ sent: s.draft, turn: 0, ...(s.net ? { shown: s.draft } : {}) }));
+  unplug = () => this.setState((s) => (s.net ? { net: false } : { net: true, shown: s.sent }));
+  // What a screen has on: a message, the live slide, or its playlist's turn. A screen without the
+  // network hears no more of the service, and goes back to its schedule.
+  on(sign) {
+    const s = this.state;
+    if (s.saying) return 'message';
+    if (sign.id === 'over' && s.moment === 'service' && s.net) return 'slide';
+    const { items } = MOMENTS.find((m) => m.id === s.moment);
+    return sign.id === 'over' && s.moment !== 'before' ? 'home' : items[(s.turn + sign.at) % items.length];
+  }
+  // Words in a box of the layout, as large as fit it.
+  text(c, words, x, y, w, size, { weight = 700, serif = true, color, align = 'left', lines = 2, bottom } = {}) {
+    const face = serif ? SERIF : SANS;
+    let rows;
+    for (;; size *= 0.94) {
+      c.font = `${weight} ${size}px ${face}`; rows = [''];
+      words.split(' ').forEach((word) => { const now = rows[rows.length - 1], next = now ? `${now} ${word}` : word; if (!now || c.measureText(next).width <= w) rows[rows.length - 1] = next; else rows.push(word); });
+      if (size < 20 || (rows.length <= lines && rows.every((r) => c.measureText(r).width <= w))) break;
+    }
+    c.fillStyle = color; c.textAlign = align; c.textBaseline = 'alphabetic';
+    const step = size * 1.12, top = bottom ? y - step * (rows.length - 1) - size * 0.24 : y + size * 0.86;
+    rows.forEach((r, i) => c.fillText(r, align === 'center' ? x + w / 2 : x, top + i * step));
+    return rows.length * step;
+  }
+  code(c, x, y, w, h) {
+    c.fillStyle = '#fff'; c.beginPath(); c.roundRect(x, y, w, h, 24); c.fill();
+    const m = (w * 0.86) / 29; c.fillStyle = '#0a0d13';
+    QR.forEach((row, j) => { for (let i = 0; i < 29; i += 1) if ((row >> (28 - i)) & 1) c.fillRect(x + w * 0.07 + i * m, y + w * 0.07 + j * m, m + 0.4, m + 0.4); });
+    c.font = `600 ${w * 0.125}px ${SANS}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Sign up', x + w / 2, y + (h + w * 0.93) / 2);
+  }
+  ground(c, id, w, h, b) {
+    c.fillStyle = b.ground; c.fillRect(0, 0, w, h);
+    if (id === 'plain') return;
+    // Cover the screen, whichever way up it is.
+    const wide = Math.max(w, (h * 16) / 9); this.cam(c, id, (w - wide) / 2, (h - (wide * 9) / 16) / 2, wide, (wide * 9) / 16);
+    const g = c.createLinearGradient(0, h * 0.35, 0, h); g.addColorStop(0, 'rgb(3 4 8 / 0)'); g.addColorStop(1, 'rgb(3 4 8 / 0.78)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  }
+  sign(c, what, w, h, l) {
+    const s = this.state, b = BRANDS[l.brand], tall = h > w, u = 40, pad = 4 * u, wide = w - pad * 2;
+    if (what === 'slide') { c.fillStyle = '#000'; c.fillRect(0, 0, w, h); c.drawImage(this.roomCv, 0, 0, w, h); return; }
+    if (what === 'picnic') {
+      this.ground(c, l.ground, w, h, b);
+      const [x, y] = tall ? [3, 23] : l.words, box = (tall ? 21 : PARTS.words[0]) * u;
+      this.text(c, l.title || ' ', x * u, (y + 6) * u, box, 96, { color: b.text, bottom: true });
+      this.text(c, l.when || ' ', x * u, (y + 6.4) * u, box, 60, { weight: 600, color: b.text });
+      const [qx, qy] = tall ? [3, 34.5] : l.qr; this.code(c, qx * u, qy * u, (tall ? 9 : 8) * u, (tall ? 11 : 10) * u);
+      return;
+    }
+    if (what === 'music') { this.ground(c, 'keys', w, h, b); this.text(c, 'Play something? Talk to us.', pad, h - pad, tall ? wide : 34 * u, 96, { color: b.text, bottom: true, lines: tall ? 3 : 2 }); return; }
+    c.fillStyle = b.ground; c.fillRect(0, 0, w, h);
+    if (what === 'message') {
+      const top = tall ? 560 : 260;
+      this.text(c, this.churchName(), pad, top, wide, 44, { serif: false, weight: 500, color: b.muted });
+      c.fillStyle = b.accent; c.beginPath(); c.roundRect(pad, top + 96, 120, 12, 6); c.fill();
+      this.text(c, s.saying, pad, top + 160, wide, 148, { color: b.text, lines: tall ? 5 : 3 });
+    } else if (what === 'times') {
+      this.text(c, 'This Sunday', pad, tall ? 520 : 150, wide, 96, { color: b.accent });
+      [['Sunday 9:00', 'First service'], ['Sunday 11:00', 'Second service']].forEach(([a, z], i) => {
+        const y = (tall ? 760 : 370) + i * (tall ? 260 : 230);
+        this.text(c, a, pad, y, tall ? wide : 18 * u, 88, { color: b.text, lines: 1 }); this.text(c, z, tall ? pad : 24 * u, y + (tall ? 108 : 22), 20 * u, 60, { weight: 600, color: b.muted, lines: 1 });
+      });
+      this.text(c, 'The main hall, through the double doors', pad, h - (tall ? 460 : 190), wide, 44, { serif: false, weight: 400, color: b.muted });
+    } else if (what === 'countdown') {
+      const mid = h / 2, clock = `${Math.floor(s.left / 60)}:${String(s.left % 60).padStart(2, '0')}`;
+      if (!s.left) { this.text(c, 'Welcome. Come on in.', pad, mid - 120, wide, 148, { color: b.text, align: 'center' }); return; }
+      this.text(c, 'The service begins in', pad, mid - (tall ? 240 : 300), wide, 72, { serif: false, weight: 500, color: b.muted, align: 'center', lines: 1 });
+      this.text(c, clock, pad, mid - (tall ? 110 : 150), wide, tall ? 330 : 440, { color: b.text, align: 'center', lines: 1 });
+    } else if (what === 'home') {
+      const g = c.createRadialGradient(w / 2, h * 1.08, 0, w / 2, h * 1.08, w * 0.62); g.addColorStop(0, `${b.accent}57`); g.addColorStop(1, `${b.accent}00`); c.fillStyle = g; c.fillRect(0, 0, w, h);
+      this.text(c, 'Welcome to', pad, h / 2 - 130, wide, 56, { serif: false, weight: 500, color: b.muted, align: 'center' });
+      this.text(c, this.churchName(), pad, h / 2 - 50, wide, 156, { color: b.text, align: 'center', lines: 1 });
+    } else {
+      this.text(c, 'Welcome', pad, h / 2 + 20, wide, 190, { color: b.text, bottom: true, lines: 1 });
+      this.text(c, 'We are glad you are here.', pad, h / 2 + 80, wide, 60, { weight: 600, color: b.muted });
+    }
+  }
+  // A screen, fading from what it had to what it has.
+  signOn(cv, id) {
+    const s = this.state, sign = SIGNS.find((x) => x.id === id), what = this.on(sign), c = cv.getContext('2d');
+    const key = [what, what === 'slide' ? s.live : what === 'message' ? s.saying : what === 'picnic' ? JSON.stringify(s.shown) : '', s.shown.brand].join();
+    const was = this.signs[id], now = performance.now();
+    if (!was || was.cv !== cv) this.signs[id] = { cv, key, at: -1e4 };
+    else if (was.key !== key) {
+      const old = document.createElement('canvas'); old.width = cv.width; old.height = cv.height; old.getContext('2d').drawImage(cv, 0, 0);
+      this.signs[id] = { cv, key, old, at: this.still() ? -1e4 : now };
+    }
+    const { old, at } = this.signs[id], t = Math.min(1, (now - at) / (what === 'slide' ? 250 : 700));
+    c.setTransform(cv.width / sign.w, 0, 0, cv.height / sign.h, 0, 0);
+    this.sign(c, what, sign.w, sign.h, s.shown);
+    if (t < 1 && old) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1 - t; c.drawImage(old, 0, 0); c.globalAlpha = 1; this.repaint(); }
+  }
+  editOn(cv) {
+    const c = cv.getContext('2d'), s = this.state;
+    c.setTransform(cv.width / 1920, 0, 0, cv.height / 1080, 0, 0);
+    this.sign(c, 'picnic', 1920, 1080, s.draft);
+    if (!s.grab) return;
+    c.fillStyle = 'rgb(255 255 255 / 0.34)';
+    for (let x = 1; x < 48; x += 1) for (let y = 1; y < 27; y += 1) c.fillRect(x * 40 - 1.5, y * 40 - 1.5, 3, 3);
+  }
   // Pictures
   cam(c, id, x = 0, y = 0, w = W, h = H) {
     const img = this.root && this.root.querySelector(`[data-cam="${id}"]`);
@@ -466,6 +647,8 @@ class Playground extends View {
     const { slides, prev, air, msg } = this.state, next = this.nextSlide();
     this.root.querySelectorAll('canvas[data-paint]').forEach((cv) => {
       const [kind, key] = cv.dataset.paint.split(':'), c = cv.getContext('2d');
+      if (kind === 'sign') { this.signOn(cv, key); return; }
+      if (kind === 'edit') { this.editOn(cv); return; }
       c.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
       if (kind === 'page') c.drawImage(key ? (Number(key) === this.state.page ? this.pageCv : this.pages[key].cv) : this.pageCv, 0, 0);
       else if (kind === 'room') c.drawImage(this.roomCv, 0, 0);
@@ -514,7 +697,8 @@ class Playground extends View {
     if (this.touching) this.lift();
     this.dot = null;
     this.cursor.classList.remove('is-shown');
-    this.setState({ mode: 'yours' });
+    // The hand may have been in the middle of a word, or of moving a part.
+    this.setState((s) => ({ mode: 'yours', grab: '', draft: s.draft.title === PICNIC.title.slice(0, s.draft.title.length) ? { ...s.draft, title: PICNIC.title } : s.draft }));
     this.repaint();
   }
   toggle = () => {
@@ -584,6 +768,24 @@ class Playground extends View {
     }[this.app]?.[k];
     if (act) { e.preventDefault(); act(); }
   };
+  signsView() {
+    const s = this.state, same = (a, b) => JSON.stringify(a) === JSON.stringify(b), draft = (o) => this.setState((x) => ({ draft: { ...x.draft, ...o } }));
+    const live = this.liveSlide().name, published = same(s.draft, s.sent);
+    const now = { slide: `Live: ${live}`, message: 'Your message' };
+    return {
+      signs: SIGNS.map((g) => { const what = this.on(g), name = now[what] || SIGN_NAMES[what]; return { ...g, w: g.w / 2, h: g.h / 2, cls: `play-sign play-sign--${g.id}${s.net ? '' : ' is-off'}`, now: s.net ? name : 'No network, playing on', says: `${g.name}: ${name}` }; }),
+      draft: s.draft, published, publish: this.publish, pubSays: !published ? 'Not on the screens yet' : same(s.sent, s.shown) ? 'On the screens' : 'Waiting for the network',
+      editCls: `play-canvas${s.grab ? ' is-grabbing' : ''}`,
+      parts: Object.entries(PARTS).map(([id, [w, h]]) => ({ id, label: `${id === 'qr' ? 'The sign-up code' : 'The words'}. Drag it, or move it with the arrow keys.`, cls: `play-part${s.grab === id ? ' is-on' : ''}`, box: `left:${(s.draft[id][0] / 48) * 100}%;top:${(s.draft[id][1] / 27) * 100}%;width:${(w / 48) * 100}%;height:${(h / 27) * 100}%`, ...this.part(id) })),
+      write: { title: (e) => draft({ title: e.target.value }), when: (e) => draft({ when: e.target.value }), say: (e) => this.setState({ say: e.target.value }) },
+      grounds: GROUNDS.map((g) => ({ ...g, on: g.id === s.draft.ground, css: g.src ? `url(/assets/img/${g.src}.jpg) center / cover` : BRANDS[s.draft.brand].ground, pick: () => draft({ ground: g.id }) })),
+      brands: BRANDS.map((b, i) => ({ name: b.name, no: i, on: i === s.draft.brand, css: `linear-gradient(115deg, ${b.ground} 62%, ${b.accent} 62%)`, pick: () => draft({ brand: i }) })),
+      moments: MOMENTS.map((m) => ({ id: m.id, name: m.name, time: m.time, on: m.id === s.moment, pick: () => this.setState({ moment: m.id, turn: 0, left: 482 }) })),
+      noSlides: s.moment !== 'service' || !this.nextSlide(),
+      say: s.say, saying: !!s.saying, sayWord: s.saying ? 'Take it down' : 'Show it now', cannotSay: !s.net || (!s.saying && !s.say.trim()), send: () => this.setState((x) => ({ saying: x.saying ? '' : x.say.trim() })),
+      unplugged: !s.net, netWord: s.net ? 'Unplug the network' : 'Plug it back in', unplug: this.unplug,
+    };
+  }
   view() {
     const s = this.state, live = this.liveSlide(), next = this.nextSlide();
     const flags = (keys, v) => Object.fromEntries(keys.map((k) => [k, k === v]));
@@ -624,6 +826,8 @@ class Playground extends View {
       colours: COLOURS.map((c, i) => ({ ...c, no: i, on: c.hex === s.colour, pick: set({ colour: c.hex }) })),
       roomNow: this.app === 'teach' ? (s.held ? 'Held where it was' : 'Following the page') : s.black ? 'Black' : s.clear ? 'Words cleared' : live.name,
       homeNow: !s.air ? 'Off air' : quiet ? 'Live, no sound' : 'Live',
+      // Display
+      ...(this.app === 'display' ? this.signsView() : {}),
       // The simulation
       toggle: this.toggle,
       playWord: { ready: 'Play', playing: 'Pause', paused: 'Play', yours: 'Show me again', done: 'Play again' }[s.mode],
