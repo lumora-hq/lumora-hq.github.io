@@ -376,6 +376,15 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
 .stage__line i.run { animation: glint 1.4s var(--ease) both; }
 .stage__row, .stage__notes { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 28px; align-items: center; }
 .stage__notes { margin-top: 22px; align-items: start; font-size: 14px; color: var(--text-3); }
+.stage__notes--4 { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+/* The two places the line ends up: the TV at home, and a screen on the overflow room's wall. */
+.stage__screens { display: grid; gap: 16px; width: 100%; max-width: 310px; margin-inline: auto; }
+.stage__screens .lyric { font-size: 12px; }
+.sign { padding: 5px; border-radius: 8px; background: #050609; border: 1px solid rgb(255 255 255 / 0.12); }
+.sign__screen { border-radius: 4px; background: linear-gradient(215deg, #3a2a78, #9c2f6e 55%, #ee8f4a); }
+.sign__screen.fadeset > .lyric { inset: 0; display: grid; place-content: center; font-size: 13px; line-height: 1.45; text-shadow: 0 1px 8px rgb(9 6 18 / 0.7); }
+.sign__name { display: flex; justify-content: space-between; padding: 6px 6px 2px; font-size: 11px; color: var(--text-3); }
+.sign__name .app { font: 400 10px var(--mono); }
 .stage__notes div { display: flex; gap: 12px; }
 .stage__notes i { font: 400 12px var(--mono); font-style: normal; color: var(--accent-text); padding-top: 2px; }
 .stage__notes b { font-weight: 500; color: var(--text); }
@@ -469,6 +478,9 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
   .sec { padding-top: 96px; }
   .card { padding: 28px; }
   .chapter__shot { margin: 0 -80px -80px 0; }
+}
+@media (min-width: 700px) and (max-width: 1060px) {
+  .stage__screens { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 28px; max-width: 660px; }
 }
 @media (max-width: 480px) {
   .either { grid-template-columns: minmax(0, 1fr); gap: 32px; }
