@@ -209,7 +209,9 @@
 .play-part:hover{outline-color:#fff}
 .play-part:is(.is-on,:focus-visible){outline:2px solid var(--focus)}
 .is-grabbing .play-part{cursor:grabbing!important}
-.play-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;padding-top:16px}
+.play-form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 18px;padding-top:16px}
+.play-form>*{grid-column:span 3}.play-form>.play-designs{grid-column:span 4}.play-designs+div{grid-column:span 2}
+.play-designs .play-look{padding:0;overflow:hidden}.play-designs canvas{height:100%;aspect-ratio:auto;object-fit:cover}
 .play-form .play-lab{display:block;padding-bottom:6px}
 .play-signs :is(.play-btn,.play-look,input){min-height:40px;height:40px}
 .play-from{display:flex;align-items:center;gap:7px}.play-from img{width:20px;height:20px}
@@ -259,7 +261,7 @@
 .play-sign--front{grid-column:1/-1;grid-row:auto}.play-sign--desk{grid-row:auto}
 .play-sign__pic{padding:3px;border-radius:6px}.play-sign figcaption{padding-top:5px;font-size:12px}.play-sign--desk figcaption{display:none}
 .play--display .play-win__bar{display:grid;grid-template-columns:1fr auto;gap:0 10px}.play--display .play-win__bar .play-btn{grid-area:1/2/3/3}.play--display .play-grow{display:none}
-.play-signs .play-edit{padding:0}.play-table{padding:0}.play-signs :is(.play-btn,.play-look,input){min-height:44px;height:44px}.play-signs .play-sep{display:block;margin:2px 0}.play-form{gap:12px}.play-form input,.play-signs input{font-size:16px}
+.play-signs .play-edit{padding:0}.play-table{padding:0}.play-signs :is(.play-btn,.play-look,input){min-height:44px;height:44px}.play-signs .play-sep{display:block;margin:2px 0}.play-form{gap:12px}.play-form>:is(.play-designs,.play-designs+div){grid-column:1/-1}.play-form input,.play-signs input{font-size:16px}
 }
 @media (max-width:380px){
 .play-win__bar{gap:6px;padding:8px 10px}.play-win__bar .play-pill{padding:0 7px;letter-spacing:.02em}.play-win__bar b{font-size:14px;letter-spacing:-.02em}.play-win__bar>.play-btn{padding:0 8px;font-size:14px}

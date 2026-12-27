@@ -127,22 +127,175 @@ const SIGNS = [
   { id: 'hall', name: 'East hallway', w: 1920, h: 1080, at: 2 }, { id: 'over', name: 'Overflow room', w: 1920, h: 1080, at: 3 },
 ];
 const MOMENTS = [
-  { id: 'week', name: 'A weekday', time: 'Wed 14:10', items: ['picnic', 'times', 'picnic', 'music'] },
+  { id: 'week', name: 'A weekday', time: 'Wed 14:10', items: ['notice', 'times', 'water', 'beams'] },
   { id: 'before', name: 'Before church', time: 'Sun 8:52', items: ['countdown'] },
-  { id: 'service', name: 'In the service', time: 'Sun 9:15', items: ['welcome', 'picnic', 'music'] },
+  { id: 'service', name: 'In the service', time: 'Sun 9:15', items: ['notice', 'welcome', 'paper'] },
 ];
-const SIGN_NAMES = { picnic: 'Harbor picnic', times: 'Sunday times', music: 'Join the music team', countdown: 'Next service', welcome: 'Welcome', home: 'The built-in welcome' };
+const SIGN_NAMES = { times: 'Sunday times', countdown: 'Next service', welcome: 'Welcome' };
 const BRANDS = [
-  { name: 'Harbor blue', ground: '#0f2430', text: '#f7f4ec', muted: '#b5c4c9', accent: '#f2b84b' },
-  { name: 'Wine', ground: '#3a1220', text: '#fbf1ea', muted: '#dcbcc0', accent: '#ff9d7a' },
-  { name: 'Forest', ground: '#12301f', text: '#f3f6ea', muted: '#b9cdb8', accent: '#c9e265' },
+  { name: 'Harbor blue', ground: '#0f2430', text: '#f7f4ec', muted: '#b5c4c9', accent: '#f2b84b', mid: '#d55d59' },
+  { name: 'Wine', ground: '#3a1220', text: '#fbf1ea', muted: '#dcbcc0', accent: '#ff9d7a', mid: '#da5468' },
+  { name: 'Forest', ground: '#12301f', text: '#f3f6ea', muted: '#b9cdb8', accent: '#c9e265', mid: '#3f9a6b' },
 ];
-const GROUNDS = [{ id: 'harbor', name: 'Lighthouse at sunset', src: 'harbor' }, { id: 'keys', name: 'Hands on the piano', src: 'cam-keys' }, { id: 'plain', name: 'No picture' }];
-const LAYOUT = { title: 'Picnic', when: 'Saturday at noon, on the green', ground: 'plain', brand: 0, words: [4, 15], qr: [20, 2] };
-// How much of the layout's grid, 48 by 27, each part takes.
-const PARTS = { words: [30, 9], qr: [8, 10] };
+// Example designs: a picture, and where the words and the sign-up code go on the layout's grid, 48 by 27.
+const DESIGNS = [
+  { id: 'waves', name: 'Harbor picnic', eyebrow: 'Everyone welcome', title: 'Picnic by the harbor', when: 'Saturday at noon, on the green', words: [3, 14], qr: [37, 15], face: '' },
+  { id: 'harbor', name: 'Sunset walk', eyebrow: 'This Friday', title: 'Sunset walk', when: 'Meet at the lighthouse, 7:30', words: [3, 14], qr: [20, 2], face: '' },
+  { id: 'water', name: 'Baptism Sunday', eyebrow: 'Come and see', title: 'Baptism Sunday', when: 'After the second service', words: [3, 14], qr: [37, 15], face: 'italic' },
+  { id: 'beams', name: 'Night of worship', eyebrow: 'Friday 7 pm', title: 'Night of worship', when: 'Doors open at half past six', words: [3, 14], qr: [37, 15], face: 'loud' },
+  { id: 'paper', name: 'New series', eyebrow: 'A new series', title: 'Abide', when: 'Six weeks in John 15', words: [3, 14], qr: [37, 15], face: 'huge' },
+];
+const LAYOUT = { ...DESIGNS[0], brand: 0 };
+// How much of the grid each part takes.
+const PARTS = { words: [31, 11], qr: [8, 10] };
 // The address of Display's page as a QR code: 29 rows of 29 modules, each row a number.
 const QR = '8u1k73 4igx1d 6he4pp 6hh0m5 6gh1zx 4jcta9 8tz2pr 152io 31rvfx 5a6v9p 1go6la 5c4lpi 48e25k 6uyc2w 403if7 46gqar 3qbern r8dbf 5n74j3 20b8k9 6cv8qm mxhv 8u8uak 4jj66s 6gfrp5 6h0a1h 6gfbbp 4jdxgq 8tfcgq'.split(' ').map((n) => parseInt(n, 36));
+const VERSES = {
+  welcome: ['*Good morning.', 'We’re glad you’re here.'], ag1: ['*Amazing grace!', 'how sweet the sound,', 'That saved a wretch like me!'],
+  ag2: ['I once was lost, but now am', '*found,', 'Was blind, but now I see.'], ag3: ['’Twas grace that taught my heart to fear,', '*And grace', 'my fears relieved;'],
+  ag4: ['How precious did that', '*grace appear', 'The hour I first believed!'], jn1: ['*I am the vine,', 'ye are the branches: He that abideth in me,', 'and I in him,'],
+  jn2: ['the same bringeth forth', '*much fruit:', 'for without me ye can do nothing.'], bless: ['The LORD', '*bless thee,', 'and keep thee.'],
+};
+// Chance that falls the same way every time, so that a picture is the same picture.
+const dice = (seed) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+const mix = (a, b, t) => `#${[1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('')}`;
+const LEAD = '#0a0713';
+// Panes of glass in rings round a point; `tint` colours one by its middle: its place, and how far out it is.
+const panes = (c, x, y, seed, tint, n = 26) => {
+  const chance = dice(seed), rings = [70, 140, 215, 300, 395, 500, 620, 760, 920, 1110, 1340];
+  const at = rings.map((r, i) => Array.from({ length: n }, (_, j) => { const a = ((j + (i % 2) / 2 + (chance() - 0.5) * 0.45) / n) * Math.PI * 2, far = r * (1 + (chance() - 0.5) * 0.09); return [x + Math.cos(a) * far, y + Math.sin(a) * far]; }));
+  c.strokeStyle = LEAD; c.lineWidth = 6; c.lineJoin = 'round';
+  const pane = (p) => { const mx = (p[0][0] + p[1][0] + p[2][0]) / 3, my = (p[0][1] + p[1][1] + p[2][1]) / 3; c.fillStyle = tint(mx, my, Math.hypot(mx - x, my - y), chance); c.beginPath(); p.forEach((q) => c.lineTo(...q)); c.closePath(); c.fill(); c.stroke(); };
+  c.fillStyle = tint(x, y, 0, chance); c.beginPath(); c.arc(x, y, 80, 0, 7); c.fill();
+  for (let i = 0; i + 1 < rings.length; i += 1) for (let j = 0; j < n; j += 1) {
+    const a = at[i][j], b = at[i][(j + 1) % n], m = at[i + 1][(j + (i % 2)) % n], o = at[i + 1][(j + (i % 2) + n - 1) % n];
+    pane([a, b, m]); pane([a, m, o]);
+  }
+};
+const hsl = (h, s, l) => `hsl(${h} ${s}% ${l}%)`;
+// A part of the window with an edge of its own: hills, or the sea.
+const piece = (c, edge, x, y, seed, tint) => {
+  const path = () => { c.beginPath(); c.moveTo(0, H); for (let i = 0; i <= W; i += 16) c.lineTo(i, edge(i)); c.lineTo(W, H); c.closePath(); };
+  c.save(); path(); c.clip(); panes(c, x, y, seed, tint, 22); c.restore();
+  c.strokeStyle = LEAD; c.lineWidth = 11; path(); c.stroke();
+};
+const disc = (c, x, y, r, from, to) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, from); g.addColorStop(1, to); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.strokeStyle = LEAD; c.lineWidth = 9; c.stroke(); };
+const glow = (c, x, y, r, color, w = W, h = H) => { c.globalCompositeOperation = 'screen'; const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, color); g.addColorStop(1, 'rgb(0 0 0 / 0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over'; };
+const dawn = (k) => (x, y, d, chance) => { const t = Math.min(1, (d / 1000) * (1.25 - 0.4 * k)); return hsl(44 - 155 * t ** 0.85 + (chance() - 0.5) * 24, 80 - 14 * t, 62 - 42 * t + (chance() - 0.5) * 16); };
+const land = (h, l) => (x, y, d, chance) => hsl(h + (chance() - 0.5) * 34, 52, l + (chance() - 0.5) * 14);
+const GLASS = [
+  // Good morning: the sun at the edge of the hills.
+  (c) => { panes(c, 640, 640, 7, dawn(0.2)); disc(c, 640, 610, 120, '#fff6dc', '#ffb84f'); piece(c, (x) => 590 + Math.sin(x / 210) * 36, 300, 800, 31, land(265, 24)); glow(c, 640, 610, 560, 'rgb(255 170 80 / 0.45)'); },
+  // Amazing grace: a rose window.
+  (c) => {
+    panes(c, 640, 350, 5, (x, y, d, chance) => (d < 300 ? hsl(330 + d / 6 + (chance() - 0.5) * 20, 70, 34 + chance() * 14) : dawn(0)(x, y, d, chance)), 24);
+    for (let i = 0; i < 12; i += 1) { const a = (i / 12) * Math.PI * 2; c.save(); c.translate(640 + Math.cos(a) * 420, 350 + Math.sin(a) * 420); c.rotate(a); c.scale(1.5, 1); disc(c, 0, 0, 62, i % 2 ? '#ffe09a' : '#ff9fb2', i % 2 ? '#e8862e' : '#a3245f'); c.restore(); }
+    glow(c, 640, 350, 700, 'rgb(190 70 190 / 0.3)');
+  },
+  // Lost, and found: one star over the sea, and its light on the water.
+  (c) => {
+    panes(c, 1010, 130, 11, (x, y, d, chance) => hsl(228 - d / 18 + (chance() - 0.5) * 26, 62, Math.max(12, 52 - d / 17) + (chance() - 0.5) * 9));
+    c.save(); c.translate(1010, 130); c.fillStyle = '#fff3cf'; c.strokeStyle = LEAD; c.lineWidth = 7; c.beginPath(); for (let i = 0; i < 16; i += 1) { const a = (i / 16) * Math.PI * 2, d = i % 2 ? 26 : i % 4 ? 62 : 118; c.lineTo(Math.cos(a) * d, Math.sin(a) * d); } c.closePath(); c.fill(); c.stroke(); c.restore();
+    piece(c, (x) => 545 + Math.sin(x / 95) * 13, 1010, 420, 17, (x, y, d, chance) => (Math.abs(x - 1010) < 40 + (y - 540) * 0.7 ? hsl(44, 80, 52 + chance() * 20) : hsl(196 + chance() * 26, 66, 18 + chance() * 17)));
+    glow(c, 1010, 130, 620, 'rgb(150 180 255 / 0.4)');
+  },
+  // Fears relieved: day comes over the mountains.
+  (c) => {
+    panes(c, 170, 130, 13, dawn(0.7)); disc(c, 170, 130, 104, '#fffbe6', '#ffcb5e');
+    const peak = (a, b) => (x) => 700 - Math.max(...a.map(([m, h]) => h - Math.abs(x - m) * b));
+    piece(c, peak([[900, 330], [1180, 260], [560, 170]], 0.62), 900, 380, 23, land(288, 34)); piece(c, peak([[180, 150], [700, 190], [1090, 160]], 0.4), 640, 900, 29, land(222, 24));
+    glow(c, 170, 130, 760, 'rgb(255 180 90 / 0.5)');
+  },
+  // The first hour: high sun, green hills and a path home.
+  (c) => {
+    panes(c, 640, 90, 19, (x, y, d, chance) => hsl(46 + Math.min(160, d / 3.6) + (chance() - 0.5) * 20, 76, 64 - d / 32 + (chance() - 0.5) * 12)); disc(c, 640, 60, 118, '#fffdf0', '#ffd873');
+    piece(c, (x) => 520 + Math.sin(x / 190 + 1) * 46, 900, 700, 37, land(150, 30)); piece(c, (x) => 610 + Math.sin(x / 250 + 3.4) * 36, 200, 860, 41, (x, y, d, chance) => (Math.abs(x - 640 - Math.sin(y / 40) * 40) < (y - 560) * 0.62 ? hsl(42, 78, 56 + chance() * 14) : hsl(112 + chance() * 30, 50, 24 + chance() * 14)));
+    glow(c, 640, 60, 640, 'rgb(255 220 130 / 0.45)');
+  },
+  // The vine, twice: in leaf, then in fruit.
+  ...[0, 1].map((fruit) => (c) => {
+    const chance = dice(43 + fruit);
+    panes(c, 640, 360, 47 + fruit, (x, y, d, roll) => (fruit ? hsl(34 - d / 14 + roll() * 18, 70, 42 - d / 45 + roll() * 12) : hsl(170 + roll() * 50, 52, 20 + roll() * 16)));
+    [[(t) => 90 + Math.sin(t * 7) * 34, 1], [(t) => 625 + Math.sin(t * 6 + 2) * 30, -1]].forEach(([line, way]) => {
+      const stem = () => { c.beginPath(); for (let t = 0; t <= 1.001; t += 0.02) c.lineTo(t * W, line(t)); }; c.lineCap = 'round'; c.strokeStyle = LEAD; c.lineWidth = 30; stem(); c.stroke(); c.strokeStyle = '#a4693a'; c.lineWidth = 17; stem(); c.stroke();
+      for (let i = 0; i < 13; i += 1) {
+        const t = (i + 0.5) / 13, x = t * W, y = line(t), up = i % 2 ? 1 : -1;
+        if (fruit && i % 3 === 1) { [[-30, 34], [2, 30], [34, 34], [-15, 64], [18, 64], [2, 94]].forEach(([dx, dy]) => disc(c, x + dx, y + dy * (way > 0 ? 1 : -1), 21, '#d79bff', '#6a2399')); continue; }
+        c.save(); c.translate(x, y); c.rotate(up * 0.9 + chance() * 0.7 + (up < 0 ? Math.PI : 0)); c.fillStyle = hsl(84 + chance() * 56, 60, 36 + chance() * 18); c.strokeStyle = LEAD; c.lineWidth = 7; c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(28, -58, 92, -52, 116, 0); c.bezierCurveTo(92, 52, 28, 58, 0, 0); c.fill(); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(94, 0); c.lineWidth = 4; c.stroke(); c.restore();
+      }
+    });
+  }),
+  // The blessing: light from above.
+  (c) => { panes(c, 640, -40, 53, (x, y, d, chance) => { const ray = Math.floor((Math.atan2(y + 40, x - 640) / Math.PI) * 13) % 2; return hsl((ray ? 44 : 270) + (chance() - 0.5) * 24, 70, (ray ? 66 : 40) - d / 34 + (chance() - 0.5) * 10); }); glow(c, 640, 0, 760, 'rgb(255 214 130 / 0.55)'); },
+];
+// The pictures behind Display's own layouts, in a church's colours.
+const soft = (c, w, h, from, to, color) => { const g = c.createLinearGradient(0, h * from, 0, h * to); g.addColorStop(0, `${color}00`); g.addColorStop(1, `${color}d9`); c.fillStyle = g; c.fillRect(0, 0, w, h); };
+// Between the ground and the accent the light goes by way of a colour of its own (`mid`): mixed straight, blue and gold make mud.
+const PAINT = {
+  // A low sun over layers of sea.
+  waves(c, w, h, b) {
+    const sky = c.createLinearGradient(0, 0, 0, h * 0.6), x = w * (h > w ? 0.5 : 0.66), y = h * 0.44, r = Math.min(w, h) * 0.2;
+    sky.addColorStop(0, mix(b.ground, '#000000', 0.25)); sky.addColorStop(0.5, mix(b.ground, b.mid, 0.5)); sky.addColorStop(0.8, mix(b.mid, b.accent, 0.45)); sky.addColorStop(1, mix(b.accent, b.text, 0.25)); c.fillStyle = sky; c.fillRect(0, 0, w, h);
+    for (let i = 5; i > 0; i -= 1) { c.fillStyle = `${b.text}12`; c.beginPath(); c.arc(x, y, r * (1 + i * 0.42), 0, 7); c.fill(); }
+    c.fillStyle = mix(b.accent, '#ffffff', 0.62); c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+    for (let i = 0; i < 9; i += 1) {
+      const t = i / 8, top = h * (0.46 + t * 0.44), swell = 14 + i * 7, long = 150 + i * 46;
+      const line = () => { c.beginPath(); for (let q = -20; q <= w + 20; q += 14) c.lineTo(q, top + Math.sin(q / long + i * 1.9) * swell + Math.sin(q / (long * 0.43) + i) * swell * 0.35); };
+      line(); c.lineTo(w, h); c.lineTo(0, h); c.closePath(); c.fillStyle = mix(mix(b.mid, b.ground, 0.4), mix(b.ground, '#000000', 0.32), t ** 0.6); c.fill();
+      line(); c.strokeStyle = `${b.text}${['66', '55', '44', '38', '2c', '22', '1a', '14', '10'][i]}`; c.lineWidth = 4; c.stroke();
+    }
+    const chance = dice(3); c.fillStyle = `${mix(b.accent, '#ffffff', 0.6)}b0`;
+    for (let i = 0; i < 34; i += 1) { const t = chance(), wide = r * (0.25 + t * 0.9) * (0.4 + chance()); c.beginPath(); c.roundRect(x - wide / 2 + (chance() - 0.5) * r * 0.9, h * (0.49 + t * 0.26), wide, 5, 3); c.fill(); }
+    soft(c, w, h, 0.5, 1, mix(b.ground, '#000000', 0.3));
+  },
+  // Rings on still water, with the light broken in it.
+  water(c, w, h, b) {
+    const x = w * (h > w ? 0.5 : 0.68), y = h * 0.36, g = c.createRadialGradient(x, y, 0, x, y, Math.max(w, h) * 0.8), lit = mix(b.ground, '#7fe3ee', 0.62);
+    g.addColorStop(0, mix(lit, '#ffffff', 0.35)); g.addColorStop(0.35, lit); g.addColorStop(1, mix(b.ground, '#000000', 0.2)); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    const chance = dice(9); c.globalCompositeOperation = 'screen'; c.lineCap = 'round';
+    for (let i = 0; i < 150; i += 1) { const px = chance() * w, py = chance() * h, d = 40 + chance() * 130; c.strokeStyle = `rgb(200 250 255 / ${0.04 + chance() * 0.13})`; c.lineWidth = 3 + chance() * 9; c.beginPath(); c.moveTo(px, py); c.bezierCurveTo(px + d * 0.3, py - d * 0.35, px + d * 0.7, py + d * 0.35, px + d, py - d * 0.1); c.stroke(); }
+    c.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < 15; i += 1) { const r = 34 + i ** 1.45 * 26; c.lineWidth = Math.max(3, 17 - i); c.strokeStyle = `rgb(255 255 255 / ${0.8 - i * 0.05})`; c.beginPath(); c.ellipse(x, y, r, r * 0.42, 0, 0, 7); c.stroke(); c.strokeStyle = `${mix(b.ground, '#000000', 0.3)}55`; c.beginPath(); c.ellipse(x, y + 13, r, r * 0.42, 0, 0, 7); c.stroke(); }
+    c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x, y - 210); c.bezierCurveTo(x + 14, y - 150, x + 44, y - 130, x + 44, y - 92); c.arc(x, y - 92, 44, 0, Math.PI); c.bezierCurveTo(x - 44, y - 130, x - 14, y - 150, x, y - 210); c.fill();
+    soft(c, w, h, 0.42, 1, mix(b.ground, '#000000', 0.35));
+  },
+  // Stage lights in haze, and the people in front of them.
+  beams(c, w, h, b) {
+    c.fillStyle = mix(b.ground, '#05030c', 0.72); c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'screen';
+    const hues = [b.accent, '#b04cff', '#ff4f8b', '#3fa9ff', b.accent, '#b04cff', '#ff7a45'];
+    hues.forEach((hue, i) => { const x = w * ((i + 0.5) / hues.length), lean = (0.5 - (i + 0.5) / hues.length) * w * 0.95 + (i % 2 ? 150 : -150), far = h * 0.86, g = c.createLinearGradient(x, 0, x + lean, far); g.addColorStop(0, `${hue}e0`); g.addColorStop(0.5, `${hue}58`); g.addColorStop(1, `${hue}00`); c.fillStyle = g; c.beginPath(); c.moveTo(x - 9, -10); c.lineTo(x + 9, -10); c.lineTo(x + lean + 170, far); c.lineTo(x + lean - 170, far); c.fill(); });
+    hues.forEach((hue, i) => glow(c, w * ((i + 0.5) / hues.length), 0, 170, '#ffffff', w, h)); c.globalCompositeOperation = 'screen';
+    const chance = dice(15); for (let i = 0; i < 170; i += 1) { c.fillStyle = `rgb(255 255 255 / ${chance() * 0.4})`; c.beginPath(); c.arc(chance() * w, chance() * h * 0.8, 1 + chance() * 4, 0, 7); c.fill(); }
+    c.globalCompositeOperation = 'source-over'; c.fillStyle = '#04030a'; c.strokeStyle = '#04030a'; c.lineCap = 'round';
+    for (let row = 0; row < 2; row += 1) for (let x = -20 + row * 50; x < w + 60; x += 112) { const y = h * (0.83 + row * 0.07) + chance() * 40; c.beginPath(); c.arc(x, y, 33, 0, 7); c.fill(); c.beginPath(); c.ellipse(x, y + 118, 66, 92, 0, 0, 7); c.fill(); if (chance() > 0.45) { c.lineWidth = 21; [-1, 1].forEach((k) => { c.beginPath(); c.moveTo(x + k * 44, y + 70); c.quadraticCurveTo(x + k * 74, y - 20, x + k * (50 + chance() * 22), y - 95 - chance() * 45); c.stroke(); }); } }
+    soft(c, w, h, 0.34, 0.95, '#04030a');
+  },
+  // Cut paper, one sheet under another.
+  paper(c, w, h, b) {
+    const x = w * (h > w ? 0.56 : 0.7), y = h * (h > w ? 0.3 : 0.42), big = Math.max(w, h);
+    c.fillStyle = mix(b.ground, '#000000', 0.2); c.fillRect(0, 0, w, h);
+    for (let i = 9; i >= 0; i -= 1) {
+      const r = big * (0.055 + i * 0.062), t = i / 9; c.save(); c.shadowColor = 'rgb(0 0 0 / 0.5)'; c.shadowBlur = 34; c.shadowOffsetY = 14;
+      c.fillStyle = i === 0 ? mix(b.accent, '#ffffff', 0.75) : i < 5 ? mix(mix(b.accent, '#ffffff', 0.22), mix(b.accent, '#d2356b', 0.72), (i - 1) / 4) : mix(mix(b.accent, '#d2356b', 0.72), b.ground, ((i - 4) / 5) ** 0.7);
+      c.beginPath(); for (let a = 0; a < Math.PI * 2; a += 0.05) { const d = r * (1 + 0.13 * Math.sin(a * 3 + i * 0.55) + 0.07 * Math.sin(a * 5 - i * 0.8) + 0.03 * Math.sin(a * 9 + i)); c.lineTo(x + Math.cos(a) * d * 1.12, y + Math.sin(a) * d); } c.closePath(); c.fill(); c.restore();
+    }
+    const g = c.createLinearGradient(0, 0, w * 0.75, 0); g.addColorStop(0, `${mix(b.ground, '#000000', 0.25)}cc`); g.addColorStop(1, `${b.ground}00`); c.fillStyle = g; c.fillRect(0, 0, w, h); soft(c, w, h, 0.45, 1, mix(b.ground, '#000000', 0.3));
+  },
+  // Light through an arched window, arch within arch.
+  arch(c, w, h, b) {
+    const tall = h > w, x = tall ? w / 2 : w * 0.79, foot = tall ? h * 0.45 : h * 1.02, wide = tall ? w * 0.4 : w * 0.17, up = tall ? h * 0.24 : h * 0.52;
+    const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, mix(b.ground, '#000000', 0.3)); g.addColorStop(1, mix(b.ground, b.mid, 0.16)); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    glow(c, x, foot - up * 0.6, wide * 3.6, `${b.accent}66`, w, h);
+    for (let i = 0; i < 8; i += 1) { const r = wide * (1 - i * 0.12), top = foot - up; c.save(); c.shadowColor = 'rgb(0 0 0 / 0.35)'; c.shadowBlur = 24; c.fillStyle = i === 7 ? mix(b.accent, '#ffffff', 0.82) : (i < 4 ? mix(mix(b.ground, b.mid, 0.35), b.mid, i / 3) : mix(b.mid, mix(b.accent, '#ffffff', 0.45), (i - 3) / 3)); c.beginPath(); c.moveTo(x - r, foot); c.lineTo(x - r, top); c.arc(x, top, r, Math.PI, 0); c.lineTo(x + r, foot); c.fill(); c.restore(); }
+    if (tall) { c.fillStyle = mix(b.accent, b.ground, 0.4); c.fillRect(x - wide * 1.12, foot, wide * 2.24, 14); }
+  },
+  // The sun coming up, ray by ray.
+  burst(c, w, h, b) {
+    const x = w / 2, y = h * 1.02, far = Math.hypot(w, h);
+    for (let i = 0; i < 36; i += 1) { const a = Math.PI + (i / 36) * Math.PI, g = c.createRadialGradient(x, y, 0, x, y, far * 0.95); g.addColorStop(0, mix(b.accent, b.mid, i % 2 ? 0.15 : 0.6)); g.addColorStop(0.45, mix(b.ground, b.mid, i % 2 ? 0.55 : 0.28)); g.addColorStop(1, mix(b.ground, '#000000', i % 2 ? 0.1 : 0.32)); c.fillStyle = g; c.beginPath(); c.moveTo(x, y); c.arc(x, y, far, a, a + Math.PI / 36 + 0.002); c.fill(); }
+    for (let i = 5; i >= 0; i -= 1) { const r = Math.min(w, h) * (0.13 + i * 0.055); c.fillStyle = i ? `${mix(b.accent, '#ffffff', 0.5 - i * 0.07)}${['ff', 'd0', 'a0', '70', '48', '28'][i]}` : mix(b.accent, '#ffffff', 0.8); c.beginPath(); c.arc(x, y, r, Math.PI, 0); c.fill(); }
+  },
+};
 const fresh = (app) => ({
   tool: 'pen', ink: 0, page: 0, held: false, slip: '',
   slides: PLAN, live: 'ag1', next: null, black: false, clear: false, look: 'dawn', query: '',
@@ -202,7 +355,7 @@ const hands = (play, run) => {
     },
     async type(at, key, text) {
       await glide(() => { const el = find(at); return el && middle(el, 0.2); });
-      for (let i = 1; i <= text.length; i += 1) { if (!run.dry) play.setState((s) => (key === 'draft.title' ? { draft: { ...s.draft, title: text.slice(0, i) } } : { [key]: text.slice(0, i) })); await wait(95); }
+      for (let i = 1; i <= text.length; i += 1) { if (!run.dry) play.setState({ [key]: text.slice(0, i) }); await wait(95); }
       await wait(400);
     },
     // Along points on the page, with the tool that is picked.
@@ -248,8 +401,8 @@ const hands = (play, run) => {
 };
 const ring = (x, y, rx, ry, turns = 1.08) => Array.from({ length: 41 }, (_, i) => { const a = -2.2 + (i / 40) * turns * Math.PI * 2; return [x + Math.cos(a) * rx, y + Math.sin(a) * ry]; });
 
-const PICNIC = { ...LAYOUT, title: 'Picnic by the harbor', ground: 'harbor', qr: [37, 14] };
-const DONE = { draft: PICNIC, sent: PICNIC, shown: PICNIC };
+const WALK = { ...LAYOUT, ...DESIGNS[1], qr: [37, 15] };
+const DONE = { draft: WALK, sent: WALK, shown: WALK };
 
 // What each simulation shows: a name, a line about it, and what happens. Each starts afresh.
 const SHOWS = {
@@ -292,11 +445,11 @@ const SHOWS = {
     ['Make it your church’s own', 'Its name, its icon and its colours. The app on the TV is yours.', async (h) => { await h.wait(400); await h.type('church', 'church', 'Grace Chapel'); await h.tap('colour:2', 700); await h.tap('colour:1', 1500); }],
   ],
   display: [
-    ['Make it, then publish', 'Write it, pick a picture, and put each part where you want it. The screens change when you publish, not before.', async (h) => {
-      h.set({ draft: { ...LAYOUT, title: '' } }); await h.wait(300); await h.type('title', 'draft.title', 'Picnic by the harbor'); await h.tap('ground:harbor', 500);
-      await h.carry('qr', [37, 14], 1200); await h.tap('publish', 2400);
+    ['Make it, then publish', 'Try a design, change its words and colours, and put each part where you want it. The screens change when you publish, not before.', async (h) => {
+      await h.wait(700); await h.tap('design:paper', 1100); await h.tap('design:beams', 1100); await h.tap('design:harbor', 900);
+      await h.carry('qr', [37, 15], 1200); await h.tap('publish', 2600);
     }],
-    ['The right thing at the right time', 'Playlists follow a schedule: the picnic on a weekday, a countdown on Sunday.', async (h) => {
+    ['The right thing at the right time', 'Playlists follow a schedule: what’s on this week on a weekday, a countdown on Sunday.', async (h) => {
       h.set({ ...DONE }); await h.wait(900); await h.tap('moment:before', 3200); await h.tap('moment:service', 1800);
     }],
     ['Follow Lumora Present', 'Press next in Present, and the slide changes at the front doors and in the overflow room too. The other screens keep their own playlist.', async (h) => {
@@ -475,16 +628,16 @@ class Playground extends View {
     if (s.saying) return 'message';
     if ((sign.id === 'over' || sign.id === 'front') && s.moment === 'service' && s.net) return 'slide';
     const { items } = MOMENTS.find((m) => m.id === s.moment);
-    return sign.id === 'over' && s.moment !== 'before' ? 'home' : items[(s.turn + sign.at) % items.length];
+    return items[(s.turn + sign.at) % items.length];
   }
   // Words in a box of the layout, as large as fit it.
-  text(c, words, x, y, w, size, { weight = 700, serif = true, color, align = 'left', lines = 2, bottom } = {}) {
+  text(c, words, x, y, w, size, { weight = 700, serif = true, slant = '', color, align = 'left', lines = 2, high = 1e4, bottom } = {}) {
     const face = serif ? SERIF : SANS;
     let rows;
     for (;; size *= 0.94) {
-      c.font = `${weight} ${size}px ${face}`; rows = [''];
+      c.font = `${slant}${weight} ${size}px ${face}`; rows = [''];
       words.split(' ').forEach((word) => { const now = rows[rows.length - 1], next = now ? `${now} ${word}` : word; if (!now || c.measureText(next).width <= w) rows[rows.length - 1] = next; else rows.push(word); });
-      if (size < 20 || (rows.length <= lines && rows.every((r) => c.measureText(r).width <= w))) break;
+      if (size < 20 || (rows.length <= lines && rows.length * size * 1.12 <= high && rows.every((r) => c.measureText(r).width <= w))) break;
     }
     c.fillStyle = color; c.textAlign = align; c.textBaseline = 'alphabetic';
     const step = size * 1.12, top = bottom ? y - step * (rows.length - 1) - size * 0.24 : y + size * 0.86;
@@ -497,56 +650,80 @@ class Playground extends View {
     QR.forEach((row, j) => { for (let i = 0; i < 29; i += 1) if ((row >> (28 - i)) & 1) c.fillRect(x + w * 0.07 + i * m, y + w * 0.07 + j * m, m + 0.4, m + 0.4); });
     c.font = `600 ${w * 0.125}px ${SANS}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Sign up', x + w / 2, y + (h + w * 0.93) / 2);
   }
-  ground(c, id, w, h, b) {
+  // The pictures behind the words, painted once in the church's colours for each shape of screen.
+  art(id, w, h, brand) {
+    this.arts = this.arts || {};
+    const key = [id, w, h, brand].join(), b = BRANDS[brand];
+    if (this.arts[key]) return this.arts[key];
+    const cv = document.createElement('canvas'); cv.width = w / 1.5; cv.height = h / 1.5;
+    const c = cv.getContext('2d'); c.scale(1 / 1.5, 1 / 1.5);
     c.fillStyle = b.ground; c.fillRect(0, 0, w, h);
-    if (id === 'plain') return;
+    PAINT[id](c, w, h, b);
+    this.arts[key] = cv;
+    return cv;
+  }
+  ground(c, id, w, h, brand) {
+    if (id !== 'harbor') { c.drawImage(this.art(id, w, h, brand), 0, 0, w, h); return; }
     // Cover the screen, whichever way up it is.
     const wide = Math.max(w, (h * 16) / 9); this.cam(c, id, (w - wide) / 2, (h - (wide * 9) / 16) / 2, wide, (wide * 9) / 16);
     const g = c.createLinearGradient(0, h * 0.35, 0, h); g.addColorStop(0, 'rgb(3 4 8 / 0)'); g.addColorStop(1, 'rgb(3 4 8 / 0.78)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
   }
+  // One line in spaced capitals.
+  eyebrow(c, words, x, y, color, size = 38) {
+    c.font = `700 ${size}px ${SANS}`; c.letterSpacing = `${size * 0.14}px`; c.fillStyle = color; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+    c.fillText(words.toUpperCase(), x, y); c.letterSpacing = '0px';
+  }
+  notice(c, l, w, h) {
+    const b = BRANDS[l.brand], tall = h > w, u = 40;
+    this.ground(c, l.id, w, h, l.brand);
+    const x = 3 * u, [cx, cy] = tall ? [3, 22] : l.words, box = (tall ? 21 : PARTS.words[0]) * u, foot = (cy + PARTS.words[1]) * u, left = tall ? x : cx * u;
+    this.text(c, l.when || ' ', left, foot, box, 54, { weight: 600, serif: false, color: b.text, bottom: true, lines: 1 });
+    const [size, style] = { huge: [330, {}], loud: [150, { serif: false, weight: 900 }], italic: [170, { slant: 'italic ', weight: 400 }] }[l.face] || [140, {}];
+    const high = this.text(c, (l.face === 'loud' ? l.title.toUpperCase() : l.title) || ' ', left, foot - 82, box, size, { color: b.text, bottom: true, lines: l.face === 'huge' ? 1 : 2, high: 270, ...style });
+    this.eyebrow(c, l.eyebrow, left, foot - 82 - high - 22, b.accent);
+    const [qx, qy] = tall ? [3, 34.5] : l.qr; this.code(c, qx * u, qy * u, (tall ? 9 : 8) * u, (tall ? 11 : 10) * u);
+  }
   sign(c, what, w, h, l) {
-    const s = this.state, b = BRANDS[l.brand], tall = h > w, u = 40, pad = 4 * u, wide = w - pad * 2;
+    const s = this.state, b = BRANDS[l.brand], tall = h > w, u = 40, pad = 3 * u, wide = w - pad * 2;
     if (what === 'slide') { c.fillStyle = '#000'; c.fillRect(0, 0, w, h); c.drawImage(this.roomCv, 0, 0, w, h); return; }
-    if (what === 'picnic') {
-      this.ground(c, l.ground, w, h, b);
-      const [x, y] = tall ? [3, 23] : l.words, box = (tall ? 21 : PARTS.words[0]) * u;
-      this.text(c, l.title || ' ', x * u, (y + 6) * u, box, 96, { color: b.text, bottom: true });
-      this.text(c, l.when || ' ', x * u, (y + 6.4) * u, box, 60, { weight: 600, color: b.text });
-      const [qx, qy] = tall ? [3, 34.5] : l.qr; this.code(c, qx * u, qy * u, (tall ? 9 : 8) * u, (tall ? 11 : 10) * u);
-      return;
-    }
-    if (what === 'music') { this.ground(c, 'keys', w, h, b); this.text(c, 'Play something? Talk to us.', pad, h - pad, tall ? wide : 34 * u, 96, { color: b.text, bottom: true, lines: tall ? 3 : 2 }); return; }
-    c.fillStyle = b.ground; c.fillRect(0, 0, w, h);
+    if (what === 'notice') { this.notice(c, l, w, h); return; }
+    const design = DESIGNS.find((d) => d.id === what);
+    if (design) { this.notice(c, { ...design, brand: l.brand }, w, h); return; }
     if (what === 'message') {
+      // As the app draws it: nothing behind the words, so that they are read at once.
       const top = tall ? 560 : 260;
+      c.fillStyle = b.ground; c.fillRect(0, 0, w, h);
       this.text(c, this.churchName(), pad, top, wide, 44, { serif: false, weight: 500, color: b.muted });
       c.fillStyle = b.accent; c.beginPath(); c.roundRect(pad, top + 96, 120, 12, 6); c.fill();
       this.text(c, s.saying, pad, top + 160, wide, 148, { color: b.text, lines: tall ? 5 : 3 });
     } else if (what === 'times') {
-      this.text(c, 'This Sunday', pad, tall ? 520 : 150, wide, 96, { color: b.accent });
-      [['Sunday 9:00', 'First service'], ['Sunday 11:00', 'Second service']].forEach(([a, z], i) => {
-        const y = (tall ? 760 : 370) + i * (tall ? 260 : 230);
-        this.text(c, a, pad, y, tall ? wide : 18 * u, 88, { color: b.text, lines: 1 }); this.text(c, z, tall ? pad : 24 * u, y + (tall ? 108 : 22), 20 * u, 60, { weight: 600, color: b.muted, lines: 1 });
+      this.ground(c, 'arch', w, h, l.brand);
+      const from = tall ? 960 : 170, room = tall ? wide : 23 * u;
+      this.eyebrow(c, this.churchName(), pad, from + 30, b.accent, tall ? 42 : 38);
+      this.text(c, 'This Sunday', pad, from + 60, room, tall ? 170 : 150, { slant: 'italic ', weight: 400, color: b.text, lines: 1 });
+      [['9:00', 'First service', 'Children’s groups upstairs'], ['11:00', 'Second service', 'Coffee in the garden after']].forEach(([a, z, more], i) => {
+        const y = from + (tall ? 290 : 290) + i * 230;
+        c.fillStyle = `${b.muted}66`; c.fillRect(pad, y - 24, room, 3);
+        this.text(c, a, pad, y, 330, 130, { color: b.accent, lines: 1 });
+        this.text(c, z, pad + 370, y + 16, room - 370, 62, { serif: false, color: b.text, lines: 1 }); this.text(c, more, pad + 370, y + 90, room - 370, 42, { serif: false, weight: 400, color: b.muted, lines: 1 });
       });
-      this.text(c, 'The main hall, through the double doors', pad, h - (tall ? 460 : 190), wide, 44, { serif: false, weight: 400, color: b.muted });
     } else if (what === 'countdown') {
-      const mid = h / 2, clock = `${Math.floor(s.left / 60)}:${String(s.left % 60).padStart(2, '0')}`;
+      this.ground(c, 'burst', w, h, l.brand);
+      const mid = tall ? h * 0.36 : h * 0.4, clock = `${Math.floor(s.left / 60)}:${String(s.left % 60).padStart(2, '0')}`;
       if (!s.left) { this.text(c, 'Welcome. Come on in.', pad, mid - 120, wide, 148, { color: b.text, align: 'center' }); return; }
-      this.text(c, 'The service begins in', pad, mid - (tall ? 240 : 300), wide, 72, { serif: false, weight: 500, color: b.muted, align: 'center', lines: 1 });
-      this.text(c, clock, pad, mid - (tall ? 110 : 150), wide, tall ? 330 : 440, { color: b.text, align: 'center', lines: 1 });
-    } else if (what === 'home') {
-      const g = c.createRadialGradient(w / 2, h * 1.08, 0, w / 2, h * 1.08, w * 0.62); g.addColorStop(0, `${b.accent}57`); g.addColorStop(1, `${b.accent}00`); c.fillStyle = g; c.fillRect(0, 0, w, h);
-      this.text(c, 'Welcome to', pad, h / 2 - 130, wide, 56, { serif: false, weight: 500, color: b.muted, align: 'center' });
-      this.text(c, this.churchName(), pad, h / 2 - 50, wide, 156, { color: b.text, align: 'center', lines: 1 });
+      this.text(c, 'The service begins in', pad, mid - (tall ? 270 : 300), wide, tall ? 84 : 78, { slant: 'italic ', weight: 400, color: b.text, align: 'center', lines: 1 });
+      this.text(c, clock, pad, mid - (tall ? 140 : 180), wide, 430, { color: b.text, align: 'center', lines: 1 });
     } else {
-      this.text(c, 'Welcome', pad, h / 2 + 20, wide, 190, { color: b.text, bottom: true, lines: 1 });
-      this.text(c, 'We are glad you are here.', pad, h / 2 + 80, wide, 60, { weight: 600, color: b.muted });
+      this.ground(c, 'waves', w, h, l.brand);
+      this.eyebrow(c, this.churchName(), pad, h - 420, b.accent);
+      this.text(c, 'Welcome', pad, h - 170, wide, 280, { slant: 'italic ', weight: 400, color: b.text, bottom: true, lines: 1 });
+      this.text(c, 'Bienvenidos · Karibu · Bem-vindos', pad, h - 90, wide, 54, { serif: false, weight: 600, color: b.text, bottom: true, lines: 1 });
     }
   }
   // A screen, fading from what it had to what it has.
   signOn(cv, id) {
     const s = this.state, sign = SIGNS.find((x) => x.id === id), what = this.on(sign), c = cv.getContext('2d');
-    const key = [what, what === 'slide' ? s.live : what === 'message' ? s.saying : what === 'picnic' ? JSON.stringify(s.shown) : '', s.shown.brand].join();
+    const key = [what, what === 'slide' ? s.live : what === 'message' ? s.saying : what === 'notice' ? JSON.stringify(s.shown) : '', s.shown.brand].join();
     const was = this.signs[id], now = performance.now();
     if (!was || was.cv !== cv) this.signs[id] = { cv, key, at: -1e4 };
     else if (was.key !== key) {
@@ -561,7 +738,7 @@ class Playground extends View {
   editOn(cv) {
     const c = cv.getContext('2d'), s = this.state;
     c.setTransform(cv.width / 1920, 0, 0, cv.height / 1080, 0, 0);
-    this.sign(c, 'picnic', 1920, 1080, s.draft);
+    this.sign(c, 'notice', 1920, 1080, s.draft);
     if (!s.grab) return;
     c.fillStyle = 'rgb(255 255 255 / 0.34)';
     for (let x = 1; x < 48; x += 1) for (let y = 1; y < 27; y += 1) c.fillRect(x * 40 - 1.5, y * 40 - 1.5, 3, 3);
@@ -578,38 +755,25 @@ class Playground extends View {
     if (wide > max) { size = Math.floor((size * max) / wide); c.font = `700 ${size}px ${SANS}`; }
     lines.forEach((l, i) => c.fillText(l, W / 2, y + (i - (lines.length - 1) / 2) * size * 1.32));
   }
-  // Display's slides: a sunrise in stained glass, a little higher and warmer with each slide.
+  // Display's slides: stained glass, with a scene of its own for each slide.
   glass(k) {
     this.panes = this.panes || {};
     if (this.panes[k]) return this.panes[k];
-    const cv = this.panes[k] = this.sheet(), c = cv.getContext('2d'), up = Math.min(1, k / 5), x = W / 2, y = 800 - 150 * up;
-    let seed = 7;
-    const chance = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    const rings = [130, 215, 305, 400, 505, 620, 750, 900, 1080, 1300], n = 26;
-    // The corners are shared between panes, so that the lead between them has no gaps.
-    const corners = rings.map((r, i) => Array.from({ length: n }, (_, j) => { const a = ((j + (i % 2) / 2 + (chance() - 0.5) * 0.5) / n) * Math.PI * 2, far = r * (1 + (i ? (chance() - 0.5) * 0.09 : 0)); return [x + Math.cos(a) * far, y + Math.sin(a) * far]; }));
-    c.fillStyle = '#0b0714'; c.fillRect(0, 0, W, H);
-    c.strokeStyle = '#0b0714'; c.lineWidth = 7; c.lineJoin = 'round';
-    const pane = (points, ring) => {
-      const t = Math.min(1, (ring / 8) * (1.2 - 0.45 * up)), light = 60 - 42 * t + (chance() - 0.5) * 16;
-      c.fillStyle = `hsl(${42 - 150 * t ** 0.85 + (chance() - 0.5) * 22} ${78 - 14 * t}% ${light}%)`;
-      c.beginPath(); points.forEach((p) => c.lineTo(...p)); c.closePath(); c.fill(); c.stroke();
-    };
-    for (let i = 0; i + 1 < rings.length; i += 1) for (let j = 0; j < n; j += 1) {
-      const a = corners[i][j], b = corners[i][(j + 1) % n], m = corners[i + 1][(j + (i % 2)) % n], o = corners[i + 1][(j + (i % 2) + n - 1) % n];
-      pane([a, b, m], i + 0.6); pane([a, m, o], i + 1);
-    }
-    const sun = c.createRadialGradient(x, y, 0, x, y, 130); sun.addColorStop(0, '#fff6dc'); sun.addColorStop(1, '#ffc65c');
-    c.fillStyle = sun; c.beginPath(); c.arc(x, y, 128, 0, 7); c.fill(); c.stroke();
-    // Light through the glass, then shade where the words go.
-    c.globalCompositeOperation = 'screen';
-    const glow = c.createRadialGradient(x, y, 60, x, y, 620); glow.addColorStop(0, `rgb(255 190 90 / ${0.4 + 0.25 * up})`); glow.addColorStop(1, 'rgb(255 120 90 / 0)'); c.fillStyle = glow; c.fillRect(0, 0, W, H);
-    c.globalCompositeOperation = 'source-over';
-    c.save(); c.translate(x, 350); c.scale(1, 0.36); const shade = c.createRadialGradient(0, 0, 200, 0, 0, 760); shade.addColorStop(0, 'rgb(11 7 20 / 0.74)'); shade.addColorStop(0.6, 'rgb(11 7 20 / 0.6)'); shade.addColorStop(1, 'rgb(11 7 20 / 0)'); c.fillStyle = shade; c.fillRect(-W, -H * 2, W * 2, H * 4); c.restore();
+    const cv = this.panes[k] = this.sheet(), c = cv.getContext('2d');
+    GLASS[k % GLASS.length](c);
+    // Shade where the words go.
+    c.save(); c.translate(W / 2, 350); c.scale(1, 0.42); const g = c.createRadialGradient(0, 0, 160, 0, 0, 740); g.addColorStop(0, 'rgb(9 6 18 / 0.8)'); g.addColorStop(0.55, 'rgb(9 6 18 / 0.62)'); g.addColorStop(1, 'rgb(9 6 18 / 0)'); c.fillStyle = g; c.fillRect(-W, -H * 2, W * 2, H * 4); c.restore();
     return cv;
   }
+  // The words of a slide, with one phrase of it large.
+  verse(c, id) {
+    const rows = VERSES[id].map((words) => (words[0] === '*' ? [words.slice(1), 132, `italic 400 132px ${SERIF}`, '#ffdf9a'] : [words, 50, `600 50px ${SANS}`, '#fff']));
+    let y = 350 - rows.reduce((n, [, size]) => n + size * 1.3, 0) / 2;
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    rows.forEach(([words, size, font, color]) => { c.font = font; c.fillStyle = color; c.fillText(words, W / 2, y + size * 0.65, 1160); y += size * 1.3; });
+  }
   slide(c, s, empty) {
-    if (this.app === 'display') { c.drawImage(this.glass(Math.max(0, this.state.slides.indexOf(s) - 1)), 0, 0); this.words(c, s.lines, 350, 64); return; }
+    if (this.app === 'display') { c.drawImage(this.glass(this.state.slides.indexOf(s)), 0, 0); this.verse(c, s.id); return; }
     let g;
     if (this.state.look === 'dawn') { g = c.createLinearGradient(120, H, 1100, 0); g.addColorStop(0, '#f09a4a'); g.addColorStop(0.45, '#ad416c'); g.addColorStop(1, '#2b2160'); }
     else if (this.state.look === 'deep') { g = c.createLinearGradient(100, 0, 1000, H); g.addColorStop(0, '#3558d4'); g.addColorStop(1, '#25187a'); }
@@ -680,6 +844,7 @@ class Playground extends View {
       const [kind, key] = cv.dataset.paint.split(':'), c = cv.getContext('2d');
       if (kind === 'sign') { this.signOn(cv, key); return; }
       if (kind === 'edit') { this.editOn(cv); return; }
+      if (kind === 'art') { c.setTransform(cv.width / 1920, 0, 0, cv.height / 1080, 0, 0); this.ground(c, key, 1920, 1080, this.state.draft.brand); return; }
       c.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
       if (kind === 'page') c.drawImage(key ? (Number(key) === this.state.page ? this.pageCv : this.pages[key].cv) : this.pageCv, 0, 0);
       else if (kind === 'room') c.drawImage(this.roomCv, 0, 0);
@@ -728,8 +893,7 @@ class Playground extends View {
     if (this.touching) this.lift();
     this.dot = null;
     this.cursor.classList.remove('is-shown');
-    // The hand may have been in the middle of a word, or of moving a part.
-    this.setState((s) => ({ mode: 'yours', grab: '', draft: s.draft.title === PICNIC.title.slice(0, s.draft.title.length) ? { ...s.draft, title: PICNIC.title } : s.draft }));
+    this.setState({ mode: 'yours', grab: '' });
     this.repaint();
   }
   toggle = () => {
@@ -802,14 +966,14 @@ class Playground extends View {
   signsView() {
     const s = this.state, same = (a, b) => JSON.stringify(a) === JSON.stringify(b), draft = (o) => this.setState((x) => ({ draft: { ...x.draft, ...o } }));
     const live = this.liveSlide().name, published = same(s.draft, s.sent);
-    const now = { slide: `Present: ${live}`, message: 'Your message' };
+    const now = { slide: `Present: ${live}`, message: 'Your message', notice: s.shown.name };
     return {
-      signs: SIGNS.map((g) => { const what = this.on(g), name = now[what] || SIGN_NAMES[what]; return { ...g, w: g.w / 2, h: g.h / 2, cls: `play-sign play-sign--${g.id}${s.net ? '' : ' is-off'}`, now: s.net ? name : 'No network, playing on', says: `${g.name}: ${name}` }; }),
+      signs: SIGNS.map((g) => { const what = this.on(g), name = now[what] || SIGN_NAMES[what] || DESIGNS.find((d) => d.id === what).name; return { ...g, w: g.w / 2, h: g.h / 2, cls: `play-sign play-sign--${g.id}${s.net ? '' : ' is-off'}`, now: s.net ? name : 'No network, playing on', says: `${g.name}: ${name}` }; }),
       draft: s.draft, published, publish: this.publish, pubSays: !published ? 'Not on the screens yet' : same(s.sent, s.shown) ? 'On the screens' : 'Waiting for the network',
       editCls: `play-canvas${s.grab ? ' is-grabbing' : ''}`,
       parts: Object.entries(PARTS).map(([id, [w, h]]) => ({ id, label: `${id === 'qr' ? 'The sign-up code' : 'The words'}. Drag it, or move it with the arrow keys.`, cls: `play-part${s.grab === id ? ' is-on' : ''}`, box: `left:${(s.draft[id][0] / 48) * 100}%;top:${(s.draft[id][1] / 27) * 100}%;width:${(w / 48) * 100}%;height:${(h / 27) * 100}%`, ...this.part(id) })),
       write: { title: (e) => draft({ title: e.target.value }), when: (e) => draft({ when: e.target.value }), say: (e) => this.setState({ say: e.target.value }) },
-      grounds: GROUNDS.map((g) => ({ ...g, on: g.id === s.draft.ground, css: g.src ? `url(/assets/img/${g.src}.jpg) center / cover` : BRANDS[s.draft.brand].ground, pick: () => draft({ ground: g.id }) })),
+      designs: DESIGNS.map((d) => ({ id: d.id, name: d.name, on: d.id === s.draft.id, paint: `art:${d.id}`, pick: () => draft(d) })),
       brands: BRANDS.map((b, i) => ({ name: b.name, no: i, on: i === s.draft.brand, css: `linear-gradient(115deg, ${b.ground} 62%, ${b.accent} 62%)`, pick: () => draft({ brand: i }) })),
       moments: MOMENTS.map((m) => ({ id: m.id, name: m.name, time: m.time, on: m.id === s.moment, pick: () => this.setState({ moment: m.id, turn: 0, left: 482 }) })),
       noSlides: s.moment !== 'service' || !this.nextSlide(),
