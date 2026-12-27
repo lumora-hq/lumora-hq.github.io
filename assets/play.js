@@ -299,7 +299,7 @@ const SHOWS = {
     ['The right thing at the right time', 'Playlists follow a schedule: the picnic on a weekday, a countdown on Sunday.', async (h) => {
       h.set({ ...DONE }); await h.wait(900); await h.tap('moment:before', 3200); await h.tap('moment:service', 1800);
     }],
-    ['Follow the service', 'The overflow room shows the slide that is live in Lumora Present, while the hallway keeps its own playlist.', async (h) => {
+    ['Follow Lumora Present', 'Press next in Present, and the slide changes at the front doors and in the overflow room too. The other screens keep their own playlist.', async (h) => {
       h.set({ ...DONE, moment: 'service' }); await h.wait(1200); await h.tap('next', 1500); await h.tap('next', 1500); await h.tap('next', 1600);
     }],
     ['Say something at once', 'A message goes over everything. In the app each one has an end, so it can’t be left up by mistake.', async (h) => {
@@ -473,7 +473,7 @@ class Playground extends View {
   on(sign) {
     const s = this.state;
     if (s.saying) return 'message';
-    if (sign.id === 'over' && s.moment === 'service' && s.net) return 'slide';
+    if ((sign.id === 'over' || sign.id === 'front') && s.moment === 'service' && s.net) return 'slide';
     const { items } = MOMENTS.find((m) => m.id === s.moment);
     return sign.id === 'over' && s.moment !== 'before' ? 'home' : items[(s.turn + sign.at) % items.length];
   }
@@ -578,7 +578,38 @@ class Playground extends View {
     if (wide > max) { size = Math.floor((size * max) / wide); c.font = `700 ${size}px ${SANS}`; }
     lines.forEach((l, i) => c.fillText(l, W / 2, y + (i - (lines.length - 1) / 2) * size * 1.32));
   }
+  // Display's slides: a sunrise in stained glass, a little higher and warmer with each slide.
+  glass(k) {
+    this.panes = this.panes || {};
+    if (this.panes[k]) return this.panes[k];
+    const cv = this.panes[k] = this.sheet(), c = cv.getContext('2d'), up = Math.min(1, k / 5), x = W / 2, y = 800 - 150 * up;
+    let seed = 7;
+    const chance = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const rings = [130, 215, 305, 400, 505, 620, 750, 900, 1080, 1300], n = 26;
+    // The corners are shared between panes, so that the lead between them has no gaps.
+    const corners = rings.map((r, i) => Array.from({ length: n }, (_, j) => { const a = ((j + (i % 2) / 2 + (chance() - 0.5) * 0.5) / n) * Math.PI * 2, far = r * (1 + (i ? (chance() - 0.5) * 0.09 : 0)); return [x + Math.cos(a) * far, y + Math.sin(a) * far]; }));
+    c.fillStyle = '#0b0714'; c.fillRect(0, 0, W, H);
+    c.strokeStyle = '#0b0714'; c.lineWidth = 7; c.lineJoin = 'round';
+    const pane = (points, ring) => {
+      const t = Math.min(1, (ring / 8) * (1.2 - 0.45 * up)), light = 60 - 42 * t + (chance() - 0.5) * 16;
+      c.fillStyle = `hsl(${42 - 150 * t ** 0.85 + (chance() - 0.5) * 22} ${78 - 14 * t}% ${light}%)`;
+      c.beginPath(); points.forEach((p) => c.lineTo(...p)); c.closePath(); c.fill(); c.stroke();
+    };
+    for (let i = 0; i + 1 < rings.length; i += 1) for (let j = 0; j < n; j += 1) {
+      const a = corners[i][j], b = corners[i][(j + 1) % n], m = corners[i + 1][(j + (i % 2)) % n], o = corners[i + 1][(j + (i % 2) + n - 1) % n];
+      pane([a, b, m], i + 0.6); pane([a, m, o], i + 1);
+    }
+    const sun = c.createRadialGradient(x, y, 0, x, y, 130); sun.addColorStop(0, '#fff6dc'); sun.addColorStop(1, '#ffc65c');
+    c.fillStyle = sun; c.beginPath(); c.arc(x, y, 128, 0, 7); c.fill(); c.stroke();
+    // Light through the glass, then shade where the words go.
+    c.globalCompositeOperation = 'screen';
+    const glow = c.createRadialGradient(x, y, 60, x, y, 620); glow.addColorStop(0, `rgb(255 190 90 / ${0.4 + 0.25 * up})`); glow.addColorStop(1, 'rgb(255 120 90 / 0)'); c.fillStyle = glow; c.fillRect(0, 0, W, H);
+    c.globalCompositeOperation = 'source-over';
+    c.save(); c.translate(x, 350); c.scale(1, 0.36); const shade = c.createRadialGradient(0, 0, 200, 0, 0, 760); shade.addColorStop(0, 'rgb(11 7 20 / 0.74)'); shade.addColorStop(0.6, 'rgb(11 7 20 / 0.6)'); shade.addColorStop(1, 'rgb(11 7 20 / 0)'); c.fillStyle = shade; c.fillRect(-W, -H * 2, W * 2, H * 4); c.restore();
+    return cv;
+  }
   slide(c, s, empty) {
+    if (this.app === 'display') { c.drawImage(this.glass(Math.max(0, this.state.slides.indexOf(s) - 1)), 0, 0); this.words(c, s.lines, 350, 64); return; }
     let g;
     if (this.state.look === 'dawn') { g = c.createLinearGradient(120, H, 1100, 0); g.addColorStop(0, '#f09a4a'); g.addColorStop(0.45, '#ad416c'); g.addColorStop(1, '#2b2160'); }
     else if (this.state.look === 'deep') { g = c.createLinearGradient(100, 0, 1000, H); g.addColorStop(0, '#3558d4'); g.addColorStop(1, '#25187a'); }
@@ -771,7 +802,7 @@ class Playground extends View {
   signsView() {
     const s = this.state, same = (a, b) => JSON.stringify(a) === JSON.stringify(b), draft = (o) => this.setState((x) => ({ draft: { ...x.draft, ...o } }));
     const live = this.liveSlide().name, published = same(s.draft, s.sent);
-    const now = { slide: `Live: ${live}`, message: 'Your message' };
+    const now = { slide: `Present: ${live}`, message: 'Your message' };
     return {
       signs: SIGNS.map((g) => { const what = this.on(g), name = now[what] || SIGN_NAMES[what]; return { ...g, w: g.w / 2, h: g.h / 2, cls: `play-sign play-sign--${g.id}${s.net ? '' : ' is-off'}`, now: s.net ? name : 'No network, playing on', says: `${g.name}: ${name}` }; }),
       draft: s.draft, published, publish: this.publish, pubSays: !published ? 'Not on the screens yet' : same(s.sent, s.shown) ? 'On the screens' : 'Waiting for the network',

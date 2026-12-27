@@ -23,7 +23,9 @@
 <div class="play-side">
 <span class="play-lab">What time is it?</span>
 <template data-each="moments" data-as="m"><button class="play-btn play-btn--row" type="button" aria-pressed="[[m.on]]" data-at="moment:[[m.id]]" data-on-click="m.pick">[[m.name]]<small>[[m.time]]</small></button></template>
-<button class="play-btn" type="button" data-at="next" data-on-click="next" disabled="[[noSlides]]">Next slide in Present</button>
+<div class="play-sep"></div>
+<span class="play-lab play-from"><img src="/assets/img/icon-present.png" alt="" width="192" height="192">Lumora Present</span>
+<button class="play-btn" type="button" data-at="next" data-on-click="next" disabled="[[noSlides]]">Next slide</button>
 <div class="play-sep"></div>
 <label class="play-field"><span class="play-lab">A message for every screen</span><input type="text" data-at="say" maxlength="44" value="[[say]]" data-on-input="write.say"></label>
 <button class="play-btn" type="button" aria-pressed="[[saying]]" data-at="send" data-on-click="send" disabled="[[cannotSay]]">[[sayWord]]</button>
