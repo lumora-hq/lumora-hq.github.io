@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+<title>Lumora</title>
+<link>https://lumorahq.xyz/blog/</link>
+<description>What we are building for church services, why it works the way it does, and what changed.</description>
+<language>en</language>
+<atom:link href="https://lumorahq.xyz/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Sun, 27 Dec 2026 12:00:00 GMT</lastBuildDate>
+<item>
+<title>A window for every verse</title>
+<link>https://lumorahq.xyz/blog/a-window-for-every-verse/</link>
+<guid>https://lumorahq.xyz/blog/a-window-for-every-verse/</guid>
+<pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+<description>The stained glass in Display’s playground has no picture files behind it. Your browser draws every window, pane by pane.</description>
+<content:encoded><![CDATA[<p>Start the service in <a href="https://lumorahq.xyz/display/#playground">Display’s playground</a> and the screens around the building follow Lumora Present, slide by slide. In the first version every slide had the same plain background. It did the job, and nobody would have looked at it twice.</p>
+<p>So we gave each slide a window of its own.</p>
+<h2 id="start-with-one-point">Start with one point</h2>
+<p>Every window begins where its light is: a sun, a star, the middle of a rose. Rings of points go round it, and each point is pushed a little out of line, so that no two panes are quite alike.</p>
+<p>The rings get further apart as they go out. That puts small panes close to the light, where the eye goes, and large quiet ones in the corners.</p>
+<figure class="stages wide" data-tour>
+<div class="stages__shots">
+<div class="stages__shot is-on" data-shot><img src="https://lumorahq.xyz/assets/img/blog/step1.jpg" width="1400" height="788" alt="The star window: points" loading="lazy"><p>Eleven rings round the star, with 26 points on each, every one nudged out of line.</p></div>
+<div class="stages__shot" data-shot><img src="https://lumorahq.xyz/assets/img/blog/step2.jpg" width="1400" height="788" alt="The star window: panes" loading="lazy"><p>Neighbouring points are joined into triangles. The thick line between them is the lead.</p></div>
+<div class="stages__shot" data-shot><img src="https://lumorahq.xyz/assets/img/blog/step3.jpg" width="1400" height="788" alt="The star window: colour" loading="lazy"><p>Each pane takes its colour from its distance to the star.</p></div>
+<div class="stages__shot" data-shot><img src="https://lumorahq.xyz/assets/img/blog/step4.jpg" width="1400" height="788" alt="The star window: scene" loading="lazy"><p>The sea is a second window, cut along a wave. Panes under the star turn gold.</p></div>
+<div class="stages__shot" data-shot><img src="https://lumorahq.xyz/assets/img/blog/step5.jpg" width="1400" height="788" alt="The star window: words" loading="lazy"><p>A soft shade goes behind the verse, and one word is set large.</p></div>
+</div>
+
+</figure>
+<h2 id="colour-by-distance">Colour by distance</h2>
+<p>A pane’s colour depends on how far it is from the light. Near the star the glass is a clear blue. Towards the edges it falls away almost to black. A little chance goes in as well, because real glass is never even.</p>
+<p>It is the same chance every time, though. Each window starts from a fixed number, so the one you see today is the one you will see next week.</p>
+<pre tabindex="0">const dice = (seed) =&gt; () =&gt; {
+  seed = (seed * 16807) % 2147483647;
+  return seed / 2147483647;
+};
+
+// The star’s window: d is how far a pane is from the light.
+const colour = (d, chance) =&gt; {
+  const hue = 228 - d / 18 + (chance() - 0.5) * 26;
+  const light = Math.max(12, 52 - d / 17) + (chance() - 0.5) * 9;
+  return `hsl(${hue} 62% ${light}%)`;
+};</pre>
+<p class="note">Shortened from the script on Display’s page.</p>
+<h2 id="eight-slides-eight-windows">Eight slides, eight windows</h2>
+<p>The service in the playground has eight slides, and each window takes its scene from the words. “I once was lost, but now am found” gets a star over the sea, with its light on the water. “I am the vine” is all leaves. On the next slide, “much fruit”, the grapes have come.</p>
+<ul class="windows wide">
+<li><img src="https://lumorahq.xyz/assets/img/blog/window-0.jpg" width="640" height="360" alt="" loading="lazy"><span>Good morning</span></li>
+<li><img src="https://lumorahq.xyz/assets/img/blog/window-1.jpg" width="640" height="360" alt="" loading="lazy"><span>Amazing grace</span></li>
+<li><img src="https://lumorahq.xyz/assets/img/blog/window-2.jpg" width="640" height="360" alt="" loading="lazy"><span>Found</span></li>
+<li><img src="https://lumorahq.xyz/assets/img/blog/window-3.jpg" width="640" height="360" alt="" loading="lazy"><span>My fears relieved</span></li>
+<li><img src="https://lumorahq.xyz/assets/img/blog/window-4.jpg" width="640" height="360" alt="" loading="lazy"><span>Grace appear</span></li>
+<li><img src="https://lumorahq.xyz/assets/img/blog/window-5.jpg" width="640" height="360" alt="" loading="lazy"><span>I am the vine</span></li>
+<li><img src="https://lumorahq.xyz/assets/img/blog/window-6.jpg" width="640" height="360" alt="" loading="lazy"><span>Much fruit</span></li>
+<li><img src="https://lumorahq.xyz/assets/img/blog/window-7.jpg" width="640" height="360" alt="" loading="lazy"><span>Bless thee</span></li>
+</ul>
+<h2 id="the-words-come-first">The words come first</h2>
+<p>Stained glass is busy, and a verse has to be read from the back row. So a soft shade sits behind the words, darkest in the middle and gone before the edges. One phrase on each slide is set large, and the rest stays plain and white.</p>
+<p>If you notice the window before you have read the line, we got it wrong.</p>
+<h2 id="what-is-in-the-app">What is in the app</h2>
+<p>These windows belong to the demo on our website. Lumora Display doesn’t come with them as ready-made designs. What it does do is the part underneath: pair it with Present, and when the operator takes the next slide, the screens you choose change too.</p>
+<div class="btns"><a class="btn btn--primary" href="https://lumorahq.xyz/display/#playground">Try the playground</a><a class="btn btn--ghost" href="https://lumorahq.xyz/assets/play.js">Read the script <span class="arrow">→</span></a></div>]]></content:encoded>
+</item>
+<item>
+<title>Bad Wi-Fi is the normal case</title>
+<link>https://lumorahq.xyz/blog/bad-wi-fi-is-the-normal-case/</link>
+<guid>https://lumorahq.xyz/blog/bad-wi-fi-is-the-normal-case/</guid>
+<pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+<description>What happens to a page of notes when the network stands still, and the two places where we made it carry on.</description>
+<content:encoded><![CDATA[<p>On a quiet weekday, the church Wi-Fi is fine. Then the doors open and the room fills with phones. That’s the network a speaker’s iPad has to work on.</p>
+<p>Lumora Present can show a page from Lumora Teach on the room’s screens while the speaker writes. On a good network, that was already quick. So we made the network worse on purpose.</p>
+<h2 id="making-it-bad">Making it bad</h2>
+<p>We set up a poor connection on a Mac and sent a page through it. We tried a slow link, a faster one and one that lost three packets in every hundred. Then we cut the connection for a moment and brought it back. Two things went wrong.</p>
+<h2 id="the-picture-was-blocking-the-pen">The picture was blocking the pen</h2>
+<p>Teach sends two kinds of thing: a full picture of the page now and then, and the points of the line being drawn. Both travel over one connection. A picture can be half a megabyte. A point is tiny.</p>
+<p>On a slow link, the points were stuck in a queue behind the picture. The pen moved, and the room saw nothing until the whole picture was through.</p>
+<p>The cause was one number. Present let up to a megabyte of a picture be on its way at once, which was enough for all of it. We cut that to 32 kilobytes, so the points now slip in between the pieces.</p>
+<div class="table" tabindex="0"><table>
+<thead><tr><th scope="col">Network</th><th scope="col">95 in 100 updates within, before</th><th scope="col">After</th></tr></thead>
+<tbody>
+<tr><th scope="row">8 Mbit/s</th><td>277 ms</td><td>26 ms</td></tr>
+<tr><th scope="row">20 Mbit/s</th><td>181 ms</td><td>18 ms</td></tr>
+<tr><th scope="row">3 in 100 packets lost</th><td>263 ms</td><td>48 ms</td></tr>
+</tbody></table></div>
+<h2 id="coming-back-looked-like-an-attack">Coming back looked like an attack</h2>
+<p>The second problem showed up after a cut. While the network is down, the pen keeps moving and the points pile up. When it comes back, they all arrive together.</p>
+<p>Present limits how much a device may send at once, so that a faulty one can’t flood it. The limit was 240 updates. A long enough cut went over it, and Present ended the page’s connection just when it had recovered.</p>
+<p>It now accepts 1,200 at once, which is five seconds of writing at the fastest rate it allows. The steady limit hasn’t changed.</p>
+<h2 id="what-the-room-sees">What the room sees</h2>
+<p>If the iPad drops off the network altogether, the page stays on the screens as it was. The producer is told, and decides when to take it down. When the iPad comes back, the old page stays up until the new one is ready.</p>
+<p>A frozen page is a small problem. A blank wall in the middle of a message is a big one.</p>
+<h2 id="what-we-left-alone">What we left alone</h2>
+<p>We also tried UDP, which doesn’t wait for lost packets the way our connection does. In most of our tests, the two were within a few milliseconds of each other. UDP did better when many packets were lost in a row.</p>
+<p>After a cut of a third of a second, our connection could stand still for up to about a second. UDP might shorten that. We’d like to see it happen in a real building before we add a second way to send things.</p>
+<p>Every number here comes from a simulated network. The next test is an iPad on a church’s own Wi-Fi.</p>]]></content:encoded>
+</item>
+<item>
+<title>Five icons, one sun</title>
+<link>https://lumorahq.xyz/blog/five-icons-one-sun/</link>
+<guid>https://lumorahq.xyz/blog/five-icons-one-sun/</guid>
+<pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+<description>Four apps share the L and the half sun. The fifth had to start again.</description>
+<content:encoded><![CDATA[<p>Lumora’s mark is an L whose foot is a horizon, with half a sun rising on it. It’s the first light of the day. It’s also a lit stage, seen from a dark sound booth, which is where the person running the service sits.</p>
+<p>One mark was enough for one app. Then there were five, side by side, and someone has to pick the right one in the dark with a minute to go.</p>
+<h2 id="one-thing-each">One thing each</h2>
+<p>We gave ourselves a rule: leave the mark alone, and give each app one thing of its own.</p>
+<ul>
+<li><strong>Present</strong> has three rays over the sun. It puts the light on the wall.</li>
+<li><strong>Live</strong> has a second corner at the top right. Together with the L, it frames the sunrise like a camera’s viewfinder.</li>
+<li><strong>Watch</strong> has a play mark after the foot of the L, so the horizon runs on into it.</li>
+<li><strong>Teach</strong> has a line of handwriting above the sun.</li>
+</ul>
+<p>None of them has a colour of its own. In our apps, red means live and cyan means next, and nothing else may use those two. Colour already has a job, so the shapes have to tell the icons apart.</p>
+<h2 id="then-came-display">Then came Display</h2>
+<p>Display runs the screens in the lobby, the hallways and the overflow room. We followed the rule and drew 24 icons, each with the mark untouched and one small thing added.</p>
+<p>They were tidy, and none of them said “screen”. You had to be told what they meant, and an icon that needs explaining hasn’t done its job.</p>
+<p>So Display broke the rule. Its L became the frame of a screen. The half sun became the whole picture, lit in the same colours. A short line underneath is the stand.</p>
+<p>It’s the only app whose mark was redrawn, and we’ve written it down as an exception. The next app starts from the plain mark again.</p>
+<h2 id="drawn-from-numbers">Drawn from numbers</h2>
+<p>The shapes come from small scripts, not from a drawing program. The L is 15 units thick, and the gap round the sun is 6. Even the letters in “Lumora” are built from straight lines and arcs, so there’s no font to license.</p>
+<p>Change a number, and the files are drawn again. A check fails if anyone changes one by hand.</p>
+<p>The sun has a rule too. It belongs to the logo, and no button, badge or chart in the apps may borrow it.</p>]]></content:encoded>
+</item>
+<item>
+<title>From the pen to the wall, sooner</title>
+<link>https://lumorahq.xyz/blog/from-the-pen-to-the-wall-sooner/</link>
+<guid>https://lumorahq.xyz/blog/from-the-pen-to-the-wall-sooner/</guid>
+<pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+<description>We timed a line on its way from the pen to the room’s screen, then went looking for the slow parts.</description>
+<content:encoded><![CDATA[<p>When someone writes on a whiteboard, the ink is simply there. When they write on an iPad and the room watches a projector, the ink arrives a little later. If it’s late enough, the room sees the hand finish a word before the word appears.</p>
+<p>Lumora Teach can now send a page to the room through Lumora Present, with no cable. That gave the ink a longer road to travel, so we timed it.</p>
+<h2 id="send-the-line-not-a-film-of-it">Send the line, not a film of it</h2>
+<p>The obvious way to show an iPad on a projector is to film its screen and send the video. Turning pictures into video and back again takes time, and a thin line comes out soft on a large screen.</p>
+<p>So Teach doesn’t send video. It sends a finished picture of the page now and then, and the line under the pen point by point. Present draws that line itself, as sharply as the room’s screen allows.</p>
+<h2 id="where-the-time-goes">Where the time goes</h2>
+<p>We ran Teach in Apple’s iPad simulator and Present on the same Mac, and followed the line from the touch to the display.</p>
+<div class="table" tabindex="0"><table>
+<thead><tr><th scope="col">From the touch until</th><th scope="col">Half arrive within</th><th scope="col">95 in 100 arrive within</th></tr></thead>
+<tbody>
+<tr><th scope="row">Present’s output has the point</th><td>6 ms</td><td>17 ms</td></tr>
+<tr><th scope="row">the new picture is handed over</th><td>9 ms</td><td>20 ms</td></tr>
+<tr><th scope="row">the picture is on the display</th><td>29 ms</td><td>41 ms</td></tr>
+</tbody></table></div>
+<p>Drawing the picture took a tenth of a millisecond. Most of the time went by after our work was done, while the finished picture waited for the display to show it.</p>
+<p>That changed our plan. We had meant to look at faster ways to send the points next. On this Mac, sending them was never the slow part.</p>
+<h2 id="three-things-we-changed">Three things we changed</h2>
+<p><strong>The line runs slightly ahead.</strong> iPadOS can guess where the pen is about to go. On the room’s screen, Teach draws up to 25 ms of that guess. We stop there because a longer guess ran on past the corners.</p>
+<p><strong>Slow screens get a second chance.</strong> Some adapters show a 4K picture only a few dozen times a second. When a screen manages fewer than 45, Teach tries smaller picture sizes and keeps a quicker one if it finds it.</p>
+<p><strong>You can ask for ink sooner.</strong> A switch asks iPadOS to show each picture one refresh earlier. It’s off to begin with, because we don’t yet know whether the ink stays even on a real iPad.</p>
+<h2 id="measure-your-own-room">Measure your own room</h2>
+<p>Our numbers leave out the things that differ from church to church: the Wi-Fi, the projector and the pen itself. So Teach has a tool called Measure the Delay.</p>
+<p>Connect the room’s screen, point the iPad’s camera at it, and Teach turns the screen light and dark. The camera sees each change, and Teach works out how late it was. That time includes the cable or AirPlay, and the projector too.</p>
+<h2 id="what-we-dont-know-yet">What we don’t know yet</h2>
+<p>All of this was measured on one Mac, with no Wi-Fi involved. We haven’t yet tried any of this, Measure the Delay included, with a real iPad, a real Pencil and a projector in a real room. When we have, we’ll publish those numbers, whichever way they come out.</p>
+<p>Teach is an early build, and it isn’t in the App Store yet.</p>]]></content:encoded>
+</item>
+<item>
+<title>A recording that survives a crash</title>
+<link>https://lumorahq.xyz/blog/a-recording-that-survives-a-crash/</link>
+<guid>https://lumorahq.xyz/blog/a-recording-that-survives-a-crash/</guid>
+<pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
+<description>The power goes in the middle of the message. How Live writes the file, and what is still on the disk.</description>
+<content:encoded><![CDATA[<p>You can run a stream again next week. You can’t ask for the same baptism twice. Of everything Lumora Live does, the recording is the part that has to be there afterwards.</p>
+<h2 id="why-a-video-file-breaks">Why a video file breaks</h2>
+<p>A video file needs an index: a list that says where each picture and each bit of sound can be found. The simplest way to record is to write the pictures as they come and add the index at the end.</p>
+<p>That works until there is no end. If the app crashes an hour in, the disk holds an hour of video and no index. The file is large, and an ordinary player won’t open it.</p>
+<h2 id="an-index-every-two-seconds">An index every two seconds</h2>
+<p>Live doesn’t wait for the end. Every two seconds it closes off a piece of the recording and writes it to the disk with an index of its own. The file is always a row of finished pieces.</p>
+<p>If Live stops without warning, the pieces already written still play. You lose what came after the last one, which is about two seconds.</p>
+<p>The same goes for every file Live is making. You can record the programme, a clean copy without the graphics, and up to eight cameras or other sources on their own. Each is written the same way.</p>
+<h2 id="we-crash-it-on-purpose">We crash it on purpose</h2>
+<p>One of our tests starts a recording, waits six seconds, and then kills it in the hardest way macOS allows. Live gets no warning and no chance to tidy up. The test then opens the file and checks that the pictures and the sound are really there.</p>
+<p>A second test does this with four files recording at once. When we last ran it, all four played, with about six seconds in each.</p>
+<h2 id="the-other-way-to-lose-a-recording">The other way to lose a recording</h2>
+<p>While testing on a very busy Mac, we found a quieter problem. Live would ask macOS to finish a file when someone pressed Stop, and now and then macOS never answered. Live kept waiting. The next time someone pressed Record, nothing happened until Live was restarted.</p>
+<p>Now Live waits eight seconds and moves on. The file was written in pieces, so what’s there still plays, and Live is ready to record again.</p>
+<p>If pictures are missing from a recording because the Mac couldn’t keep up, Live counts them and shows you the number.</p>
+<h2 id="what-this-cant-do">What this can’t do</h2>
+<p>Killing the app isn’t the same as pulling the plug. In a power cut, the disk itself may lose the last thing it was given, and we haven’t tested that yet. If your building’s power is unreliable, a small battery backup for the Mac and the disk is still worth having.</p>
+<p>This also protects the file, not the disk it’s on. For a service you can’t repeat, keep a second copy somewhere else.</p>
+<p>Lumora Live is pre-alpha, and it hasn’t been used in a church service yet. Please don’t make it your only recording until it has.</p>]]></content:encoded>
+</item>
+</channel>
+</rss>

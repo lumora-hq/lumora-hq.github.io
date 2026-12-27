@@ -1,0 +1,33 @@
+{
+  "lead": "a-window-for-every-verse",
+  "beside": [
+    "from-the-pen-to-the-wall-sooner",
+    "bad-wi-fi-is-the-normal-case",
+    "a-recording-that-survives-a-crash"
+  ],
+  "wide": [
+    "five-icons-one-sun"
+  ],
+  "changes": [
+    {
+      "app": "display",
+      "date": "2026-12-27",
+      "text": "Invite people, change what they may do and reset a password from the Mac app."
+    },
+    {
+      "app": "live",
+      "date": "2026-12-27",
+      "text": "Videos that nothing is showing now rest, so the Mac has less to do."
+    },
+    {
+      "app": "teach",
+      "date": "2026-12-26",
+      "text": "Notebooks that arrive in a zip, as Android sends them, open straight away."
+    },
+    {
+      "app": "present",
+      "date": "2026-12-26",
+      "text": "A paired iPad's page can go on the room's screens."
+    }
+  ]
+}

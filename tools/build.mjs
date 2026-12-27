@@ -1,11 +1,12 @@
 // Builds the site: each file in src/pages becomes a page at the repository root,
-// wrapped in the shared head, nav and footer from src/partials.
+// wrapped in the shared head, nav and footer from src/partials. The blog's pages come from blog.mjs.
 //   node tools/build.mjs          write the pages
 //   node tools/build.mjs --check  fail if a written page is stale; write nothing
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { blog } from './blog.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
@@ -19,11 +20,31 @@ site.js = versioned('assets/site.js');
 const check = process.argv.includes('--check');
 let stale = 0;
 
-for (const file of fs.readdirSync(path.join(root, 'src/pages')).filter((f) => f.endsWith('.html')).sort()) {
-  const source = read(`src/pages/${file}`);
+const write = (name, text) => {
+  const out = path.join(root, name);
+  if (check) {
+    if (!fs.existsSync(out) || fs.readFileSync(out, 'utf8') !== text) { console.error(`stale: ${name}`); stale += 1; }
+  } else {
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, text);
+    console.log(`wrote ${name}`);
+  }
+};
+
+const plain = fs.readdirSync(path.join(root, 'src/pages')).filter((f) => f.endsWith('.html')).sort().map((name) => {
+  const file = `src/pages/${name}`;
+  const source = read(file);
   const front = source.match(/^<!--\s*(\{[\s\S]*?\})\s*-->\n?/);
   if (!front) throw new Error(`${file}: the first line must be a comment holding the page's JSON (out, title, description)`);
-  const page = { nav: '', favicon: '/assets/favicon.svg', ...JSON.parse(front[1]) };
+  return { file, body: source.slice(front[0].length).trim(), ...JSON.parse(front[1]) };
+});
+const { pages: posts, feed } = blog(root, site);
+const feedLink = '\n<link rel="alternate" type="application/rss+xml" title="Lumora blog" href="/blog/feed.xml">';
+
+for (const { file, body, ...own } of [...plain, ...posts.map(({ source, image, ...p }) => ({
+  file: source, nav: 'blog', styles: ['assets/blog.css'], more: feedLink + (image ? `\n<meta property="og:image" content="${site.url}${image}">` : ''), ...p,
+}))]) {
+  const page = { nav: '', favicon: '/assets/favicon.svg', type: 'website', more: '', ...own };
   const values = { ...site, stores: partial.stores, ...page, canonical: site.url + '/' + page.out.replace(/index\.html$/, '') };
   const fill = (text) => text.replace(/\{\{\s*([\w]+)\s*\}\}/g, (m, key) => {
     if (!(key in values)) throw new Error(`${file}: nothing is called {{${key}}}`);
@@ -43,26 +64,20 @@ for (const file of fs.readdirSync(path.join(root, 'src/pages')).filter((f) => f.
   const html = fill(`<!doctype html>
 <html lang="en">
 <head>
-${partial.head}${styles}
+${partial.head}${page.more}${styles}
 </head>
 <body>
-<!-- Built by tools/build.mjs from src/pages/${file}. Edit that file, then run: node tools/build.mjs -->
+<!-- Built by tools/build.mjs from ${file}. Edit that file, then run: node tools/build.mjs -->
 ${nav}
 <main>
-${source.slice(front[0].length).trim()}
+${body}
 </main>
 ${partial.footer}
 <script src="{{js}}" defer></script>${scripts}
 </body>
 </html>
 `);
-  const out = path.join(root, page.out);
-  if (check) {
-    if (!fs.existsSync(out) || fs.readFileSync(out, 'utf8') !== html) { console.error(`stale: ${page.out}`); stale += 1; }
-  } else {
-    fs.mkdirSync(path.dirname(out), { recursive: true });
-    fs.writeFileSync(out, html);
-    console.log(`wrote ${page.out}`);
-  }
+  write(page.out, html);
 }
+write('blog/feed.xml', feed);
 if (stale) process.exit(1);
