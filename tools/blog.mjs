@@ -3,16 +3,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const APPS = { present: 'Present', live: 'Live', watch: 'Watch', teach: 'Teach', display: 'Display', project: 'Project' };
+export const APPS = { present: 'Present', live: 'Live', watch: 'Watch', teach: 'Teach', display: 'Display', project: 'Project' };
 const MARK = '<svg class="app-mark" width="20" height="20" viewBox="0 0 96 96" aria-hidden="true"><path d="M19 12H24a5 5 0 0 1 5 5V69H79a5 5 0 0 1 5 5V79a5 5 0 0 1 -5 5H19a5 5 0 0 1 -5 -5V17a5 5 0 0 1 5 -5Z" fill="#f2f3f6"/><path d="M38.21 63H80.79A3 3 0 0 0 83.76 59.581A24.5 24.5 0 0 0 35.24 59.581A3 3 0 0 0 38.21 63Z" fill="url(#sun)"/></svg>';
 
-const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Straight quotes are easier to type; the page shows curly ones.
-const curl = (s) => s.replace(/(^|[\s(\[])"/g, '$1“').replace(/"/g, '”').replace(/(^|[\s(\[])'/g, '$1‘').replace(/'/g, '’');
+export const curl = (s) => s.replace(/(^|[\s(\[])"/g, '$1“').replace(/"/g, '”').replace(/(^|[\s(\[])'/g, '$1‘').replace(/'/g, '’');
 const idOf = (s) => s.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // The little Markdown a post needs: **bold**, `code` and [links](/somewhere/) in a line.
-const inline = (text) => text.split(/(`[^`]+`)/).map((part) => (part.startsWith('`')
+export const inline = (text) => text.split(/(`[^`]+`)/).map((part) => (part.startsWith('`')
   ? `<code>${escape(part.slice(1, -1))}</code>`
   : escape(curl(part)).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>'))).join('');
 
@@ -42,8 +42,8 @@ const markdown = (source, file) => {
   return { html: html.join('\n'), contents };
 };
 
-const day = (iso, options) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', ...options }).format(new Date(iso));
-const mark = (app) => (app === 'project' ? MARK : `<img class="app-mark" src="/assets/img/icon-${app}.png" width="20" height="20" alt="">`);
+export const day = (iso, options) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', ...options }).format(new Date(iso));
+export const mark = (app) => (app === 'project' ? MARK : `<img class="app-mark" src="/assets/img/icon-${app}.png" width="20" height="20" alt="">`);
 const meta = (app, date, year) => `<span class="post-meta">${mark(app)}<span>${APPS[app]}</span><time class="mono" datetime="${date}">${day(date, year ? { year: 'numeric' } : {})}</time></span>`;
 const picture = (post, { small, eager, alt = '' } = {}) => {
   if (post.cover === 'icons') return `<span class="five">${['present', 'live', 'watch', 'teach', 'display'].map((a) => `<img src="/assets/img/icon-${a}.png" width="256" height="256" alt=""${eager ? '' : ' loading="lazy"'}>`).join('')}</span>`;
@@ -163,5 +163,5 @@ ${posts.map((p) => `<item>
 </channel>
 </rss>
 `;
-  return { pages, feed };
+  return { pages, feed, posts, changes: front.changes };
 };

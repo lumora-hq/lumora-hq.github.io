@@ -1,5 +1,6 @@
 // Builds the site: each file in src/pages becomes a page at the repository root,
-// wrapped in the shared head, nav and footer from src/partials. The blog's pages come from blog.mjs.
+// wrapped in the shared head, nav and footer from src/partials. The blog's pages come from blog.mjs,
+// and each app's changelog from changelog.mjs.
 //   node tools/build.mjs          write the pages
 //   node tools/build.mjs --check  fail if a written page is stale; write nothing
 import crypto from 'node:crypto';
@@ -7,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { blog } from './blog.mjs';
+import { changelogs } from './changelog.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
@@ -38,14 +40,15 @@ const plain = fs.readdirSync(path.join(root, 'src/pages')).filter((f) => f.endsW
   if (!front) throw new Error(`${file}: the first line must be a comment holding the page's JSON (out, title, description)`);
   return { file, body: source.slice(front[0].length).trim(), ...JSON.parse(front[1]) };
 });
-const { pages: posts, feed } = blog(root, site);
+const { pages: posts, feed, ...written } = blog(root, site);
+const logs = changelogs(root, site, written);
 const feedLink = '\n<link rel="alternate" type="application/rss+xml" title="Lumora blog" href="/blog/feed.xml">';
 
 for (const { file, body, ...own } of [...plain, ...posts.map(({ source, image, ...p }) => ({
   file: source, nav: 'blog', styles: ['assets/blog.css'], more: feedLink + (image ? `\n<meta property="og:image" content="${site.url}${image}">` : ''), ...p,
-}))]) {
+})), ...logs.pages]) {
   const page = { nav: '', favicon: '/assets/favicon.svg', type: 'website', more: '', ...own };
-  const values = { ...site, stores: partial.stores, ...page, canonical: site.url + '/' + page.out.replace(/index\.html$/, '') };
+  const values = { ...site, stores: partial.stores, ...logs.landing[page.nav], ...page, canonical: site.url + '/' + page.out.replace(/index\.html$/, '') };
   const fill = (text) => text.replace(/\{\{\s*([\w]+)\s*\}\}/g, (m, key) => {
     if (!(key in values)) throw new Error(`${file}: nothing is called {{${key}}}`);
     return values[key];
@@ -80,4 +83,5 @@ ${partial.footer}
   write(page.out, html);
 }
 write('blog/feed.xml', feed);
+for (const { out, text } of logs.feeds) write(out, text);
 if (stale) process.exit(1);

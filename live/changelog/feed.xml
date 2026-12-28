@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+<title>Lumora Live releases</title>
+<link>https://lumorahq.xyz/live/changelog/</link>
+<description>Every release of Lumora Live, with what changed.</description>
+<language>en</language>
+<atom:link href="https://lumorahq.xyz/live/changelog/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Live 0.1.0: The first build of Lumora Live</title>
+<link>https://lumorahq.xyz/live/changelog/0.1.0/</link>
+<guid>https://lumorahq.xyz/live/changelog/0.1.0/</guid>
+<pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
+<description>Cameras, scenes, sound, recording and streaming in one Mac app. It is for trying out at a desk: no church has used it for a service yet.</description>
+<content:encoded><![CDATA[<section>
+<h2>Before you install</h2>
+<ul class="plain-list">
+<li><strong>Don’t rely on it for a service.</strong> It is pre-alpha. It has not been used in a church, on a real streaming service, or with a range of cameras, capture cards and audio interfaces.</li>
+<li><strong>macOS will block it the first time.</strong> It is not signed or notarised by Apple yet. Try to open it, then allow it in System Settings, under Privacy &amp; Security.</li>
+<li><strong>It does not update itself.</strong> You download a newer version by hand.</li>
+<li><strong>There is no build for Intel Macs</strong> yet.</li>
+</ul>
+</section>
+<section>
+<h2>Pictures</h2>
+<ul class="chg">
+<li><b>More than cameras</b>Take in network cameras over RTSP, feeds over SRT, and this Mac’s own displays and windows.</li>
+<li><b>Guests from a browser</b>A guest opens a link and joins with picture and sound. Nobody sees them until you let them in.</li>
+<li><b>Multiview</b>The programme, the preview and every source in one window, on any display.</li>
+<li><b>Green screen</b>Key out the background on any layer of a scene.</li>
+</ul>
+</section>
+<section>
+<h2>Sound</h2>
+<ul class="chg">
+<li><b>A deeper mixer</b>Filters, a gate, a compressor and a limiter, with extra buses and a monitor for your headphones.</li>
+<li><b>Noise cleanup</b>Takes steady noise and mains hum out of a channel. The work is done on your Mac.</li>
+</ul>
+</section>
+<section>
+<h2>Recording and streaming</h2>
+<ul class="chg">
+<li><b>Record the parts, too</b>Keep chosen sources and a clean feed beside the programme, all on the same timeline.</li>
+<li><b>Send over SRT</b>Or stream to your church’s own Lumora server, for Lumora Watch.</li>
+<li><b>An archive of services</b>Each service is filed with its recordings.</li>
+</ul>
+</section>
+<section>
+<h2>Help at the desk</h2>
+<ul class="chg">
+<li><b>A desk for volunteers</b>Start from a template, recall a preset, or hand a volunteer a simpler view.</li>
+<li><b>Suggestions, never surprises</b>Live can suggest the scene of whoever is speaking, or draft a name for the screen. You decide what goes on air.</li>
+<li><b>Framing and privacy</b>Keep one person framed in a wide shot. Hide the faces in a source, or cover all of it.</li>
+<li><b>Follow Lumora Present</b>The rundown can come from the service in Present.</li>
+</ul>
+</section>]]></content:encoded>
+</item>
+</channel>
+</rss>

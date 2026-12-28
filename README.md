@@ -1,6 +1,6 @@
 # Lumora website
 
-The site at <https://lumorahq.xyz/>: the home page, a page each for Lumora Present, Lumora Live, Lumora Watch, Lumora Teach and Lumora Display, the blog, Download, and the Privacy and Support pages the App Store listings point to.
+The site at <https://lumorahq.xyz/>: the home page, a page each for Lumora Present, Lumora Live, Lumora Watch, Lumora Teach and Lumora Display, the blog, each app's changelog, Download, and the Privacy and Support pages the App Store listings point to.
 
 It is plain HTML, one stylesheet and one small script, and one more of each on the five app pages for their simulations. Nothing is loaded from another site: no fonts, analytics or trackers.
 
@@ -8,6 +8,7 @@ It is plain HTML, one stylesheet and one small script, and one more of each on t
 |---|---|
 | `src/pages/` | One file per page. Its first line is a comment holding the page's `out` path, `title` and `description`. `"play": "teach"` (or `present`, `live`, `watch`, `display`) names the simulation that `{{playground}}` puts on the page. |
 | `src/blog/` | One Markdown file per blog post, and `blog.json`, which says what the blog's front page shows. See [Writing a post](#writing-a-post). |
+| `src/releases/` | One Markdown file per release, in a folder for its app. See [Adding a release](#adding-a-release). |
 | `src/partials/` | The head, nav and footer every page shares, and `stores.html`, the App Store and Google Play buttons on the Teach page. They are plain labels until Teach is in a store: then put a link to the store inside each one. |
 | `src/site.json` | The links the pages use (GitHub, issues, the docs) and the copyright year. |
 | `assets/site.css` | The stylesheet. Colours, radii and timings follow [lumora-hq/design](https://github.com/lumora-hq/design). |
@@ -16,9 +17,11 @@ It is plain HTML, one stylesheet and one small script, and one more of each on t
 | `assets/play.css`, `assets/play.js` | How the simulations look and work. What each one shows, step by step, is the `SHOWS` list in the script. |
 | `assets/play-vine.js` | The strokes of the vine in Teach's simulation. |
 | `assets/blog.css` | How the blog looks. |
+| `assets/changelog.css` | How the changelogs look. What the app pages show of them is at the end of `site.css`. |
 | `assets/img/` | Real screenshots of the apps and the sample footage's stills. |
 | `tools/build.mjs` | Puts each page together and writes it at the repository root. |
 | `tools/blog.mjs` | Makes the blog's front page, its posts and its RSS feed for `build.mjs`. |
+| `tools/changelog.mjs` | Makes each app's list of releases, a page for each release and a feed, and what the app's own page shows of them. |
 
 ## Changing a page
 
@@ -44,11 +47,36 @@ Below it, leave an empty line between paragraphs, `## ` headings, `- ` lists, ta
 
 Then place the post in `src/blog/blog.json`: one `lead`, three `beside` it and one or more `wide`. Posts that are not named there are listed under Older posts. `changes` holds the four small changes. Build as above; the feed at `/blog/feed.xml` is written too.
 
+## Adding a release
+
+Add `src/releases/<app>/<version>.md`, such as `src/releases/live/0.2.0.md`, and build. The release gets a page at `/<app>/changelog/<version>/`. It also joins the app's list and feed, and the newest one is shown on the app's own page. Until an app has a release, its list says so and shows what the blog has about that app.
+
+The file's first line is a comment holding `date`, `title` and `summary`. These may be added:
+
+- `short`: one line for the list and the app's page.
+- `channel`: `beta` for a beta. Without it the release is stable.
+- `facts`: what stands beside the notes, as pairs, such as `[["Runs on", "macOS 15 or later"], ["Size", "44.2 MB"]]`.
+- `download`, and `button` for its words if they are not "Download for Mac". Leave it out until anyone can fetch the file: one in a private repository is not found for everyone else.
+- `sha256`: the file's name and its checksum. Shown only with a `download`.
+- `picture`: `src`, `width`, `height` and `alt`.
+- `security`: for a release that fixes a security problem. `affects` says which versions, such as `"between 0.3.0 and 0.6.1"`. `check` says how to see one's version, and `facts` holds more pairs, such as what could happen and what to do until the update. The list then names this release as the latest security update.
+
+Below it go `## ` headings, paragraphs and `- ` lists. A list of changes has what changed in bold on the item's first line, and the rest below it:
+
+```md
+- **Noise cleanup**
+  Takes steady noise and mains hum out of a channel.
+  ![What the picture shows](/assets/img/picture.png 760 1552)
+```
+
+The picture is optional. Write for the people who run the service, not from the commit messages, and only about what is in the release.
+
 ## URLs that must keep working
 
 - `lumorahq.xyz` is the site's address, set by the `CNAME` file: keep that file. GitHub Pages sends `www.lumorahq.xyz` and `lumora-hq.github.io`, which the apps and their App Store listings link to, on to it.
 - `/privacy.html` and `/support.html`: the App Store listings of Present and Live link to them.
 - `/blog/feed.xml`: the blog's feed, which people's readers keep the address of.
+- `/<app>/changelog/<version>/` and `/<app>/changelog/feed.xml`: a release's page and an app's feed, which apps and people link to.
 - `/live/appcast.xml`: reserved for Lumora Live's update feed. `/live/` is also the Live page, so keep that file when it arrives.
 
 ## Where the pictures come from

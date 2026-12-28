@@ -501,3 +501,29 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
 .prose a.btn, .prose a.card__more { text-decoration: none; }
 .prose code { font-family: var(--mono); font-size: 0.9em; color: var(--text); }
 .get .btns { padding-top: 4px; }
+
+/* What's new, on an app's page: a link under the hero, and the newest release above the questions */
+.chip--new { min-height: 44px; padding: 0 16px; font-size: 14px; color: var(--text-2); }
+.chip--new b { font-weight: 600; color: var(--text); }
+.new-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+.new-head .card__more { padding: 0; }
+.new-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); margin-top: 36px; border-radius: 18px; overflow: hidden; background: var(--panel); color: var(--text); }
+.new-card:hover { color: var(--text); }
+.new-card--words { grid-template-columns: minmax(0, 1fr); }
+.new-card__text { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 40px; font-size: 17px; color: var(--text-2); text-wrap: pretty; }
+.new-card__text strong { font-size: clamp(27px, 3vw, 38px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; color: var(--text); text-wrap: balance; }
+.new-card__no { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 15px; }
+.new-card__no b { font-size: 22px; letter-spacing: -0.02em; font-weight: 600; color: var(--text); }
+.new-card__pic { order: -1; height: 380px; overflow: hidden; background: #000; }
+.new-card__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; transition: transform var(--layout) var(--ease); }
+.new-card:hover .new-card__pic img { transform: scale(1.02); }
+.shield { flex: none; width: 20px; height: 20px; color: var(--text); }
+.mark { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--text-2); white-space: nowrap; }
+.mark .shield { width: 14px; height: 14px; }
+.mark--safe { border-color: var(--text); background: var(--text); color: var(--canvas); font-weight: 600; }
+.mark--safe .shield { color: var(--canvas); }
+@media (max-width: 720px) {
+  .new-card { grid-template-columns: minmax(0, 1fr); }
+  .new-card__pic { height: 200px; }
+  .new-card__text { padding: 26px; }
+}
