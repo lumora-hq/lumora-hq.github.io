@@ -458,9 +458,9 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
   .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 38%; }
 }
 
-@media (max-width: 1000px) { .nav__bar { column-gap: 18px; } .nav__links { column-gap: 16px; } }
+@media (max-width: 1100px) { .nav__bar { column-gap: 18px; } .nav__links { column-gap: 16px; } }
 /* Phones: the nav is one row, the name, Download and a menu button; the links open below. */
-@media (max-width: 920px) {
+@media (max-width: 980px) {
   .nav { padding: 0 12px; }
   .nav__bar { flex-wrap: wrap; gap: 0 10px; padding: 8px 8px 8px 14px; }
   .nav__end { margin-left: auto; }

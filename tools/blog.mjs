@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const APPS = { present: 'Present', live: 'Live', watch: 'Watch', teach: 'Teach', display: 'Display', project: 'Project' };
+export const APPS = { present: 'Present', live: 'Live', watch: 'Watch', teach: 'Teach', display: 'Display', comms: 'Comms', project: 'Project' };
 const MARK = '<svg class="app-mark" width="20" height="20" viewBox="0 0 96 96" aria-hidden="true"><path d="M19 12H24a5 5 0 0 1 5 5V69H79a5 5 0 0 1 5 5V79a5 5 0 0 1 -5 5H19a5 5 0 0 1 -5 -5V17a5 5 0 0 1 5 -5Z" fill="#f2f3f6"/><path d="M38.21 63H80.79A3 3 0 0 0 83.76 59.581A24.5 24.5 0 0 0 35.24 59.581A3 3 0 0 0 38.21 63Z" fill="url(#sun)"/></svg>';
 
 export const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

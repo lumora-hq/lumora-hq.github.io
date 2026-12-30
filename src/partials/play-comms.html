@@ -1,0 +1,33 @@
+<!-- The simulation of Comms. [[name]] is filled from view() in assets/play.js, which also reads data-if, data-each and data-on-*. What follows the rail mark goes beside the app. -->
+<section class="play-win" aria-label="Lumora Comms on the director's Mac">
+<div class="play-win__bar"><span class="play-lights" aria-hidden="true"><i></i><i></i><i></i></span><b>Harbor Light</b><span class="play-grow"></span><span class="play-pill play-pill--live">CAMERA [[camLive]]</span><span class="play-pill play-pill--next">CAMERA [[camNext]]</span></div>
+<div class="play-present">
+<div class="play-lines" role="group" aria-label="Channels. Hold a key to talk.">
+<template data-each="lines" data-as="l"><div class="[[l.cls]]">
+<div class="play-line__top"><i class="play-line__no" style="[[l.ink]]" aria-hidden="true">[[l.no]]</i><b>[[l.name]]</b></div>
+<span class="play-line__who">[[l.who]]</span>
+<button class="play-hold" type="button" aria-label="[[l.says]]" aria-pressed="[[l.on]]" data-at="talk:[[l.id]]" data-on-pointerdown="l.down" data-on-pointerup="l.up" data-on-pointercancel="l.up" data-on-lostpointercapture="l.up" data-on-click="l.press" data-on-contextmenu="l.menu" data-on-keydown="l.key" data-on-keyup="l.keyUp" data-on-blur="l.up"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="[[l.icon]]"/></svg><b>[[l.word]]</b><small>[[l.more]]</small></button>
+<button class="play-lock" type="button" aria-label="[[l.lockSays]]" aria-pressed="[[l.locked]]" data-at="lock:[[l.id]]" data-on-click="l.lock"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="[[l.lockIcon]]"/></svg><span>[[l.lockWord]]</span></button>
+</div></template>
+</div>
+<div class="play-side">
+<span class="play-lab">Live</span>
+<div class="play-cams" role="group" aria-label="The camera that is live"><template data-each="cams" data-as="c"><button class="play-btn play-btn--live" type="button" aria-label="[[c.live.says]]" aria-pressed="[[c.live.on]]" data-at="live:[[c.no]]" data-on-click="c.live.pick">[[c.no]]</button></template></div>
+<span class="play-lab">Next</span>
+<div class="play-cams" role="group" aria-label="The camera that is next"><template data-each="cams" data-as="c"><button class="play-btn play-btn--next" type="button" aria-label="[[c.next.says]]" aria-pressed="[[c.next.on]]" data-at="next:[[c.no]]" data-on-click="c.next.pick">[[c.no]]</button></template></div>
+<div class="play-sep"></div>
+<span class="play-lab">A cue for Priya</span>
+<div class="play-cues"><template data-each="cues" data-as="q"><button class="play-btn" type="button" data-at="cue:[[q.no]]" data-on-click="q.send" disabled="[[q.off]]">[[q.name]]</button></template></div>
+<div class="play-sep"></div>
+<button class="play-btn" type="button" aria-pressed="[[lost]]" data-at="wifi" data-on-click="wifi">[[wifiWord]]</button>
+</div>
+</div>
+<div class="play-station"><p class="[[stationCls]]"><b>[[station]]</b><span>[[stationMore]]</span></p><button class="play-btn" type="button" aria-pressed="[[mute]]" data-at="mute" data-on-click="toggleMute">[[muteWord]]<span class="play-key" aria-hidden="true">M</span></button></div>
+</section>
+<!-- rail -->
+<section class="play-phone" aria-label="Priya's iPhone, at camera 2">
+<div class="play-phone__name"><b>Priya’s iPhone</b><span>[[phoneSays]]</span></div>
+<div class="[[tallyCls]]"><b>[[tally]]</b><span>[[tallyMore]]</span><b>Camera 2</b></div>
+<template data-each="hears" data-as="h"><div class="[[h.cls]]"><i class="play-line__no" style="[[h.ink]]" aria-hidden="true">[[h.no]]</i><b>[[h.name]]</b><span>[[h.who]]</span></div></template>
+<p class="[[cueCls]]" role="status"><b>[[cue]]</b><span>[[cueFrom]]</span></p>
+</section>

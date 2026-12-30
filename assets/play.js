@@ -137,6 +137,24 @@ const BRANDS = [
   { name: 'Wine', ground: '#3a1220', text: '#fbf1ea', muted: '#dcbcc0', accent: '#ff9d7a', mid: '#da5468' },
   { name: 'Forest', ground: '#12301f', text: '#f3f6ea', muted: '#b9cdb8', accent: '#c9e265', mid: '#3f9a6b' },
 ];
+// Comms: the director's channels, who is on them, and what the volunteer at camera 2 may hear.
+const LINES = [
+  { id: 'production', name: 'Production', ink: '#c3a0ff', ground: '#35235a', who: 'With the whole crew', heard: true },
+  { id: 'cameras', name: 'Cameras', ink: '#8fbcff', ground: '#17335f', who: 'With Marcus, Priya and Tom', heard: true },
+  { id: 'stage', name: 'Stage', ink: '#ffb27a', ground: '#55290c', who: 'With Priya, Sam and Elena', heard: true },
+  { id: 'audio', name: 'Audio', ink: '#5fe0c8', ground: '#073f37', who: 'With Sam and Elena' },
+  { id: 'lighting', name: 'Lighting', ink: '#e4d45c', ground: '#3d3706', who: 'With Noah' },
+  { id: 'front', name: 'Front of House', ink: '#ff9fce', ground: '#50203b', who: 'With Joy' },
+];
+const CUES = ['Stand by', 'Go', 'Wrap up'];
+const TALK_ICONS = {
+  mic: 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7',
+  wave: 'M4 10v4M8 7v10M12 3.5v17M16 7v10M20 10v4',
+  off: 'M4 4l16 16M9 9v2a3 3 0 0 0 4.6 2.5M15 10.5V6a3 3 0 0 0-5.7-1.3M5.5 11a6.5 6.5 0 0 0 10 5.5M18.5 11a6.5 6.5 0 0 1-.8 3.1M12 17.5V21M8.5 21h7',
+  lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
+  open: 'M6 11h12v9H6zM8.5 11V7a3.5 3.5 0 0 1 6.8-1.2',
+};
+const list = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
 // Example designs: a picture, and where the words and the sign-up code go on the layout's grid, 48 by 27.
 const DESIGNS = [
   { id: 'waves', name: 'Harbor picnic', eyebrow: 'Everyone welcome', title: 'Picnic by the harbor', when: 'Saturday at noon, on the green', words: [3, 14], qr: [37, 15], face: '' },
@@ -304,6 +322,7 @@ const fresh = (app) => ({
   view: 'home', row: 0, col: 0, info: true, msg: 0, pct: 34,
   church: '', colour: '#24406f',
   draft: LAYOUT, sent: LAYOUT, shown: LAYOUT, grab: '', moment: 'week', turn: 0, left: 482, say: 'Use the side doors', saying: '', net: true,
+  talk: {}, mute: false, camLive: 1, camNext: 3, cue: '', lost: false,
 });
 
 // What a simulation can do. Time stands still while it is paused or off the screen.
@@ -351,6 +370,14 @@ const hands = (play, run) => {
       if (!run.dry) press(true);
       await wait(130);
       if (!run.dry) { const el = find(at); if (el) el.click(); press(false); }
+      await wait(then);
+    },
+    // A talk key, held for as long as somebody would speak.
+    async hold(id, ms, then = 500) {
+      await glide(() => { const el = find(`talk:${id}`); return el && middle(el, 0.5, 0.6); });
+      if (!run.dry) { press(true); play.talk(id, 'held'); }
+      await wait(ms);
+      if (!run.dry) { press(false); play.hush(id); }
       await wait(then);
     },
     async type(at, key, text) {
@@ -462,6 +489,13 @@ const SHOWS = {
       h.set({ ...DONE }); await h.wait(600); await h.tap('net', 1500); await h.tap('brand:1', 500); await h.tap('publish', 2000); await h.tap('net', 2400);
     }],
   ],
+  comms: [
+    ['Hold a key to talk', 'Only the people on that channel hear you. Priya, at camera 2, is on Cameras but not on Audio.', async (h) => { await h.wait(700); await h.hold('cameras', 2400, 700); await h.hold('audio', 1900, 700); }],
+    ['Keep one open', 'Lock a key and it stays on, so your hands are free. Then hold another, and talk to both.', async (h) => { await h.wait(500); await h.tap('lock:stage', 1500); await h.hold('production', 2200, 700); await h.tap('talk:stage', 900); }],
+    ['Say which camera is live', 'Priya sees red while her camera is live, and a dashed edge when it’s next.', async (h) => { await h.wait(500); await h.tap('next:2', 1800); await h.tap('live:2', 2400); await h.tap('live:3', 1300); }],
+    ['Send a cue', 'For when nobody should speak. It shows on the phone, shakes it, and goes away by itself.', async (h) => { await h.wait(500); await h.tap('cue:0', 2600); await h.tap('cue:1', 2600); }],
+    ['Lose the Wi-Fi', 'The phone says so at once, and doesn’t go on showing an old light. Then it joins again by itself.', async (h) => { h.set({ camLive: 2, camNext: 1 }); await h.wait(1200); await h.tap('wifi', 3000); await h.tap('wifi', 1900); }],
+  ],
 };
 
 class Playground extends View {
@@ -502,6 +536,15 @@ class Playground extends View {
       if (this.onScreen && this.state.mode === 'ready' && !this.still()) this.play(0);
     }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8] }).observe(this.main.querySelector('.play-wall, .play-pad, .play-win, .play-set'));
     if (this.app === 'display') setInterval(() => this.second(), 1000);
+    if (this.app === 'comms') {
+      const line = (e) => LINES[Number(e.key) - 1];
+      this.main.addEventListener('keyup', (e) => { if (line(e)) this.hush(line(e).id); });
+      // A key can't come up in a window that has lost it, so every held talk ends here.
+      const all = () => LINES.forEach((l) => this.hush(l.id));
+      window.addEventListener('blur', all);
+      document.addEventListener('visibilitychange', all);
+      this.main.addEventListener('focusout', (e) => { if (!this.main.contains(e.relatedTarget)) all(); });
+    }
   }
   updated() {
     this.root.dataset.mode = this.state.mode;
@@ -893,7 +936,7 @@ class Playground extends View {
     if (this.touching) this.lift();
     this.dot = null;
     this.cursor.classList.remove('is-shown');
-    this.setState({ mode: 'yours', grab: '' });
+    this.setState((s) => ({ mode: 'yours', grab: '', talk: Object.fromEntries(Object.entries(s.talk).filter(([, how]) => how === 'locked')) }));
     this.repaint();
   }
   toggle = () => {
@@ -959,10 +1002,83 @@ class Playground extends View {
     const act = {
       present: { ArrowRight: this.nextUp, b: () => this.setState((s) => ({ black: !s.black })), c: () => this.setState((s) => ({ clear: !s.clear })) },
       live: Object.fromEntries(SCENES.map((s, i) => [String(i + 1), () => this.arm(s.id)])),
+      comms: { ...Object.fromEntries(LINES.map((l, i) => [String(i + 1), () => { if (!e.repeat) this.hold(l.id); }])), m: () => this.setState((s) => ({ mute: !s.mute })), Escape: () => this.setState({ talk: {} }) },
       watch: { ArrowUp: () => this.press('up'), ArrowDown: () => this.press('down'), ArrowLeft: () => this.press('left'), ArrowRight: () => this.press('right'), Escape: () => this.press('back') },
     }[this.app]?.[k];
     if (act) { e.preventDefault(); act(); }
   };
+  // Comms. A channel is held, locked open, or not in here at all.
+  talk(id, how) { this.setState((s) => ({ talk: { ...s.talk, [id]: how } })); }
+  hush(id, locked) {
+    clearTimeout(this.finger);
+    if (this.state.talk[id] !== 'held' && !(locked && this.state.talk[id])) return;
+    this.setState((s) => { const talk = { ...s.talk }; delete talk[id]; return { talk }; });
+  }
+  hold(id) { if (this.state.talk[id] === 'locked') this.hush(id, true); else this.talk(id, 'held'); }
+  cueOut(text) {
+    clearTimeout(this.cueEnds);
+    this.setState({ cue: text });
+    this.cueEnds = setTimeout(() => this.setState({ cue: '' }), 5000);
+  }
+  // The camera that was live or next makes room, as on a desk: the two change places.
+  camera(which, no) {
+    const other = which === 'camLive' ? 'camNext' : 'camLive';
+    this.setState((s) => ({ [which]: no, [other]: s[other] === no ? s[which] : s[other] }));
+  }
+  linesView() {
+    const s = this.state, on = LINES.filter((l) => s.talk[l.id]), heard = s.mute ? [] : on, square = (l) => `color:${l.ink};background:${l.ground}`;
+    const tally = s.lost ? 'unknown' : s.camLive === 2 ? 'live' : s.camNext === 2 ? 'next' : 'off';
+    const voice = { cameras: 'Marcus', stage: 'Sam' };
+    return {
+      camLive: s.camLive, camNext: s.camNext, lost: s.lost, mute: s.mute,
+      lines: LINES.map((l, i) => {
+        const how = s.talk[l.id], face = !how ? 'mic' : s.mute ? 'off' : 'wave';
+        const word = !how ? 'Hold to talk' : s.mute ? 'You are muted' : 'TALKING';
+        const more = !how ? '' : s.mute ? 'Nobody hears you' : how === 'locked' ? 'Press to stop' : 'Let go to stop';
+        return {
+          ...l, no: i + 1, ink: square(l), on: !!how, word, more, icon: TALK_ICONS[face], says: `${l.name}: ${word}`,
+          who: voice[l.id] ? `${voice[l.id]} is talking` : l.who,
+          cls: `play-line${voice[l.id] ? ' has-voice' : ''}${how ? (s.mute ? ' is-muted' : ' is-on') : ''}`,
+          locked: how === 'locked', lockIcon: TALK_ICONS[how === 'locked' ? 'lock' : 'open'], lockWord: how === 'locked' ? 'Stays on' : 'Keep on', lockSays: `Keep ${l.name} on`,
+          lock: () => (how === 'locked' ? this.hush(l.id, true) : this.talk(l.id, 'locked')),
+          // A finger may only be scrolling past, so its hold begins a moment later.
+          down: (e) => {
+            if (e.button) return;
+            if (e.pointerType === 'touch') { this.finger = setTimeout(() => { this.own(); this.hold(l.id); }, 140); return; }
+            e.currentTarget.setPointerCapture(e.pointerId);
+            this.hold(l.id);
+          },
+          up: () => this.hush(l.id),
+          // A press with no pointer or key, as from a screen reader, begins a talk, and the next one ends it.
+          press: (e) => { if (!e.detail) { if (how) this.hush(l.id, true); else this.talk(l.id, 'locked'); } },
+          menu: (e) => e.preventDefault(),
+          key: (e) => { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); if (!e.repeat) this.hold(l.id); },
+          keyUp: (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); this.hush(l.id); } },
+        };
+      }),
+      cams: [1, 2, 3].map((no) => ({
+        no,
+        live: { on: s.camLive === no, says: `Camera ${no} is live`, pick: () => this.camera('camLive', no) },
+        next: { on: s.camNext === no, says: `Camera ${no} is next`, pick: () => this.camera('camNext', no) },
+      })),
+      cues: CUES.map((name, no) => ({ name, no, off: s.lost, send: () => this.cueOut(name) })),
+      wifiWord: s.lost ? 'Bring it back' : 'Drop Priya’s Wi-Fi', wifi: () => this.setState((x) => ({ lost: !x.lost, cue: '' })),
+      toggleMute: () => this.setState((x) => ({ mute: !x.mute })), muteWord: s.mute ? 'Muted' : 'Mute',
+      station: s.mute ? 'You are muted' : on.length ? `TALKING to ${list(on.map((l) => l.name))}` : 'Not talking',
+      stationMore: s.mute ? 'Nobody hears you.' : on.length ? 'They hear you now.' : 'Hold a key, or 1 to 6 on the keyboard.',
+      stationCls: `play-station__say${s.mute ? ' is-muted' : on.length ? ' is-on' : ''}`,
+      // Priya's iPhone
+      phoneSays: s.lost ? 'Out of touch' : 'On the intercom',
+      tallyCls: `play-tally play-tally--${tally}`,
+      tally: { live: 'LIVE', next: 'NEXT', off: 'Off', unknown: 'Not known' }[tally],
+      tallyMore: { live: 'Hold your picture', next: 'About to be live', off: 'Not in use', unknown: 'It may be live' }[tally],
+      hears: LINES.filter((l) => l.heard).map((l) => {
+        const names = s.lost ? [] : [...(heard.includes(l) ? ['Ruth'] : []), ...(voice[l.id] ? [voice[l.id]] : [])];
+        return { name: l.name, no: LINES.indexOf(l) + 1, ink: square(l), who: s.lost ? '' : list(names) || 'Nobody is talking', cls: `play-hear${names.length ? ' has-voice' : ''}${names[0] === 'Ruth' ? ' is-on' : ''}` };
+      }),
+      cue: s.cue || 'No cue', cueFrom: s.cue ? 'From Ruth' : '', cueCls: `play-cue${s.cue ? ' is-on' : ''}`,
+    };
+  }
   signsView() {
     const s = this.state, same = (a, b) => JSON.stringify(a) === JSON.stringify(b), draft = (o) => this.setState((x) => ({ draft: { ...x.draft, ...o } }));
     const live = this.liveSlide().name, published = same(s.draft, s.sent);
@@ -1023,6 +1139,8 @@ class Playground extends View {
       homeNow: !s.air ? 'Off air' : quiet ? 'Live, no sound' : 'Live',
       // Display
       ...(this.app === 'display' ? this.signsView() : {}),
+      // Comms
+      ...(this.app === 'comms' ? this.linesView() : {}),
       // The simulation
       toggle: this.toggle,
       playWord: { ready: 'Play', playing: 'Pause', paused: 'Play', yours: 'Show me again', done: 'Play again' }[s.mode],

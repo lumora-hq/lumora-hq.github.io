@@ -14,6 +14,7 @@ const NONE = {
   watch: 'Each church builds its own app from Watch. The first version to build from will be here, and so will what changes in every one after it.',
   teach: 'Teach is being made ready for the App Store. Its first release will be here on the day you can get it.',
   display: 'Display is an early build. Its first release will be here, with what it does and how to get it.',
+  comms: 'Comms is an early build. Its first release will be here, with what it does and how to get it.',
 };
 
 const long = (date) => day(date, { year: 'numeric' });
