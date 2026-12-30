@@ -42,12 +42,17 @@ const plain = fs.readdirSync(path.join(root, 'src/pages')).filter((f) => f.endsW
 });
 const { pages: posts, feed, ...written } = blog(root, site);
 const logs = changelogs(root, site, written);
+// What a link preview shows of a page without a picture of its own: its app's card, or Lumora's.
+// They are drawn by tools/cards.mjs in the docs repository.
+const card = (nav) => `/assets/cards/${fs.existsSync(path.join(root, `assets/cards/${nav}.png`)) ? nav : 'lumora'}.png`;
+const listed = [];
+const used = new Map();
 const feedLink = '\n<link rel="alternate" type="application/rss+xml" title="Lumora blog" href="/blog/feed.xml">';
 
 for (const { file, body, ...own } of [...plain, ...posts.map(({ source, image, ...p }) => ({
-  file: source, nav: 'blog', styles: ['assets/blog.css'], more: feedLink + (image ? `\n<meta property="og:image" content="${site.url}${image}">` : ''), ...p,
+  file: source, nav: 'blog', styles: ['assets/blog.css'], more: feedLink, ...(image && { image }), ...p,
 })), ...logs.pages]) {
-  const page = { nav: '', favicon: '/assets/favicon.svg', type: 'website', more: '', ...own };
+  const page = { nav: '', favicon: '/assets/favicon.svg', type: 'website', more: '', image: card(own.nav), ...own };
   const values = { ...site, stores: partial.stores, ...logs.landing[page.nav], ...page, canonical: site.url + '/' + page.out.replace(/index\.html$/, '') };
   const fill = (text) => text.replace(/\{\{\s*([\w]+)\s*\}\}/g, (m, key) => {
     if (!(key in values)) throw new Error(`${file}: nothing is called {{${key}}}`);
@@ -81,7 +86,22 @@ ${partial.footer}
 </html>
 `);
   write(page.out, html);
+  // Two pages with one title or description look the same in a list of results.
+  for (const key of ['title', 'description']) {
+    if (!page[key]) throw new Error(`${file}: "${key}" is missing`);
+    const words = `${key}: ${page[key]}`;
+    if (used.has(words)) throw new Error(`${file}: the same ${key} as ${used.get(words)}`);
+    used.set(words, file);
+  }
+  if (!fs.existsSync(path.join(root, page.image))) throw new Error(`${file}: the picture ${page.image} isn’t there`);
+  listed.push({ url: values.canonical, date: page.date });
 }
 write('blog/feed.xml', feed);
 for (const { out, text } of logs.feeds) write(out, text);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${listed.map(({ url, date }) => `<url><loc>${url}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>`).join('\n')}
+</urlset>
+`);
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 if (stale) process.exit(1);

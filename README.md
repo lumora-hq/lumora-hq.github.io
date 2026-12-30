@@ -19,6 +19,8 @@ It is plain HTML, one stylesheet and one small script, and one more of each on t
 | `assets/blog.css` | How the blog looks. |
 | `assets/changelog.css` | How the changelogs look. What the app pages show of them is at the end of `site.css`. |
 | `assets/img/` | Real screenshots of the apps and the sample footage's stills. |
+| `assets/cards/` | What a link preview shows of a page without a picture of its own. Made in the docs repository, by `node tools/cards.mjs ../site/assets/cards`. |
+| `sitemap.xml`, `robots.txt` | For search engines. Written by the build. |
 | `tools/build.mjs` | Puts each page together and writes it at the repository root. |
 | `tools/blog.mjs` | Makes the blog's front page, its posts and its RSS feed for `build.mjs`. |
 | `tools/changelog.mjs` | Makes each app's list of releases, a page for each release and a feed, and what the app's own page shows of them. |

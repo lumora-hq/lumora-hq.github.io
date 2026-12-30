@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumora Live: free live production for your church</title>
-<meta name="description" content="Cameras, scenes, sound, recording and streaming from one Mac app, with the service's rundown beside it. Free and open source.">
+<meta name="description" content="Cameras, scenes, sound, recording and streaming from one Mac app, with the service's rundown beside it. Free, and not released yet.">
 <meta name="theme-color" content="#0a0d13">
 <link rel="canonical" href="https://lumorahq.xyz/live/">
 <meta property="og:title" content="Lumora Live: free live production for your church">
-<meta property="og:description" content="Cameras, scenes, sound, recording and streaming from one Mac app, with the service's rundown beside it. Free and open source.">
+<meta property="og:description" content="Cameras, scenes, sound, recording and streaming from one Mac app, with the service's rundown beside it. Free, and not released yet.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lumorahq.xyz/live/">
+<meta property="og:site_name" content="Lumora">
+<meta property="og:image" content="https://lumorahq.xyz/assets/cards/live.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon-live.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -53,13 +56,13 @@ Lumora</a>
 <div class="hero__copy">
 <div class="app-id rise"><img src="/assets/img/icon-live.png" alt="" width="192" height="192">Lumora Live</div>
 <h1 class="display display--page rise" style="--i: 1">The whole programme, from one desk.</h1>
-<p class="lead rise" style="--i: 2">Free, open-source live production for your church. Cameras, scenes, sound, recording and streaming in one Mac app, with the service's rundown beside it.</p>
+<p class="lead rise" style="--i: 2">Free live production for your church. Cameras, scenes, sound, recording and streaming in one Mac app, with the service's rundown beside it.</p>
 <div class="btns rise" style="--i: 3">
-<a class="btn btn--primary" href="https://github.com/lumora-hq/live/releases/latest"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download for Mac</a>
+<a class="btn btn--primary" href="#playground">See it work</a>
 <a class="btn btn--ghost" href="#tour">Take the tour <span class="arrow">→</span></a>
 </div>
-<p class="mono rise" style="--i: 4">macOS 15 or later · Free · No account, ads or tracking</p>
-<a class="chip chip--new rise" style="--i: 5" href="/live/changelog/"><span><b>0.1.0</b> is the newest release</span><span>What’s new <span class="arrow">→</span></span></a>
+<p class="mono rise" style="--i: 4">macOS 15 or later · Free · Pre-alpha, not released yet</p>
+<a class="chip chip--new rise" style="--i: 5" href="/live/changelog/"><span><b>0.1.0</b> is the newest build</span><span>What’s new <span class="arrow">→</span></span></a>
 </div>
 <div class="hero__shot rise" style="--i: 5">
 <img class="shot" src="/assets/img/live-meet.jpg" width="2000" height="1250" alt="Lumora Live on air. The preview wears a dashed ring and the programme a solid red one, with the scenes, the mixer and the rundown around them.">
@@ -210,7 +213,7 @@ Lumora</a>
 <div><dt>Assistance</dt><dd>Optional and off by default, on this Mac: noise cleanup, camera suggestions, auto-framing and name drafts. It never puts anything on air by itself.</dd></div>
 <div><dt>Stream keys</dt><dd>Kept in the Mac's keychain.</dd></div>
 <div><dt>Under it</dt><dd>A Rust engine and mixer, a Swift media runtime and a Metal compositor.</dd></div>
-<div><dt>Licence</dt><dd>Apache-2.0.</dd></div>
+<div><dt>Licence</dt><dd>Apache-2.0, once the code is public.</dd></div>
 </dl>
 </div>
 </section>
@@ -237,9 +240,10 @@ Lumora</a>
 <div class="wrap split">
 <h2 class="h2 split__side reveal" style="display: block">Questions.</h2>
 <div class="faq split__main reveal">
-<details><summary>Is it really free?</summary><p>Yes. There is no subscription, no trial, no watermark and no paid tier. Every feature is included, and the source is open under Apache-2.0.</p></details>
+<details><summary>Is it really free?</summary><p>Yes. There is no subscription, no trial, no watermark and no paid tier. Every feature is included. The code isn't public yet. When it is, it will be open source under Apache-2.0.</p></details>
+<details><summary>Can I download it?</summary><p>Not yet. Live is pre-alpha, and has no public download. <a href="/download/">Where each app stands</a> is on the Download page.</p></details>
 <details><summary>What do I need?</summary><p>A Mac on macOS 15 or later, and your cameras or capture cards. Network cameras come in over RTSP, SRT or NDI.</p></details>
-<details><summary>Does NDI work?</summary><p>In the direct download, with the NDI runtime installed. The Mac App Store version does not receive NDI.</p></details>
+<details><summary>Does NDI work?</summary><p>In the direct download, when it is out, with the NDI runtime installed. The Mac App Store version does not receive NDI.</p></details>
 <details><summary>Can a volunteer run it?</summary><p>Yes. The lead hands over the desk. The volunteer's simpler view cannot change the show, and the lead takes it back with a PIN.</p></details>
 <details><summary>Has it been used in a church yet?</summary><p>Not yet. Lumora Live is pre-alpha. It has been checked end to end against local RTMP and SRT receivers, and not yet on a real Sunday.</p></details>
 <details><summary>Is there a Windows version?</summary><p>Not yet. It is not built.</p></details>
@@ -252,9 +256,9 @@ Lumora</a>
 <div class="cta__copy reveal">
 <img src="/assets/img/icon-live.png" alt="Lumora Live" width="192" height="192" loading="lazy">
 <h2>Go live from the Mac you have.</h2>
-<p>Start from a service template, add your cameras, and take the first picture.</p>
-<div class="btns"><a class="btn btn--primary" href="https://github.com/lumora-hq/live/releases/latest">Download for Mac</a><a class="btn btn--ghost" href="https://github.com/lumora-hq">Read the source <span class="arrow">→</span></a></div>
-<p class="mono">macOS 15 or later · Free and open source</p>
+<p>Live is still being built. Try the desk here, or read how it works.</p>
+<div class="btns"><a class="btn btn--primary" href="#playground">Try the simulation</a><a class="btn btn--ghost" href="https://docs.lumorahq.xyz/live">Read the docs <span class="arrow">→</span></a></div>
+<p class="mono">macOS 15 or later · Not released yet</p>
 </div>
 </section>
 </main>
@@ -262,13 +266,13 @@ Lumora</a>
 <div class="wrap foot__cols">
 <div class="foot__about">
 <a class="brand" href="/"><svg width="22" height="22" viewBox="0 0 96 96" aria-hidden="true"><path d="M19 12H24a5 5 0 0 1 5 5V69H79a5 5 0 0 1 5 5V79a5 5 0 0 1 -5 5H19a5 5 0 0 1 -5 -5V17a5 5 0 0 1 5 -5Z" fill="#f2f3f6"/><path d="M38.21 63H80.79A3 3 0 0 0 83.76 59.581A24.5 24.5 0 0 0 35.24 59.581A3 3 0 0 0 38.21 63Z" fill="url(#sun)"/></svg>Lumora</a>
-<p>Free, open-source software for church services.</p>
+<p>Free software for church services.</p>
 </div>
 <div class="foot__col"><b>Apps</b><a class="lk" href="/present/">Present</a><a class="lk" href="/live/">Live</a><a class="lk" href="/watch/">Watch</a><a class="lk" href="/teach/">Teach</a><a class="lk" href="/display/">Display</a><a class="lk" href="/comms/">Comms</a><a class="lk" href="/download/">Download</a></div>
 <div class="foot__col"><b>Project</b><a class="lk" href="/blog/">Blog</a><a class="lk" href="/#free">Why it is free</a><a class="lk" href="https://github.com/lumora-hq">GitHub</a></div>
 <div class="foot__col"><b>Help</b><a class="lk" href="https://docs.lumorahq.xyz/">Docs</a><a class="lk" href="/support.html">Support</a><a class="lk" href="/privacy.html">Privacy</a></div>
 </div>
-<div class="wrap foot__end mono"><span>© 2026 The Lumora Authors</span><span>Apache-2.0</span></div>
+<div class="wrap foot__end mono"><span>© 2026 The Lumora Authors</span><span>Pre-alpha</span></div>
 </footer>
 <script src="/assets/site.js?v=b0ceddc8ae" defer></script>
 <script src="/assets/play.js?v=8e7c3962bd" defer></script>

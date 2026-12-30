@@ -15,6 +15,7 @@
 <content:encoded><![CDATA[<section>
 <h2>Before you install</h2>
 <ul class="plain-list">
+<li><strong>There is no public download yet.</strong> This page says what is in the build.</li>
 <li><strong>Don’t rely on it for a service.</strong> It is pre-alpha. It has not been used in a church, on a real streaming service, or with a range of cameras, capture cards and audio interfaces.</li>
 <li><strong>macOS will block it the first time.</strong> It is not signed or notarised by Apple yet. Try to open it, then allow it in System Settings, under Privacy &amp; Security.</li>
 <li><strong>It does not update itself.</strong> You download a newer version by hand.</li>

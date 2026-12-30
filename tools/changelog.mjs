@@ -174,7 +174,7 @@ ${all.map((r) => `<item>
 const landingOf = (app, all) => {
   const [first] = all;
   return {
-    whats_new_link: `<a class="chip chip--new rise" style="--i: 5" href="/${app}/changelog/">${first ? `<span><b>${first.version}</b> is the newest release</span><span>What’s new ${ARROW}</span>` : `<span>What’s new in ${APPS[app]} ${ARROW}</span>`}</a>`,
+    whats_new_link: `<a class="chip chip--new rise" style="--i: 5" href="/${app}/changelog/">${first ? `<span><b>${first.version}</b> is the newest ${first.download ? 'release' : 'build'}</span><span>What’s new ${ARROW}</span>` : `<span>What’s new in ${APPS[app]} ${ARROW}</span>`}</a>`,
     whats_new: first ? `<section class="sec" id="new">
 <div class="wrap">
 <div class="new-head reveal"><h2 class="h2">What’s new.</h2><a class="card__more" href="/${app}/changelog/">All releases ${ARROW}</a></div>
@@ -194,7 +194,7 @@ export const changelogs = (root, site, blog) => {
       more: `\n<link rel="alternate" type="application/rss+xml" title="Lumora ${APPS[app]} releases" href="/${app}/changelog/feed.xml">`,
     };
     pages.push({ ...shared, file: all.length ? `src/releases/${app}/` : 'tools/changelog.mjs', out: `${app}/changelog/index.html`, title: `What’s new in Lumora ${APPS[app]}`, description: `Every release of Lumora ${APPS[app]}, with what changed and what to know before you install it.`, body: listPage(app, all, blog) });
-    for (const r of all) pages.push({ ...shared, file: r.file, out: `${r.url.slice(1)}index.html`, title: `Lumora ${APPS[app]} ${r.version}: ${escape(curl(r.title))}`, description: escape(curl(r.summary)), type: 'article', body: releasePage(app, r, all) });
+    for (const r of all) pages.push({ ...shared, file: r.file, out: `${r.url.slice(1)}index.html`, title: `Lumora ${APPS[app]} ${r.version}: ${escape(curl(r.title))}`, description: escape(curl(r.summary)), type: 'article', date: r.date, body: releasePage(app, r, all) });
     feeds.push({ out: `${app}/changelog/feed.xml`, text: feedOf(app, all, site) });
     landing[app] = landingOf(app, all);
   }

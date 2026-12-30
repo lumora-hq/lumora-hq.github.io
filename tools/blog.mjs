@@ -110,7 +110,7 @@ ${follow}`,
   for (const post of posts) {
     const next = [lead, ...near, ...across, ...older].filter((p) => p !== post).slice(0, 3);
     pages.push({
-      source: `src/blog/${post.file}`, out: `blog/${post.slug}/index.html`, title: `${post.title} – Lumora`, description: post.standfirst || post.summary, type: 'article',
+      source: `src/blog/${post.file}`, out: `blog/${post.slug}/index.html`, title: `${post.title} – Lumora`, description: post.standfirst || post.summary, type: 'article', date: post.date,
       image: post.cover === 'icons' ? '' : post.cover,
       body: `<article>
 <div class="post-top"><div class="wrap">

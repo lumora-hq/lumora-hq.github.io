@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumora Watch: your church's own channel on the TV</title>
-<meta name="description" content="Live services and the library of messages on Apple TV, Google TV, Fire TV, Roku, LG and Samsung, in an app with your church's own name. Free and open source.">
+<meta name="description" content="Live services and the library of messages on Apple TV, Google TV, Fire TV, Roku, LG and Samsung, in an app with your church's own name. Free, and not released yet.">
 <meta name="theme-color" content="#0a0d13">
 <link rel="canonical" href="https://lumorahq.xyz/watch/">
 <meta property="og:title" content="Lumora Watch: your church's own channel on the TV">
-<meta property="og:description" content="Live services and the library of messages on Apple TV, Google TV, Fire TV, Roku, LG and Samsung, in an app with your church's own name. Free and open source.">
+<meta property="og:description" content="Live services and the library of messages on Apple TV, Google TV, Fire TV, Roku, LG and Samsung, in an app with your church's own name. Free, and not released yet.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lumorahq.xyz/watch/">
+<meta property="og:site_name" content="Lumora">
+<meta property="og:image" content="https://lumorahq.xyz/assets/cards/watch.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon-watch.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -53,9 +56,9 @@ Lumora</a>
 <div class="hero__copy">
 <div class="app-id rise"><img src="/assets/img/icon-watch.png" alt="" width="192" height="192">Lumora Watch</div>
 <h1 class="display display--page rise" style="--i: 1">Your church's own channel, on the TV.</h1>
-<p class="lead rise" style="--i: 2">Live services and the library of messages, in an app with your church's own name, icon and colours. Free and open source.</p>
+<p class="lead rise" style="--i: 2">Live services and the library of messages, in an app with your church's own name, icon and colours. Free, and not released yet.</p>
 <div class="btns rise" style="--i: 3">
-<a class="btn btn--primary" href="#setup">Set up Watch</a>
+<a class="btn btn--primary" href="#setup">See how setup works</a>
 <a class="btn btn--ghost" href="#tour">Take the tour <span class="arrow">→</span></a>
 </div>
 <p class="mono rise" style="--i: 4">Apple TV · Google TV · Fire TV · Roku · LG · Samsung</p>
@@ -229,7 +232,7 @@ Lumora</a>
 <div><dt>Signing in</dt><dd>A phone and a QR code. On Roku, email and password. Public content needs no account.</dd></div>
 <div><dt>The server</dt><dd>The church's own, on one machine with Docker. It takes Live's stream over SRT or RTMPS and serves HLS.</dd></div>
 <div><dt>Captions</dt><dd>Caption styles on every TV. Transcripts and captions when the church turns them on, made on its own server.</dd></div>
-<div><dt>Licence</dt><dd>Apache-2.0.</dd></div>
+<div><dt>Licence</dt><dd>Apache-2.0, once the code is public.</dd></div>
 </dl>
 </div>
 </section>
@@ -249,8 +252,8 @@ Lumora</a>
 <div class="wrap split">
 <h2 class="h2 split__side reveal" style="display: block">Questions.</h2>
 <div class="faq split__main reveal">
-<details><summary>Is it really free?</summary><p>Yes. The apps and the server are free and open source under Apache-2.0. There is no paid tier.</p></details>
-<details><summary>How does my church get its app?</summary><p>One folder per church holds its name, icon and colours. A build from that folder is your church's app, and the repository has a checklist for each store.</p></details>
+<details><summary>Is it really free?</summary><p>Yes. The apps and the server are free, and there is no paid tier. The code isn't public yet. When it is, it will be open source under Apache-2.0.</p></details>
+<details><summary>How does my church get its app?</summary><p>It can't yet, because the code isn't public. This is how it will work. One folder per church holds its name, icon and colours. A build from that folder is your church's app, and the repository has a checklist for each store.</p></details>
 <details><summary>Do people need an account?</summary><p>Not for public services. Members-only messages need a sign-in, done with a phone and a QR code.</p></details>
 <details><summary>Where does the video live?</summary><p>On the church's own server, which one machine can run. It takes the stream from Lumora Live and keeps the library.</p></details>
 <details><summary>Has it run on real TVs?</summary><p>So far on simulators and emulators. Passes on real devices are still on the plan.</p></details>
@@ -264,10 +267,10 @@ Lumora</a>
 <div class="cta__copy reveal">
 <img src="/assets/img/icon-watch.png" alt="Lumora Watch" width="192" height="192" loading="lazy">
 <h2>Bring church home.</h2>
-<p>Run the server on one machine, load the sample church, and open the app on a TV.</p>
+<p>Watch is still being built. One machine will run the server, and the app will open on the TV.</p>
 <div class="btns">
-<a class="btn btn--primary" href="#setup">Set up Watch</a>
-<a class="btn btn--ghost" href="https://github.com/lumora-hq">Read the source <span class="arrow">→</span></a>
+<a class="btn btn--primary" href="#setup">See how setup works</a>
+<a class="btn btn--ghost" href="https://docs.lumorahq.xyz/watch">Read the docs <span class="arrow">→</span></a>
 </div>
 <p class="mono">Apple TV · Google TV · Fire TV · Roku · LG · Samsung</p>
 </div>
@@ -277,13 +280,13 @@ Lumora</a>
 <div class="wrap foot__cols">
 <div class="foot__about">
 <a class="brand" href="/"><svg width="22" height="22" viewBox="0 0 96 96" aria-hidden="true"><path d="M19 12H24a5 5 0 0 1 5 5V69H79a5 5 0 0 1 5 5V79a5 5 0 0 1 -5 5H19a5 5 0 0 1 -5 -5V17a5 5 0 0 1 5 -5Z" fill="#f2f3f6"/><path d="M38.21 63H80.79A3 3 0 0 0 83.76 59.581A24.5 24.5 0 0 0 35.24 59.581A3 3 0 0 0 38.21 63Z" fill="url(#sun)"/></svg>Lumora</a>
-<p>Free, open-source software for church services.</p>
+<p>Free software for church services.</p>
 </div>
 <div class="foot__col"><b>Apps</b><a class="lk" href="/present/">Present</a><a class="lk" href="/live/">Live</a><a class="lk" href="/watch/">Watch</a><a class="lk" href="/teach/">Teach</a><a class="lk" href="/display/">Display</a><a class="lk" href="/comms/">Comms</a><a class="lk" href="/download/">Download</a></div>
 <div class="foot__col"><b>Project</b><a class="lk" href="/blog/">Blog</a><a class="lk" href="/#free">Why it is free</a><a class="lk" href="https://github.com/lumora-hq">GitHub</a></div>
 <div class="foot__col"><b>Help</b><a class="lk" href="https://docs.lumorahq.xyz/">Docs</a><a class="lk" href="/support.html">Support</a><a class="lk" href="/privacy.html">Privacy</a></div>
 </div>
-<div class="wrap foot__end mono"><span>© 2026 The Lumora Authors</span><span>Apache-2.0</span></div>
+<div class="wrap foot__end mono"><span>© 2026 The Lumora Authors</span><span>Pre-alpha</span></div>
 </footer>
 <script src="/assets/site.js?v=b0ceddc8ae" defer></script>
 <script src="/assets/play.js?v=8e7c3962bd" defer></script>
