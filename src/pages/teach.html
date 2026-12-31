@@ -14,15 +14,16 @@
 <p class="mono rise" style="--i: 5">iPadOS 18, iOS 18, macOS 15 or later · Not in the stores yet</p>
 {{whats_new_link}}
 </div>
-<div class="hero__shot duo rise" style="--i: 6">
-<figure>
-<div class="ipad"><img src="/assets/img/teach-board.jpg" width="1800" height="1240" alt="Lumora Teach on an iPad. A vine with its leaves and grapes is drawn on a blackboard page under the words Abide in me. One dark bar above it names the tools and says Live in the Room, the page has a red edge, and the notebook's pages are below."></div>
-<figcaption><b>In your hands.</b> One bar of tools, and your pages below.</figcaption>
-</figure>
-<figure>
-<div class="tv tv--follows"><div class="tv__body"><div class="tv__screen"><img src="/assets/img/teach-room-board.jpg" width="1920" height="1080" alt="The room's screen at the same moment: the same drawing filling the screen, with no toolbars"></div></div><div class="tv__stand"></div></div>
-<figcaption><b>On the wall.</b> The page, and nothing else.</figcaption>
-</figure>
+<div class="hero__shot rise" style="--i: 6">
+<div class="board board--top" data-writes>
+<p class="board__say board__say--here">You write here.</p>
+<div class="dev dev--ipad"><div class="dev__face"><img src="/assets/img/teach-page.webp" width="1800" height="1350" loading="lazy" alt="Lumora Teach on an iPad: handwritten Psalm 23 notes beside a watercolour of hills, a road and a house, under one dark bar of tools"><canvas data-write="page" width="1280" height="720" aria-hidden="true"></canvas><canvas data-write="small" width="240" height="135" aria-hidden="true"></canvas></div></div>
+<div class="dev dev--iphone"><div class="dev__face"><img src="/assets/img/teach-iphone.webp" width="1080" height="2347" loading="lazy" alt="The same page in Teach on an iPhone"><canvas data-write="page" width="1280" height="720" aria-hidden="true"></canvas><canvas data-write="small" width="480" height="270" aria-hidden="true"></canvas></div></div>
+<p class="board__say board__say--there">They see this.</p>
+<div class="dev dev--room"><div class="dev__face"><img src="/assets/img/teach-room.webp" width="1920" height="1080" loading="lazy" alt="The room's screen: the same page, and nothing else"><canvas data-write="room" width="1280" height="720" aria-hidden="true"></canvas></div></div>
+<svg class="board__arrow" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 46C24 48 40 34 43 8"/><path d="M30 19 43 6l10 15"/></svg>
+<button class="board__btn" type="button" hidden>Write it again</button>
+</div>
 </div>
 </section>
 
@@ -53,14 +54,15 @@
 <button class="tab" type="button" role="tab" aria-selected="false"><b><i>05</i>Hold the room</b><span>One touch keeps the room where it is while you look ahead. The page's edge turns amber until you let the room follow again.</span></button>
 <button class="tab" type="button" role="tab" aria-selected="false"><b><i>06</i>Speak</b><span>Put the tools away and the page has the iPad to itself. The page number and what the room sees stay in view.</span></button>
 </div>
-<div class="tour__stage"><div class="ipad"><div class="shots shots--ipad">
-<img data-shot class="is-on" src="/assets/img/teach-library.jpg" width="1800" height="1240" loading="lazy" alt="The library: the Sunday message notebook to carry on with, six ways to start another, and three more notebooks below">
-<img data-shot src="/assets/img/teach-write.jpg" width="1800" height="1240" loading="lazy" alt="A drawing called From death to life, John 5:24, with the pens open above it: Pen, Fine Line, Fountain, Reed, Pencil, Crayon and Watercolour, six colours and three thicknesses">
-<img data-shot src="/assets/img/teach-add.jpg" width="1800" height="1240" loading="lazy" alt="A page called A light to steer by, with typed lines, a photograph of a lighthouse at sunset, and handwriting and a circle drawn over them">
-<img data-shot src="/assets/img/teach-passage.jpg" width="1800" height="1240" loading="lazy" alt="The Bible Passage sheet: John 15:4-5 typed at the top, the words from the King James Version under it, and an Add button">
-<img data-shot src="/assets/img/teach-held.jpg" width="1800" height="1240" loading="lazy" alt="A page on Romans 8:30 with an amber edge, and Held in the bar above it">
-<img data-shot src="/assets/img/teach-stage.jpg" width="1800" height="1240" loading="lazy" alt="The blackboard page filling the iPad, with only the page number, Live in the Room and two round buttons above it">
-</div></div></div>
+<div class="tour__stage"><div class="boards">
+<div data-shot class="board is-on"><div class="dev dev--ipad"><div class="dev__face"><img src="/assets/img/teach-library.webp" width="1800" height="1350" loading="lazy" alt="The library: the Psalm 23 notebook to carry on with, six ways to start another, and four more notebooks below"></div></div></div>
+<div data-shot class="board board--cream"><div class="dev dev--ipad dev--near"><div class="dev__face"><img src="/assets/img/teach-pens.webp" width="2200" height="1650" loading="lazy" alt="The pens open above the Psalm 23 page: seven pens, each a stroke of its own ink, the colours and three thicknesses"></div></div></div>
+<div data-shot class="board"><div class="dev dev--mac"><div class="dev__face"><img src="/assets/img/teach-mac.webp" width="1800" height="1324" loading="lazy" alt="Psalm 23 in type in Teach on a Mac, with my ringed in red, shepherd highlighted, and He walks with me written underneath"></div></div></div>
+<div data-shot class="board board--cream"><div class="dev dev--ipad"><div class="dev__face"><img src="/assets/img/teach-passage.webp" width="1800" height="1350" loading="lazy" alt="The Bible Passage sheet: Psalm 23:1-4 typed at the top, the words from the King James Version under it, and an Add button"></div></div></div>
+<div data-shot class="board"><div class="dev dev--ipad"><div class="dev__face"><img src="/assets/img/teach-held.webp" width="1800" height="1350" loading="lazy" alt="The second page of the Psalm 23 notes with an amber edge, and Held in the bar above it"></div></div></div>
+<div data-shot class="board board--cream"><div class="dev dev--ipad"><div class="dev__face"><img src="/assets/img/teach-stage.webp" width="1800" height="1350" loading="lazy" alt="The Psalm 23 page filling the iPad with the tools put away"></div></div></div>
+</div></div>
+</div>
 </div>
 </section>
 
@@ -70,9 +72,12 @@
 <h2 class="h2">Ask first. <span>Show the answer when you're ready.</span></h2>
 <p class="lead lead--left">Put a cover over a word, a verse or part of a drawing. You can still read what is under it. The room can't, until you touch it.</p>
 </div>
-<div class="duo booth reveal">
-<figure><div class="ipad"><img src="/assets/img/teach-cover.jpg" width="1800" height="1240" loading="lazy" alt="The Abide in me page on the iPad, with a see-through cover over the word fruit"></div><figcaption><b>In your hands.</b> The word shows through the cover.</figcaption></figure>
-<figure><div class="tv"><div class="tv__body"><div class="tv__screen"><img src="/assets/img/teach-room-cover.jpg" width="1920" height="1080" loading="lazy" alt="The room's screen at the same moment: a plain panel where the word fruit is"></div></div><div class="tv__stand"></div></div><figcaption><b>On the wall.</b> A plain panel, until you lift it.</figcaption></figure>
+<div class="reveal">
+<div class="board board--pair">
+<div class="dev dev--ipad"><div class="dev__face"><img src="/assets/img/teach-cover.webp" width="1800" height="1350" loading="lazy" alt="The Psalm 23 page on the iPad, with a see-through cover over its last point"></div></div>
+<div class="dev dev--room"><div class="dev__face"><img src="/assets/img/teach-room-cover.webp" width="1920" height="1080" loading="lazy" alt="The room's screen at the same moment: a plain panel where the last point is"></div></div>
+</div>
+<div class="board__caps"><p><b>In your hands.</b> The words show through the cover.</p><p><b>On the wall.</b> A plain panel, until you lift it.</p></div>
 </div>
 </div>
 </section>
@@ -81,17 +86,14 @@
 <div class="wrap stack" style="gap: 48px">
 <div class="stack reveal" style="gap: 16px">
 <h2 class="h2">Either way up. <span>The page keeps its shape.</span></h2>
-<p class="lead lead--left">Lay the iPad down to give the page all the room there is. Stand it up and what the room sees sits above your page. Turn it whenever you like.</p>
+<p class="lead lead--left">Lay the iPad down to give the page all the room there is. Hold an iPhone or an iPad upright, and what the room sees sits above your page. Turn it whenever you like.</p>
 </div>
-<div class="either reveal">
-<figure>
-<div class="ipad"><div class="opens" data-seen><img src="/assets/img/teach-library.jpg" width="1800" height="1240" loading="lazy" alt=""><img src="/assets/img/teach-board.jpg" width="1800" height="1240" loading="lazy" alt="The Abide in me page on an iPad held sideways: the tools have their names, and the page fills the width"></div></div>
-<figcaption><b>Landscape.</b> The tools have their names.</figcaption>
-</figure>
-<figure>
-<div class="ipad"><div class="opens" data-seen><img src="/assets/img/teach-library-portrait.jpg" width="1240" height="1800" loading="lazy" alt=""><img src="/assets/img/teach-portrait.jpg" width="1240" height="1800" loading="lazy" alt="The same page on an iPad held upright: a small picture of the room's screen sits above it, and the notebook's pages below"></div></div>
-<figcaption><b>Portrait.</b> The room's screen, in the corner.</figcaption>
-</figure>
+<div class="reveal">
+<div class="board board--cream board--ways">
+<div class="dev dev--ipad"><div class="dev__face opens" data-seen><img src="/assets/img/teach-library.webp" width="1800" height="1350" loading="lazy" alt=""><img src="/assets/img/teach-page.webp" width="1800" height="1350" loading="lazy" alt="The Psalm 23 page on an iPad on its side: the tools have their names, and the page fills the width"></div></div>
+<div class="dev dev--iphone"><div class="dev__face opens" data-seen><img src="/assets/img/teach-iphone-library.webp" width="1080" height="2347" loading="lazy" alt=""><img src="/assets/img/teach-iphone.webp" width="1080" height="2347" loading="lazy" alt="The same page on an iPhone held upright: a small picture of the room's screen sits above it, and the tools are below"></div></div>
+</div>
+<div class="board__caps"><p><b>On its side.</b> The tools have their names.</p><p><b>Upright.</b> The room's screen, in the corner.</p></div>
 </div>
 </div>
 </section>
@@ -153,17 +155,20 @@
 <button class="tab" type="button" role="tab" aria-selected="false"><b><i>04</i>A slip of the pen</b><span>The producer can take away your last stroke, or rub out a mark where they click. You are told each time, and you can take it back.</span></button>
 <button class="tab" type="button" role="tab" aria-selected="false"><b><i>05</i>Your turn to ask</b><span>Touch “Ask for Help” and the booth is told, with nothing said aloud. You see when the producer is on it.</span></button>
 </div>
-<div class="tour__stage"><div class="ipad"><div class="shots shots--ipad">
-<div data-shot class="moment is-on"><img src="/assets/img/teach-message.jpg" width="1800" height="1240" loading="lazy" alt="The Abide in me page on the iPad, with a message from the producer in a small banner at the top: The band is ready, and a Got it button"><img class="moment__before" src="/assets/img/teach-quiet.jpg" width="1800" height="1240" loading="lazy" alt=""></div>
-<img data-shot src="/assets/img/teach-timer.jpg" width="1800" height="1240" loading="lazy" alt="The page with the tools put away and the producer's timer large above it">
-<div data-shot class="moment"><img src="/assets/img/teach-added.jpg" width="1800" height="1240" loading="lazy" alt="A new blackboard page, with a note at the bottom: The producer added a page, and an Undo button"><img class="moment__before" src="/assets/img/teach-quiet.jpg" width="1800" height="1240" loading="lazy" alt=""></div>
-<div data-shot class="moment"><img src="/assets/img/teach-erased.jpg" width="1800" height="1240" loading="lazy" alt="The Abide in me page, tidy again, with a note at the bottom: The producer removed the last stroke, and an Undo button"><img class="moment__before" src="/assets/img/teach-slip.jpg" width="1800" height="1240" loading="lazy" alt=""></div>
-<div data-shot class="moment"><img src="/assets/img/teach-onit.jpg" width="1800" height="1240" loading="lazy" alt="The Abide in me page, with a small note at the bottom: The producer is on it"><img class="moment__before" src="/assets/img/teach-asked.jpg" width="1800" height="1240" loading="lazy" alt=""></div>
-</div></div></div>
+<div class="tour__stage"><div class="boards">
+<div data-shot class="board moment is-on"><div class="dev dev--ipad"><div class="dev__face"><img src="/assets/img/teach-message.webp" width="1800" height="1350" loading="lazy" alt="The Psalm 23 page on the iPad, with a small message from the producer at the top: 5 minutes left, only for you, and a Got it button"><img src="/assets/img/teach-page.webp" width="1800" height="1350" loading="lazy" alt="" class="moment__before"></div></div></div>
+<div data-shot class="board board--cream"><div class="dev dev--ipad"><div class="dev__face"><img src="/assets/img/teach-timer.webp" width="1800" height="1350" loading="lazy" alt="The page with the tools put away and the producer's timer large above it"></div></div></div>
+<div data-shot class="board moment"><div class="dev dev--ipad"><div class="dev__face"><img src="/assets/img/teach-added.webp" width="1800" height="1350" loading="lazy" alt="A new blank page, with a note at the bottom: The producer added a page, and an Undo button"><img src="/assets/img/teach-page.webp" width="1800" height="1350" loading="lazy" alt="" class="moment__before"></div></div></div>
+<div data-shot class="board moment"><div class="dev dev--ipad"><div class="dev__face"><img src="/assets/img/teach-erased.webp" width="1800" height="1350" loading="lazy" alt="The Psalm 23 page, tidy again, with a note at the bottom: The producer removed the last stroke, and an Undo button"><img src="/assets/img/teach-slip.webp" width="1800" height="1350" loading="lazy" alt="" class="moment__before"></div></div></div>
+<div data-shot class="board moment"><div class="dev dev--ipad"><div class="dev__face"><img src="/assets/img/teach-onit.webp" width="1800" height="1350" loading="lazy" alt="The Psalm 23 page, with a small note: The producer is on it"><img src="/assets/img/teach-asked.webp" width="1800" height="1350" loading="lazy" alt="" class="moment__before"></div></div></div>
+</div></div>
 </div>
-<div class="duo booth reveal">
-<figure><div class="win"><img src="/assets/img/teach-booth.jpg" width="1800" height="1178" loading="lazy" alt="Lumora Present's Notebook Help window: the notebook's four pages at the side, the Abide in me page in the middle, and buttons to add, move and delete pages, erase ink, undo, and message the iPad"></div><figcaption><b>In the booth.</b> Your pages in Lumora Present, and the few things a producer may do to them.</figcaption></figure>
-<figure><div class="tv"><div class="tv__body"><div class="tv__screen"><img src="/assets/img/teach-room-board.jpg" width="1920" height="1080" loading="lazy" alt="The room's screen at the same moment: the Abide in me page alone, with no message or note"></div></div><div class="tv__stand"></div></div><figcaption><b>On the wall.</b> No message, no timer, no note. Only the page.</figcaption></figure>
+<div class="reveal">
+<div class="board board--cream board--pair board--booth">
+<div class="dev dev--mac"><div class="dev__face"><img src="/assets/img/teach-booth.webp" width="2000" height="1310" loading="lazy" alt="Lumora Present's Notebook Help window: the notebook's three pages at the side, the Psalm 23 page in the middle, and buttons to add, move and delete pages, erase ink, undo, and message the iPad"></div></div>
+<div class="dev dev--room"><div class="dev__face"><img src="/assets/img/teach-room.webp" width="1920" height="1080" loading="lazy" alt="The room's screen at the same moment: the Psalm 23 page alone, with no message or note"></div></div>
+</div>
+<div class="board__caps"><p><b>In the booth.</b> Notebook Help, in Lumora Present.</p><p><b>On the wall.</b> No message, no timer, no note. Only the page.</p></div>
 </div>
 <p class="aside reveal">It's your notebook. Turn off “Let the Producer Help” and the pages are yours alone; messages, the timer and Bible passages still arrive. Teach works whole without Present. <a href="/present/">Explore Present <span class="arrow">→</span></a></p>
 </div>

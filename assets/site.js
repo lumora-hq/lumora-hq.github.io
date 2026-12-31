@@ -138,7 +138,7 @@
     // A tour whose first picture is a moment holds it until someone is looking.
     all('[data-tour]').filter((tour) => tour.querySelector('.moment')).forEach((tour) => {
       tour.classList.add('is-waiting');
-      once(tour.querySelector('.shots'), () => tour.classList.remove('is-waiting'), 0.6);
+      once(tour.querySelector('.shots, .boards'), () => tour.classList.remove('is-waiting'), 0.6);
     });
   }
 })();

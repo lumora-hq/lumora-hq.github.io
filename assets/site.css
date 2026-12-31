@@ -298,31 +298,82 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
 .pills span { padding: 4px 11px; border-radius: 999px; background: rgb(255 255 255 / 0.16); color: #fff; }
 .pills span:first-child { background: var(--text); color: var(--canvas); }
 
-/* Teach: the iPad beside the room's screen */
-.ipad { padding: 10px; border-radius: 22px; background: var(--raised); border: 1px solid rgb(255 255 255 / 0.12); box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.9); }
-.ipad > img { width: 100%; border-radius: 12px; }
-.ipad .shots { box-shadow: none; outline: 0; }
-.shots--ipad { aspect-ratio: 1800 / 1240; }
-.duo { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 32px; align-items: center; }
-.duo figure { margin: 0; min-width: 0; }
-.duo figcaption { min-height: 36px; margin-top: 16px; font-size: 14.5px; color: var(--text-3); }
-.duo figcaption b { font-weight: 500; color: var(--text); }
-.duo.booth { align-items: end; }
 .aside { margin: 0; max-width: 760px; font-size: 15px; line-height: 1.55; color: var(--text-3); }
 .aside a { color: var(--text); }
-/* Teach, held both ways. The two are as tall as each other: 1800 by 1240, and 1240 by 1800. */
-.either { display: grid; grid-template-columns: minmax(0, 2.107fr) minmax(0, 1fr); gap: 32px; align-items: end; }
-.either figure { margin: 0; min-width: 0; }
-.either figcaption { margin-top: 16px; font-size: 14.5px; color: var(--text-3); }
-.either figcaption b { font-weight: 500; color: var(--text); }
 .lead--left { margin: 0; max-width: 640px; text-align: left; }
 .opens { position: relative; border-radius: 12px; overflow: hidden; }
 .opens img { width: 100%; }
 .opens img + img { position: absolute; inset: 0; height: 100%; }
 .is-armed.opens img + img { opacity: 0; transform: scale(0.97); }
 .is-seen.opens img + img { opacity: 1; transform: none; transition: opacity 600ms var(--ease) 1200ms, transform 900ms var(--ease) 1200ms; }
-.tv--follows .tv__screen img { animation: tune 900ms var(--ease) 900ms both; }
-@keyframes tune { from { opacity: 0; } }
+/* Teach's pictures: the app on the yellow or the cream of its App Store pictures. Sizes inside a board
+   are parts of its width (cqw), so each picture keeps its layout at every size. */
+.board, .boards { container-type: inline-size; position: relative; overflow: hidden; border-radius: 24px; }
+.board { background: #ffd23c; }
+.board--cream { background: #fdfcf8; }
+.dev { --bezel: 1.2cqw; --round: 3.1cqw; position: absolute; box-sizing: border-box; padding: var(--bezel); border-radius: var(--round); background: #0b0c10; }
+.dev__face { position: relative; overflow: hidden; border-radius: calc(var(--round) - var(--bezel)); }
+.dev__face img { width: 100%; height: auto; }
+.dev--mac { --bezel: 0px; --round: 1cqw; }
+.boards, .boards > .board { aspect-ratio: 3 / 2; }
+.boards > .board { position: absolute; inset: 0; border-radius: 0; opacity: 0; transition: opacity var(--slow) var(--ease); }
+.boards > .board.is-on { opacity: 1; }
+.boards .dev { left: 7cqw; top: 6cqw; width: 86cqw; }
+.boards .dev--near { left: 5cqw; width: 118cqw; }
+.boards .moment__before { position: absolute; inset: 0; height: 100%; }
+.board--pair, .board--ways { display: flex; justify-content: center; align-items: center; gap: 4%; }
+.board--pair > .dev, .board--ways > .dev { position: static; flex: none; }
+.board--pair { aspect-ratio: 5 / 2; }
+.board--pair > .dev { --bezel: 0.65cqw; --round: 1.6cqw; width: 44cqw; }
+.board--pair > .dev--room { --round: 1cqw; }
+.board--pair > .dev--mac { --bezel: 0px; --round: 0.6cqw; }
+/* Present's window is drawn by its snapshot test, which leaves out the three window buttons. */
+.board--booth .dev--mac .dev__face::before {
+  content: ''; position: absolute; left: 1.82%; top: 2.8%; width: 4.73%; aspect-ratio: 52 / 12;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 12'%3E%3Ccircle cx='6' cy='6' r='6' fill='%23ff5f57'/%3E%3Ccircle cx='26' cy='6' r='6' fill='%23febc2e'/%3E%3Ccircle cx='46' cy='6' r='6' fill='%2328c840'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+.board--ways { aspect-ratio: 1200 / 620; }
+.board--ways > .dev--ipad { --bezel: 0.8cqw; --round: 2.1cqw; width: 58cqw; }
+.board--ways > .dev--iphone { --bezel: 0.74cqw; --round: 3.57cqw; width: 21cqw; }
+.board__caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 16px; font-size: 14.5px; line-height: 1.5; color: var(--text-3); }
+.board__caps p { margin: 0; }
+.board__caps b { font-weight: 500; color: var(--text); }
+
+/* The one at the top writes itself: assets/ink.js draws on the canvases, which lie over the page in the capture. */
+.board--top { aspect-ratio: 1200 / 684; text-align: left; }
+.board__say { position: absolute; margin: 0; font-size: 4.9cqw; font-weight: 800; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; color: #15171f; }
+.board__say--here { left: 4.5cqw; top: 5.4cqw; }
+.board__say--there { left: 57.5cqw; top: 33cqw; font-size: 4.5cqw; }
+.board--top .dev--ipad { --bezel: 0.7cqw; --round: 1.8cqw; left: 4.5cqw; top: 12.6cqw; width: 50cqw; }
+.board--top .dev--room { --bezel: 0.61cqw; --round: 0.9cqw; left: 57.5cqw; top: 5.4cqw; width: 38cqw; }
+.board--top .dev--iphone { display: none; }
+.board__arrow { position: absolute; left: 88cqw; top: 30.5cqw; width: 5.4cqw; color: #e03d3d; }
+.board__btn { position: absolute; left: 57.5cqw; bottom: 5.4cqw; min-height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: #15171f; color: #fdfcf8; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.board__btn:hover { background: #2a2d38; }
+.board__btn[hidden] { display: none; }
+.board canvas { position: absolute; opacity: 0; transition: opacity 400ms var(--ease); }
+.board:is([data-mode="writing"], [data-mode="paused"]) canvas { opacity: 1; }
+.dev--ipad canvas[data-write="page"] { left: 0.59%; top: 13.26%; width: 98.83%; height: 74.1%; }
+.dev--ipad canvas[data-write="small"] { left: 34.95%; top: 92.77%; width: 6.55%; height: 4.64%; border-radius: 2px; }
+.dev--iphone canvas[data-write="page"] { left: 1.77%; top: 36.45%; width: 96.46%; height: 24.96%; }
+.dev--iphone canvas[data-write="small"] { left: 60.46%; top: 13.39%; width: 36.34%; height: 9.39%; border-radius: 1.4cqw; }
+.dev--room canvas { inset: 0; width: 100%; height: 100%; }
+@media (max-width: 700px) {
+  .board--top { aspect-ratio: 358 / 664; }
+  .board__say { font-size: 9cqw; }
+  .board__say--there { left: 6cqw; top: 7cqw; }
+  .board__say--here { left: 6cqw; top: 78cqw; }
+  .board--top .dev--room { --bezel: 1.41cqw; --round: 1.94cqw; left: 6cqw; top: 19.5cqw; width: 88cqw; }
+  .board--top .dev--ipad, .board__arrow { display: none; }
+  .board--top .dev--iphone { --bezel: 2.17cqw; --round: 10.54cqw; display: block; left: 19cqw; top: 91cqw; width: 62cqw; }
+  .board__btn { left: 50%; bottom: 14px; transform: translateX(-50%); background: #fdfcf8; color: #15171f; white-space: nowrap; }
+  .board__btn:hover { background: #fff; }
+  .board--pair { flex-direction: column; aspect-ratio: auto; gap: 20px; padding: 22px 0; }
+  .board--pair > .dev { --bezel: 1.2cqw; --round: 3.1cqw; width: 88cqw; }
+  .board--pair > .dev--room { --round: 2cqw; }
+  .board--pair > .dev--mac { --bezel: 0px; --round: 1.2cqw; }
+  .board--ways { aspect-ratio: 358 / 260; }
+}
 .cards--3 { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
 
 .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
@@ -472,8 +523,6 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
   html:not(.js) .nav { position: static; padding-top: 12px; }
 }
 @media (max-width: 900px) {
-  .duo { grid-template-columns: minmax(0, 1fr); }
-  .either { gap: 20px; }
   .strip > div, .strip > div:first-child, .strip > div:last-child { padding-inline: 0; }
   .strip > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .sec { padding-top: 96px; }
@@ -482,10 +531,6 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
 }
 @media (min-width: 700px) and (max-width: 1060px) {
   .stage__screens { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 28px; max-width: 660px; }
-}
-@media (max-width: 480px) {
-  .either { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .either figure:last-child { width: 68%; justify-self: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

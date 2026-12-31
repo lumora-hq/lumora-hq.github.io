@@ -84,6 +84,8 @@ class View {
 }
 
 const W = 1280, H = 720;
+// Teach's pens and its notebook, from assets/ink.js and assets/psalm.js. Only its page has them.
+const PEN = window.LUMORA_INK;
 const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 const SERIF = '"Iowan Old Style", "Palatino Linotype", Georgia, serif';
 const PLAN = [
@@ -118,7 +120,8 @@ const LOOKS = [
   { id: 'deep', name: 'Deep blue', css: 'linear-gradient(150deg,#3558d4,#25187a)' },
   { id: 'plain', name: 'Plain', css: '#0d1016' },
 ];
-const INKS = [{ name: 'White or black', hex: '#ffffff' }, { name: 'Yellow', hex: '#ffcc1a' }, { name: 'Green', hex: '#80de8f' }, { name: 'Purple', hex: '#ccadff' }];
+const INKS = [{ name: 'Black', hex: '#1a1f2b' }, { name: 'Violet', hex: '#8040db' }, { name: 'Blue', hex: '#2166cc' }, { name: 'Red', hex: '#e03d3d' }, { name: 'Green', hex: '#338c54' }];
+const TOOLS = ['pen', 'marker', 'erase', 'select', 'point', 'focus'], MOST_PAGES = 5;
 const COLOURS = [{ name: 'Navy', hex: '#24406f' }, { name: 'Green', hex: '#1f6b4a' }, { name: 'Wine', hex: '#8c2f45' }, { name: 'Purple', hex: '#6a3fb5' }, { name: 'Ochre', hex: '#96631a' }];
 const CHANNELS = [{ id: 'mic', name: 'Pulpit mic' }, { id: 'band', name: 'Band' }, { id: 'amb', name: 'Room mics' }, { id: 'main', name: 'Master' }];
 // Display: a made-up church's screens, in its colours, and what is on them at three moments of the week.
@@ -315,7 +318,7 @@ const PAINT = {
   },
 };
 const fresh = (app) => ({
-  tool: 'pen', ink: 0, page: 0, held: false, slip: '',
+  tool: 'pen', ink: 0, page: 0, held: false, slip: '', adding: false, covering: false, focus: '', count: 3, undos: 0,
   slides: PLAN, live: 'ag1', next: null, black: false, clear: false, look: 'dawn', query: '',
   prev: 'pulpit', prog: 'wide', progBlack: false, air: true, nameUp: false, bugUp: app === 'live',
   level: { mic: 78, band: 30, amb: 45, main: 80 }, muted: {},
@@ -409,6 +412,14 @@ const hands = (play, run) => {
       if (!run.dry) { press(false); play.setState({ grab: '' }); }
       await wait(350);
     },
+    // A touch on the page itself, as lifts a cover.
+    async touch(xy, then) {
+      await glide(() => onPage(xy));
+      if (!run.dry) { press(true); play.touch(xy); play.lift(); }
+      await wait(130);
+      if (!run.dry) press(false);
+      await wait(then);
+    },
     async grow(ms) {
       await wait(ms, (t) => {
         const xy = play.grow(t), spot = xy && onPage(xy), was = play.spot || spot;
@@ -434,18 +445,22 @@ const DONE = { draft: WALK, sent: WALK, shown: WALK };
 // What each simulation shows: a name, a line about it, and what happens. Each starts afresh.
 const SHOWS = {
   teach: [
-    ['Write, and the room follows', 'Every stroke is on the room’s screen as you make it. The red edge says so.', async (h) => { await h.grow(6500); await h.wait(1300); }],
+    ['Write, and the room follows', 'Every stroke is on the room’s screen as you make it. The red edge says so.', async (h) => { await h.grow(9000); await h.wait(1300); }],
     ['Highlight and point', 'Mark a line, or point with a dot that leaves nothing behind.', async (h) => {
-      await h.wait(400); await h.tap('marker'); await h.draw([[120, 112], [505, 106]], 900);
-      await h.tap('point'); await h.draw(ring(962, 395, 95, 100, 2), 2200); await h.wait(500);
+      await h.wait(400); await h.tap('marker'); await h.draw([[134, 394], [270, 391], [408, 392]], 1000);
+      await h.tap('point'); await h.draw(ring(1106, 252, 70, 62, 2), 2400); await h.wait(500);
     }],
-    ['Hold the room', 'The page turns amber. Draw what comes next, then let the room catch up.', async (h) => {
-      await h.wait(400); await h.tap('hold', 700); await h.tap('ink:1', 250); await h.draw(ring(364, 400, 118, 118), 1300);
-      await h.wait(900); await h.tap('hold', 1700);
+    ['Cover the answer', 'You can read it. The room can’t, until you touch it.', async (h) => {
+      await h.wait(400); await h.tap('add'); await h.tap('addcover'); await h.draw([[128, 482], [430, 590]], 900);
+      await h.wait(1500); await h.touch([280, 530], 1500);
     }],
-    ['Turn to another page', 'Paper or a blackboard, and the room turns with you.', async (h) => {
-      await h.wait(400); await h.tap('page:2', 500); await h.draw([[640, 130], [638, 330], [642, 520]], 700); await h.draw([[540, 250], [640, 246], [744, 252]], 550);
-      await h.draw(Array.from({ length: 31 }, (_, i) => [250 + i * 26, 560 - Math.sin((i / 30) * Math.PI) * 60]), 1000); await h.wait(900);
+    ['Hold the room', 'Look ahead and draw what comes next, then let the room catch up.', async (h) => {
+      await h.wait(400); await h.tap('hold', 700); await h.tap('page:1', 600); await h.tap('ink:3', 250); await h.draw([[98, 340], [240, 334], [420, 338]], 900);
+      await h.wait(1100); await h.tap('hold', 1700);
+    }],
+    ['Focus on one part', 'Dim the rest of the page, or show that part large.', async (h) => {
+      await h.wait(400); await h.tap('focus'); await h.draw([[84, 476], [440, 596]], 900); await h.wait(1500);
+      await h.tap('focusswap', 2000); await h.tap('focusend', 900);
     }],
     ['Hear from the booth', 'A message from Lumora Present reaches your page. The room never sees it.', async (h) => { await h.wait(900); h.set({ slip: '5 minutes left' }); await h.wait(2600); await h.tap('seen', 900); }],
   ],
@@ -554,56 +569,72 @@ class Playground extends View {
     this.signs = {};
     if (this.app !== 'teach') return;
     this.pageCv = this.sheet(); this.sentCv = this.sheet();
-    const vine = window.LUMORA_VINE || { strokes: [], inks: [] };
-    const toStroke = ([ink, a, b, ...xy]) => ({ hex: vine.inks[ink], a, b, xy });
-    this.pages = [
-      { name: 'Page 1, Abide in me', board: '#121417', strokes: vine.strokes.map(toStroke) },
-      { name: 'Page 2, a blank board', board: '#121417', strokes: [] },
-      { name: 'Page 3, a blank paper page', board: '#fdfdfb', paper: true, strokes: [] },
-    ];
-    this.pages.forEach((p) => { p.cv = this.sheet(); this.redraw(p); });
-    this.active = null; this.dot = null; this.fade = null; this.growing = null; this.touching = false;
+    this.baseCv = this.sheet(); this.zoomCv = this.sheet();
+    this.pages = PEN.pages().map((strokes) => ({ strokes, covers: [], cv: this.sheet() }));
+    this.pages.forEach((p) => this.redraw(p));
+    this.past = []; this.active = null; this.dot = null; this.growing = null; this.touching = false;
+    this.box = null; this.part = null; this.chosen = null; this.moving = null;
   }
-  // Ink
-  redraw(p, upTo) {
-    const c = p.cv.getContext('2d');
-    c.fillStyle = p.board; c.fillRect(0, 0, W, H);
-    if (p.paper) { c.strokeStyle = '#dde3ec'; c.lineWidth = 1.5; c.beginPath(); for (let x = 40; x < W; x += 40) { c.moveTo(x, 0); c.lineTo(x, H); } for (let y = 40; y < H; y += 40) { c.moveTo(0, y); c.lineTo(W, y); } c.stroke(); }
-    p.strokes.slice(0, upTo ?? p.strokes.length).forEach((s) => this.stroke(c, s, 1, p));
-  }
-  stroke(c, { hex, a, b, xy, marker }, share, page) {
-    c.strokeStyle = marker ? 'rgb(255 204 26 / 0.42)' : page.paper && hex === '#ffffff' ? '#15181d' : hex;
-    c.lineCap = c.lineJoin = 'round';
-    const n = Math.min(xy.length, Math.max(2, Math.ceil((xy.length / 2) * share)) * 2);
-    if (a === b) {
-      c.lineWidth = a; c.beginPath(); c.moveTo(xy[0], xy[1]);
-      for (let i = 2; i + 3 < n; i += 2) c.quadraticCurveTo(xy[i], xy[i + 1], (xy[i] + xy[i + 2]) / 2, (xy[i + 1] + xy[i + 3]) / 2);
-      c.lineTo(xy[n - 2], xy[n - 1]); c.stroke(); return;
-    }
-    for (let i = 2; i < n; i += 2) { c.lineWidth = a + ((b - a) * i) / xy.length; c.beginPath(); c.moveTo(xy[i - 2], xy[i - 1]); c.lineTo(xy[i], xy[i + 1]); c.stroke(); }
-  }
-  // The vine on the first page, drawn as far as `share` of it.
+  // Teach. A page is its strokes and its covers. `box` is being dragged out, `part` is the part in
+  // focus, `chosen` the strokes that Select has hold of, and `past` what Undo goes back to.
+  redraw(p) { const c = p.cv.getContext('2d'); PEN.paper(c); p.strokes.forEach((s) => PEN.stroke(c, s)); }
+  keep() { const no = this.state.page, p = this.pages[no]; this.past.push({ no, strokes: p.strokes, covers: p.covers }); }
+  undo = () => {
+    this.settle(); this.letGo();
+    const was = this.past.pop();
+    if (!was) return;
+    const p = this.pages[was.no];
+    p.strokes = was.strokes; p.covers = was.covers;
+    this.redraw(p);
+    this.setState({ page: was.no, undos: this.past.length });
+  };
+  // The first page, written again as far as `share` of it.
   grow(share) {
-    const p = this.pages[0], c = p.cv.getContext('2d'), size = (s) => s.xy.length + 9;
-    if (!this.growing) { this.redraw(p, 0); this.growing = { k: 0, past: 0, total: p.strokes.reduce((n, s) => n + size(s), 0) }; }
-    const g = this.growing, at = share * g.total;
-    while (g.k < p.strokes.length && g.past + size(p.strokes[g.k]) <= at + 0.01) { this.stroke(c, p.strokes[g.k], 1, p); g.past += size(p.strokes[g.k]); g.k += 1; }
-    g.s = p.strokes[g.k];
-    g.share = g.s ? (at - g.past) / size(g.s) : 1;
-    if (!g.s) this.growing = null;
+    if (!this.growing) this.growing = { write: PEN.writer(this.pages[0].strokes) };
+    this.growing.share = share;
+    const tip = this.growing.write(share, this.baseCv.getContext('2d'));
+    if (!tip) this.growing = null;
     this.repaint();
-    if (!g.s) return null;
-    const n = Math.min(g.s.xy.length / 2 - 1, Math.floor((g.s.xy.length / 2) * g.share)) * 2;
-    return [g.s.xy[n], g.s.xy[n + 1]];
+    return tip;
   }
-  settle() { if (this.growing) { this.growing = null; this.redraw(this.pages[0]); } }
+  settle() { this.growing = null; }
+  letGo() { this.box = null; this.chosen = null; this.moving = null; }
+  // The page as the speaker has it, and the same page as the room gets it.
   send() {
-    const p = this.pages[this.state.page], c = this.pageCv.getContext('2d');
-    c.drawImage(p.cv, 0, 0);
-    if (this.growing && this.growing.s && this.state.page === 0) this.stroke(c, this.growing.s, this.growing.share, p);
-    if (this.active) this.stroke(c, this.active, 1, p);
-    if (this.dot) { c.fillStyle = 'rgb(173 116 255 / 0.32)'; c.beginPath(); c.arc(...this.dot, 30, 0, 7); c.fill(); c.fillStyle = '#ad74ff'; c.beginPath(); c.arc(...this.dot, 14, 0, 7); c.fill(); }
-    if (!this.state.held) this.sentCv.getContext('2d').drawImage(this.pageCv, 0, 0);
+    const s = this.state, p = this.pages[s.page], c = this.pageCv.getContext('2d'), base = this.baseCv.getContext('2d');
+    if (!this.growing || s.page) base.drawImage(p.cv, 0, 0);
+    if (this.active) PEN.stroke(base, this.active);
+    c.drawImage(this.baseCv, 0, 0);
+    if (!s.held) this.toRoom(p);
+    p.covers.forEach((k) => {
+      c.strokeStyle = '#6f7f9f'; c.lineWidth = 2; c.setLineDash(k.up ? [8, 6] : []);
+      if (!k.up) { c.fillStyle = 'rgb(150 166 198 / 0.66)'; c.fillRect(k.x, k.y, k.w, k.h); }
+      c.strokeRect(k.x, k.y, k.w, k.h);
+    });
+    c.setLineDash([]); c.strokeStyle = '#904be4';
+    if (s.focus && this.part) {
+      const r = this.part;
+      c.fillStyle = 'rgb(0 0 0 / 0.16)'; c.beginPath(); c.rect(0, 0, W, H); c.roundRect(r.x, r.y, r.w, r.h, 8); c.fill('evenodd');
+      c.lineWidth = 4; c.beginPath(); c.roundRect(r.x, r.y, r.w, r.h, 8); c.stroke();
+    }
+    if (this.box) { c.lineWidth = 3; c.setLineDash([10, 7]); c.strokeRect(this.box.x, this.box.y, this.box.w, this.box.h); c.setLineDash([]); }
+    this.pointAt(c);
+  }
+  toRoom(p) {
+    const o = this.sentCv.getContext('2d'), r = this.part, { focus } = this.state;
+    o.drawImage(this.baseCv, 0, 0);
+    o.fillStyle = '#b8c3d9'; p.covers.forEach((k) => { if (!k.up) o.fillRect(k.x, k.y, k.w, k.h); });
+    this.pointAt(o);
+    if (!focus || !r) return;
+    if (focus === 'spot') { o.fillStyle = 'rgb(0 0 0 / 0.82)'; o.beginPath(); o.rect(0, 0, W, H); o.roundRect(r.x, r.y, r.w, r.h, 8); o.fill('evenodd'); return; }
+    const by = Math.min(W / r.w, H / r.h), w = W / by, h = H / by, inside = (v, most) => Math.max(0, Math.min(most, v));
+    this.zoomCv.getContext('2d').drawImage(this.sentCv, 0, 0);
+    o.drawImage(this.zoomCv, inside(r.x + (r.w - w) / 2, W - w), inside(r.y + (r.h - h) / 2, H - h), w, h, 0, 0, W, H);
+  }
+  pointAt(c) {
+    if (!this.dot) return;
+    c.fillStyle = 'rgb(26 199 82 / 0.28)'; c.beginPath(); c.arc(...this.dot, 26, 0, 7); c.fill();
+    c.fillStyle = '#1ac752'; c.beginPath(); c.arc(...this.dot, 12, 0, 7); c.fill();
   }
   at(e) { const r = e.currentTarget.getBoundingClientRect(); return [((e.clientX - r.left) * W) / r.width, ((e.clientY - r.top) * H) / r.height]; }
   down = (e) => {
@@ -614,32 +645,68 @@ class Playground extends View {
   move = (e) => {
     if (this.state.mode === 'yours' && (this.touching || (this.state.tool === 'point' && e.pointerType === 'mouse'))) this.drag(this.at(e));
   };
-  up = () => { if (this.state.mode === 'yours') this.lift(); };
-  leave = () => { if (this.state.mode === 'yours' && this.dot) { this.dot = null; this.repaint(); } };
-  touch(xy) {
-    const { tool, ink } = this.state, m = tool === 'marker';
-    this.settle(); this.touching = true;
-    if (tool === 'point') this.dot = xy;
-    else if (tool === 'erase') this.rub(xy);
-    else this.active = { hex: INKS[ink].hex, marker: m, a: m ? 34 : 7, b: m ? 34 : 7, xy: [...xy, ...xy] };
+  up = () => { if (this.state.mode === 'yours' && this.touching) this.lift(); };
+  leave = () => { if (this.state.mode === 'yours' && this.dot && !this.touching) { this.dot = null; this.repaint(); } };
+  touch([x, y]) {
+    const { tool, ink, covering, page } = this.state, p = this.pages[page], within = (r) => r && x > r.x && x < r.x + r.w && y > r.y && y < r.y + r.h;
+    this.settle(); this.touching = true; this.from = [x, y];
+    const cover = !covering && p.covers.find(within);
+    if (this.state.adding) this.setState({ adding: false });
+    if (cover) { this.keep(); p.covers = p.covers.map((k) => (k === cover ? { ...k, up: !k.up } : k)); this.touching = false; this.setState({ undos: this.past.length }); }
+    else if (covering || tool === 'focus') this.box = { x, y, w: 1, h: 1 };
+    else if (tool === 'select') { if (this.chosen && within(this.box)) { this.keep(); this.moving = [x, y]; } else { this.chosen = null; this.box = { x, y, w: 1, h: 1 }; } }
+    else if (tool === 'point') this.dot = [x, y];
+    else if (tool === 'erase') { this.keep(); this.rub(x, y); }
+    else {
+      const mark = tool === 'marker';
+      this.keep();
+      this.active = { t: mark ? 1 : 0, hex: mark ? 'ffd61a' : INKS[ink].hex.slice(1), al: mark ? 0.5 : 1, w: mark ? 36 : 6, flat: true, xy: [x, y, x + 0.6, y + 0.6] };
+    }
     this.repaint();
   }
-  drag(xy) {
-    const { tool } = this.state;
-    if (tool === 'point') this.dot = xy; else if (tool === 'erase') this.rub(xy); else if (this.active) this.active.xy.push(...xy);
+  drag([x, y]) {
+    const { tool, page } = this.state, p = this.pages[page];
+    if (this.moving) {
+      const dx = x - this.moving[0], dy = y - this.moving[1], chosen = new Set();
+      p.strokes = p.strokes.map((s) => { if (!this.chosen.has(s)) return s; const to = { ...s, xy: s.xy.map((v, i) => v + (i % 2 ? dy : dx)) }; chosen.add(to); return to; });
+      this.chosen = chosen; this.moving = [x, y]; this.box = { ...this.box, x: this.box.x + dx, y: this.box.y + dy };
+      this.redraw(p);
+    }
+    else if (this.active) this.active.xy.push(x, y);
+    else if (this.touching && this.box) { const [a, b] = this.from; this.box = { x: Math.min(x, a), y: Math.min(y, b), w: Math.abs(x - a), h: Math.abs(y - b) }; }
+    else if (tool === 'point') this.dot = [x, y];
+    else if (this.touching && tool === 'erase') this.rub(x, y);
     this.repaint();
   }
   lift() {
+    const { tool, page, covering } = this.state, p = this.pages[page], b = this.box, change = {};
     this.touching = false;
-    if (this.active) { const p = this.pages[this.state.page]; p.strokes.push(this.active); this.stroke(p.cv.getContext('2d'), this.active, 1, p); this.active = null; }
-    this.repaint();
+    if (this.moving) this.moving = null;
+    else if (this.active) { p.strokes = [...p.strokes, this.active]; PEN.stroke(p.cv.getContext('2d'), this.active); this.active = null; }
+    else if (b && covering) { this.box = null; if (b.w > 14 && b.h > 14) { this.keep(); p.covers = [...p.covers, b]; } change.covering = false; }
+    else if (b && tool === 'focus') { this.box = null; if (b.w > 30 && b.h > 20) { this.part = b; Object.assign(change, { focus: 'spot', tool: 'pen' }); } }
+    else if (b && tool === 'select') {
+      this.chosen = new Set(p.strokes.filter(({ xy }) => { let inside = 0; for (let i = 0; i < xy.length; i += 2) if (xy[i] > b.x && xy[i] < b.x + b.w && xy[i + 1] > b.y && xy[i + 1] < b.y + b.h) inside += 2; return inside > xy.length * 0.7; }));
+      if (!this.chosen.size) this.letGo();
+    }
+    // Nothing was under the eraser, so there is nothing to take back.
+    if (tool === 'erase' && this.past.length && this.past[this.past.length - 1].strokes === p.strokes && this.past[this.past.length - 1].covers === p.covers) this.past.pop();
+    this.setState({ ...change, undos: this.past.length });
   }
-  rub([x, y]) {
-    const p = this.pages[this.state.page], n = p.strokes.length;
-    p.strokes = p.strokes.filter((s) => { const r = 14 + s.a / 2; for (let i = 0; i < s.xy.length; i += 2) if (Math.hypot(s.xy[i] - x, s.xy[i + 1] - y) < r) return false; return true; });
-    if (p.strokes.length !== n) this.redraw(p);
+  rub(x, y) {
+    const p = this.pages[this.state.page];
+    const left = p.strokes.filter(({ w, xy }) => { for (let i = 0; i < xy.length; i += 2) if (Math.hypot(xy[i] - x, xy[i + 1] - y) < 14 + w / 2) return false; return true; });
+    if (left.length !== p.strokes.length) { p.strokes = left; this.redraw(p); }
   }
-  undo = () => { this.settle(); const p = this.pages[this.state.page]; p.strokes.pop(); this.redraw(p); this.repaint(); };
+  turn(page) { this.settle(); this.letGo(); this.part = null; this.setState({ page, focus: '', covering: false, adding: false }); }
+  choose(tool, more) { this.settle(); this.letGo(); this.dot = null; this.setState({ tool, adding: false, covering: false, ...more }); }
+  addPage = () => {
+    if (this.pages.length >= MOST_PAGES) return;
+    const p = { strokes: [], covers: [], cv: this.sheet() };
+    this.redraw(p); this.pages.push(p);
+    this.setState({ count: this.pages.length, tool: 'pen' });
+    this.turn(this.pages.length - 1);
+  };
   // Display
   // One second of the building's time: the countdown, and for a reader the playlists' next turn.
   second() {
@@ -889,7 +956,7 @@ class Playground extends View {
       if (kind === 'edit') { this.editOn(cv); return; }
       if (kind === 'art') { c.setTransform(cv.width / 1920, 0, 0, cv.height / 1080, 0, 0); this.ground(c, key, 1920, 1080, this.state.draft.brand); return; }
       c.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
-      if (kind === 'page') c.drawImage(key ? (Number(key) === this.state.page ? this.pageCv : this.pages[key].cv) : this.pageCv, 0, 0);
+      if (kind === 'page') c.drawImage(!key ? this.pageCv : Number(key) === this.state.page ? this.baseCv : this.pages[key].cv, 0, 0);
       else if (kind === 'room') c.drawImage(this.roomCv, 0, 0);
       else if (kind === 'prog') c.drawImage(this.progCv, 0, 0);
       else if (kind === 'home') { if (air) c.drawImage(this.progCv, 0, 0); else this.offCard(c); }
@@ -939,6 +1006,8 @@ class Playground extends View {
     this.setState((s) => ({ mode: 'yours', grab: '', talk: Object.fromEntries(Object.entries(s.talk).filter(([, how]) => how === 'locked')) }));
     this.repaint();
   }
+  // Teach's list is below the app, so the app comes back into view if the reader has gone past it.
+  bring() { if (this.app === 'teach') this.main.querySelector('.play-pad').scrollIntoView({ block: 'nearest', behavior: this.still() ? 'auto' : 'smooth' }); }
   toggle = () => {
     const { mode, step } = this.state;
     if (mode === 'playing') this.setState({ mode: 'paused' });
@@ -1109,11 +1178,15 @@ class Playground extends View {
     return {
       repaint: this.repaint, 
       // Teach
-      tool: flags(['pen', 'marker', 'erase', 'point'], s.tool), pick: Object.fromEntries(['pen', 'marker', 'erase', 'point'].map((k) => [k, set({ tool: k })])),
-      inks: INKS.map((k, i) => ({ ...k, no: i, on: i === s.ink && s.tool === 'pen', pick: set({ ink: i, tool: 'pen' }) })),
-      pageNo: s.page + 1, pages: ['Page 1, Abide in me', 'Page 2, a blank board', 'Page 3, a blank paper page'].map((name, i) => ({ name, on: i === s.page, paint: `page:${i}`, pick: () => { this.settle(); this.setState({ page: i }); } })),
-      roomCls: `play-room${s.held ? ' is-held' : ''}`, roomText: s.held ? 'Held' : 'Live', roomMore: s.held ? '' : ' in the Room',
-      sheetCls: `play-sheet${s.held ? ' is-held' : ''}`, hold: flip('held'), undo: this.undo, slip: s.slip, ipadCls: s.slip ? 'is-on' : '', ipadSays: s.slip || 'No message', seen: set({ slip: '' }),
+      tool: flags(TOOLS, s.covering ? '' : s.tool), pick: Object.fromEntries(TOOLS.map((k) => [k, () => this.choose(k)])),
+      inks: INKS.map((k, i) => ({ ...k, no: i, on: i === s.ink, pick: () => this.choose('pen', { ink: i }) })),
+      pageNo: s.page + 1, pageCount: s.count, moreRoom: s.count < MOST_PAGES, noUndo: !s.undos,
+      pages: Array.from({ length: s.count }, (_, i) => ({ name: `Page ${i + 1}`, on: i === s.page, paint: `page:${i}`, pick: () => this.turn(i) })),
+      add: flip('adding'), adding: s.adding, addCover: () => this.choose(s.tool, { covering: true }), addPage: this.addPage,
+      hint: s.covering ? 'Drag over the words to cover' : s.tool === 'focus' ? 'Drag over the part to spotlight' : '',
+      focusing: !!s.focus, focusOther: s.focus === 'spot' ? 'Magnify' : 'Spotlight', focusSwap: () => this.setState({ focus: s.focus === 'spot' ? 'large' : 'spot' }), focusEnd: () => { this.part = null; this.setState({ focus: '' }); },
+      roomCls: `play-room${s.held ? ' is-held' : ''}`, roomText: s.held ? 'Held' : 'Live',
+      sheetCls: `play-sheet${s.held ? ' is-held' : ''}`, held: s.held, hold: flip('held'), undo: this.undo, slip: s.slip, ipadCls: s.slip ? 'is-on' : '', ipadSays: s.slip || 'No message', seen: set({ slip: '' }),
       down: this.down, move: this.move, up: this.up, leave: this.leave,
       // Present
       liveNo: s.slides.indexOf(live) + 1, slideCount: s.slides.length, query: s.query, search: (e) => this.setState({ query: e.target.value }),
@@ -1135,7 +1208,7 @@ class Playground extends View {
       press: Object.fromEntries(['up', 'down', 'left', 'right', 'ok', 'back'].map((k) => [k, () => this.press(k)])),
       church: { name: this.churchName(), initial: this.churchName()[0].toUpperCase(), typed: s.church, colour: s.colour, write: (e) => { const v = e.target.value; this.setState((x) => ({ church: v })); } },
       colours: COLOURS.map((c, i) => ({ ...c, no: i, on: c.hex === s.colour, pick: set({ colour: c.hex }) })),
-      roomNow: this.app === 'teach' ? (s.held ? 'Held where it was' : 'Following the page') : s.black ? 'Black' : s.clear ? 'Words cleared' : live.name,
+      roomNow: this.app === 'teach' ? (s.held ? 'Held where it was' : s.focus === 'spot' ? 'Spotlight on one part' : s.focus ? 'One part, large' : 'Following the page') : s.black ? 'Black' : s.clear ? 'Words cleared' : live.name,
       homeNow: !s.air ? 'Off air' : quiet ? 'Live, no sound' : 'Live',
       // Display
       ...(this.app === 'display' ? this.signsView() : {}),
@@ -1147,7 +1220,7 @@ class Playground extends View {
       playIcon: s.mode === 'playing' ? 'M4 2h3v12H4zM9 2h3v12H9z' : 'M4 2v12l9-6z',
       playSays: { ready: 'Press play, or try it yourself.', playing: 'Playing by itself. Press anything in it to take over.', paused: 'Paused. Press anything in it to take over.', yours: 'It’s yours. Try anything.', done: 'Your turn. Try anything.' }[s.mode],
       about: SHOWS[this.app][s.step][0], aboutSays: SHOWS[this.app][s.step][1],
-      steps: SHOWS[this.app].map(([name, says], i) => ({ name, says, no: i, now: i === s.step, cls: `play-step${i === s.step ? ' is-now' : ''}`, go: () => this.play(i) })),
+      steps: SHOWS[this.app].map(([name, says], i) => ({ name, says, no: i, now: i === s.step, cls: `play-step${i === s.step ? ' is-now' : ''}`, go: () => { this.play(i); this.bring(); } })),
     };
   }
 }

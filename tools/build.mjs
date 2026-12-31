@@ -61,7 +61,7 @@ for (const { file, body, ...own } of [...plain, ...posts.map(({ source, image, .
   // "play" in a page's first line names the app whose simulation {{playground}} puts on it.
   if (page.play) {
     page.styles = ['assets/play.css'];
-    page.scripts = [...(page.play === 'teach' ? ['assets/play-vine.js'] : []), 'assets/play.js'];
+    page.scripts = [...(page.play === 'teach' ? ['assets/psalm.js', 'assets/ink.js'] : []), 'assets/play.js'];
     const [app, rail] = partial[`play-${page.play}`].split('<!-- rail -->');
     Object.assign(values, { play_app: app.trim(), play_rail: rail.trim(), play_note: page.play === 'comms' ? ' There is no sound, and it doesn’t use your microphone.' : ['teach', 'present', 'display'].includes(page.play) ? '' : ' The cameras are still pictures, and there is no sound.' });
     values.playground = fill(partial.playground);
