@@ -10,7 +10,7 @@ It is plain HTML, one stylesheet and one small script, and one more of each on t
 | `src/blog/` | One Markdown file per blog post, and `blog.json`, which says what the blog's front page shows. See [Writing a post](#writing-a-post). |
 | `src/releases/` | One Markdown file per release, in a folder for its app. See [Adding a release](#adding-a-release). |
 | `src/partials/` | The head, nav and footer every page shares, and `stores.html`, the App Store and Google Play buttons on the Teach page. They are plain labels until Teach is in a store: then put a link to the store inside each one. |
-| `src/site.json` | The links the pages use (GitHub, issues, the docs) and the copyright year. |
+| `src/site.json` | The links the pages use (GitHub, issues, Teach’s templates, the docs) and the copyright year. |
 | `assets/site.css` | The stylesheet. Colours, radii and timings follow [lumora-hq/design](https://github.com/lumora-hq/design). |
 | `assets/site.js` | The tours, the demos and the pointer light on cards. |
 | `src/partials/playground.html`, `play-*.html` | The simulations on the six app pages: the frame they share, and one app each. |
