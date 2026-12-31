@@ -6,5 +6,106 @@
 <description>Every release of Lumora Teach, with what changed.</description>
 <language>en</language>
 <atom:link href="https://lumorahq.xyz/teach/changelog/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Teach 1.0.16: The first version of Lumora Teach</title>
+<link>https://lumorahq.xyz/teach/changelog/1.0.16/</link>
+<guid>https://lumorahq.xyz/teach/changelog/1.0.16/</guid>
+<pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
+<description>Handwritten notes, PDFs and whiteboards on your iPad, iPhone or Mac, and a clean copy of the page on the room’s screen. It is waiting for Apple’s review, and is not in the App Store yet.</description>
+<content:encoded><![CDATA[<section>
+<h2>Before you start</h2>
+<ul class="plain-list">
+<li><strong>You can’t get it yet.</strong> This page says what is in version 1.0, build 16, while Apple reviews it.</li>
+<li><strong>Rehearse with your own screen first.</strong> So far Teach has mostly run in simulators and on one Mac. It has hardly been tried with a real Apple Pencil or a real projector.</li>
+<li><strong>Some of it needs Lumora Present</strong>, our app for the Mac, which is not released yet. Those parts are together under With Lumora Present. The rest works without it.</li>
+</ul>
+</section>
+<section>
+<h2>The room’s screen</h2>
+<ul class="chg">
+<li><b>Only the page</b>Connect a screen by cable or AirPlay, or open the room’s window on a Mac. The room sees the page, without your tools, menus or notes.</li>
+<li><b>You know when they are watching</b>The page has a red edge while the room sees it, and an amber one while you hold it.</li>
+<li><b>Hold the room</b>Keep the room on one page while you look ahead or write on another.</li>
+<li><b>Covers</b>Hide a word, a verse or part of a drawing. One touch shows it to the room.</li>
+<li><b>Point, Spotlight and Magnify</b>Show a dot where your finger is, dim everything but one part of the page, or make that part large.</li>
+<li><b>When the whole screen is mirrored</b>If the room gets a copy of your iPad or iPhone itself, Teach puts everything but the page away.</li>
+<li><b>Measure Delay</b>Point the camera of your iPad or iPhone at the room’s screen to see how late the ink arrives.</li>
+</ul>
+</section>
+<section>
+<h2>Writing and drawing</h2>
+<ul class="chg">
+<li><b>Pens for every page</b>Pen, fine line, fountain pen, pencil, crayon, watercolour and highlighter, with a reed pen on iPadOS 26 or later. Any colour, in three thicknesses.</li>
+<li><b>Tidy shapes</b>Rest at the end of a line, an arrow, a circle or a box, and it is straightened for you.</li>
+<li><b>Pencil, finger or mouse</b>Use Apple Pencil or a finger on an iPad, a finger on an iPhone, and the mouse or trackpad on a Mac.</li>
+<li><b>Handwriting into text</b>Turn what you wrote into typed words, for the whole page or a part of it. It reads the Latin alphabet, on your own device.</li>
+</ul>
+</section>
+<section>
+<h2>On the page</h2>
+<ul class="chg">
+<li><b>Bible passages</b>The King James Version is in the app and needs no internet. Write a reference such as Rom 8:28 by hand, and Teach offers the verse.</li>
+<li><b>Text, pictures and PDFs</b>Put them on the page and write over them. Each page of a PDF becomes a page of its own.</li>
+<li><b>Scan Paper</b>Make pages from sheets of paper with the camera of your iPad or iPhone.</li>
+<li><b>Links between pages</b>Jump to another page with a touch, and come back with another. They work in a shared PDF too.</li>
+<li><b>Paper and templates</b>Blank, ruled, grid or dotted, on white or as a blackboard. Four templates come with Teach, and any page of yours can become one.</li>
+</ul>
+</section>
+<section>
+<h2>While you speak</h2>
+<ul class="chg">
+<li><b>Private notes</b>Keep notes for each page beside it, with the next page in view. The room never sees them.</li>
+<li><b>Your own timer</b>The time left stays in the corner, for you alone.</li>
+<li><b>The page alone</b>Put the toolbars away and give the page the whole screen.</li>
+<li><b>Lock the screen</b>On an iPad or iPhone, a stray hand can’t close the notebook. You can still write and turn pages.</li>
+</ul>
+</section>
+<section>
+<h2>Together, and going back</h2>
+<ul class="chg">
+<li><b>Edit Together</b>Write in one notebook with others on the same Wi-Fi, each on their own device. You let each person in, and choose who can edit and who can only view. Your private notes and recordings are not shared.</li>
+<li><b>Revisions</b>Go back to an earlier state of a notebook after a mistake.</li>
+<li><b>Two copies made one</b>If a notebook was changed in two places, Teach can bring the copies together.</li>
+</ul>
+</section>
+<section>
+<h2>Afterwards</h2>
+<ul class="chg">
+<li><b>Record what you say</b>Touch the ink later, and hear what you said as you wrote it.</li>
+<li><b>Have it written out</b>Turn a recording into words on your own device. This needs one download of 574 MB.</li>
+<li><b>Make a handout</b>Have an outline and questions for small groups drafted from your pages, then correct them before you share. This needs one download of about 3 GB and a device with 8 GB of memory: an iPhone 15 Pro or later, an iPad with an M chip, or a Mac with an Apple chip.</li>
+<li><b>Share the pages</b>Send a PDF of the pages you choose, the words as an outline, or the whole notebook.</li>
+<li><b>Replay</b>Play a page back stroke by stroke, to the room or as a video to share.</li>
+</ul>
+</section>
+<section>
+<h2>Your notebooks</h2>
+<ul class="chg">
+<li><b>Search, folders and favourites</b>Search finds titles, typed text, your private notes and your handwriting.</li>
+<li><b>Ordinary files</b>Notebooks are kept on your own device, and work without the internet. There are no ads and no tracking.</li>
+</ul>
+</section>
+<section>
+<h2>On each device</h2>
+<ul class="chg">
+<li><b>iPad and iPhone, either way up</b>The tools move to suit how you hold it. On an iPhone Duo, Teach fits the screen closed, half open and open.</li>
+<li><b>Mac menu bar</b>An icon says whether the room is watching. Its menu turns the page, holds the room and runs the timer and the recording.</li>
+<li><b>Keyboard shortcuts</b>For the tools, the pages and the room, on a Mac or an iPad with a keyboard.</li>
+<li><b>VoiceOver</b>It reads what is on a page: typed text, PDFs, covers, links and handwriting.</li>
+</ul>
+</section>
+<section>
+<h2>With Lumora Present</h2>
+<ul class="chg">
+<li><b>Your page on the church’s screens</b>Offer your page over the church’s network, and the producer puts it up when it is time.</li>
+<li><b>Draw over the slide</b>Write on the slide the room is looking at.</li>
+<li><b>Your church’s own Bibles</b>Add passages from the translations in Present.</li>
+<li><b>Slides from your pages</b>Send the words of your pages to the producer, to make slides from.</li>
+<li><b>Messages and the producer’s timer</b>Get a quiet note such as “5 minutes left” that the room never sees.</li>
+<li><b>Help from the booth</b>Ask, and the producer can add a page or take away a slip of the pen. You can switch this off.</li>
+<li><b>Move the slides</b>Go to the next slide or the one before, if the operator lets your device do so.</li>
+</ul>
+</section>]]></content:encoded>
+</item>
 </channel>
 </rss>
