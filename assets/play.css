@@ -73,8 +73,8 @@
 
 /* Teach: the iPad and the room's screen on the yellow of its App Store pictures, and what it can show below them */
 .play--teach{grid-template-columns:minmax(0,1fr)}
-.play-desktop{display:flex;flex-wrap:wrap;align-items:center;gap:28px;padding:clamp(12px,3vw,36px);border-radius:24px;background:#ffd23c}
-.play-pad{scroll-margin:96px 0 20px;flex:5 1 560px;min-width:0;display:flex;flex-direction:column;gap:12px;padding:10px 4px 12px;border-radius:26px;border:10px solid #0b0c10;background:#13161c}
+.play-desktop{display:flex;flex-wrap:wrap;align-items:center;gap:28px;padding:clamp(12px,3vw,36px);border-radius:24px;background:var(--board)}
+.play-pad{scroll-margin:96px 0 20px;flex:5 1 560px;min-width:0;display:flex;flex-direction:column;gap:12px;padding:10px 4px 12px;border-radius:26px;border:10px solid #0b0c10;background:#13161c;box-shadow:0 0 0 1.5px var(--board-edge)}
 .play-pad__bar,.play-pad__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:0 8px}
 .play-pad__side{display:flex;align-items:center;gap:4px}
 .play-pad__name{font-size:13px;line-height:1.3}.play-pad__name b{display:block;font-weight:600}
@@ -105,10 +105,10 @@
 .play-slip button{min-height:44px;padding:0 14px;border:0;border-radius:10px;background:none;font-weight:600}.play-slip button:hover{background:rgb(255 255 255/.07)}
 .play-slip--focus{gap:0;padding:0;overflow:hidden}.play-slip--focus button{border-radius:0}.play-slip--focus .is-end,.play-slip--focus .is-end:hover{background:var(--accent);color:#fff}
 .play-slip--hint{padding:10px 14px;font-size:14px;pointer-events:none}
-.play--teach .play-out{flex:3 1 300px;min-width:0;color:#15171f}
-.play--teach .play-out__pic{padding:6px;border-radius:9px;background:#0b0c10;outline:0}.play--teach .play-out__pic canvas{border-radius:4px;background:#fff}
+.play--teach .play-out{flex:3 1 300px;min-width:0;color:var(--board-text)}
+.play--teach .play-out__pic{padding:6px;border-radius:9px;background:#0b0c10;outline:0;box-shadow:0 0 0 1.5px var(--board-edge)}.play--teach .play-out__pic canvas{border-radius:4px;background:#fff}
 .play--teach .play-out figcaption{display:block;padding-top:14px;font-size:16px;line-height:1.45}
-.play--teach .play-out figcaption b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em}.play--teach .play-out figcaption span{color:#15171f}
+.play--teach .play-out figcaption b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em}.play--teach .play-out figcaption span{color:var(--board-text-2)}
 .play--teach .play-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .play--teach .play-steps li{display:flex}
 .play--teach .play-step,.play--teach .play-step.is-now{display:flex;flex-direction:column;gap:4px;padding:16px 18px 20px;border:1px solid var(--line-2);border-radius:14px;background:#13161c;color:var(--text)}

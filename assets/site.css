@@ -31,6 +31,36 @@
   --slow: 220ms;
   --layout: 400ms;
   --wrap: 1200px;
+  /* Teach's panels: the yellow and cream of its App Store pictures. The site around them is always dark. */
+  --board: #ffd23c;
+  --board-2: #fdfcf8;
+  --board-text: #15171f;
+  --board-text-2: #15171f;
+  --board-arrow: #e03d3d;
+  --board-btn: #15171f;
+  --board-btn-hover: #2a2d38;
+  --board-btn-text: #fdfcf8;
+  --board-btn-near: #fdfcf8;       /* over the iPhone, on a phone */
+  --board-btn-near-hover: #fff;
+  --board-btn-near-text: #15171f;
+  --board-edge: transparent;       /* round a device */
+}
+
+/* For a reader whose device is in dark mode, the yellow is only in the words and the button. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --board: #13161c;
+    --board-2: #13161c;
+    --board-text: #ffd23c;
+    --board-text-2: var(--text-2);
+    --board-arrow: #ff8577;
+    --board-btn: #ffd23c;
+    --board-btn-hover: #ffdf70;
+    --board-btn-text: #15171f;
+    --board-btn-near: #ffd23c;
+    --board-btn-near-hover: #ffdf70;
+    --board-edge: #3a3d44;
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -309,9 +339,9 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
 /* Teach's pictures: the app on the yellow or the cream of its App Store pictures. Sizes inside a board
    are parts of its width (cqw), so each picture keeps its layout at every size. */
 .board, .boards { container-type: inline-size; position: relative; overflow: hidden; border-radius: 24px; }
-.board { background: #ffd23c; }
-.board--cream { background: #fdfcf8; }
-.dev { --bezel: 1.2cqw; --round: 3.1cqw; position: absolute; box-sizing: border-box; padding: var(--bezel); border-radius: var(--round); background: #0b0c10; }
+.board { background: var(--board); }
+.board--cream { background: var(--board-2); }
+.dev { --bezel: 1.2cqw; --round: 3.1cqw; position: absolute; box-sizing: border-box; padding: var(--bezel); border-radius: var(--round); background: #0b0c10; box-shadow: 0 0 0 1.5px var(--board-edge); }
 .dev__face { position: relative; overflow: hidden; border-radius: calc(var(--round) - var(--bezel)); }
 .dev__face img { width: 100%; height: auto; }
 .dev--mac { --bezel: 0px; --round: 1cqw; }
@@ -341,15 +371,15 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
 
 /* The one at the top writes itself: assets/ink.js draws on the canvases, which lie over the page in the capture. */
 .board--top { aspect-ratio: 1200 / 684; text-align: left; }
-.board__say { position: absolute; margin: 0; font-size: 4.9cqw; font-weight: 800; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; color: #15171f; }
+.board__say { position: absolute; margin: 0; font-size: 4.9cqw; font-weight: 800; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; color: var(--board-text); }
 .board__say--here { left: 4.5cqw; top: 5.4cqw; }
 .board__say--there { left: 57.5cqw; top: 33cqw; font-size: 4.5cqw; }
 .board--top .dev--ipad { --bezel: 0.7cqw; --round: 1.8cqw; left: 4.5cqw; top: 12.6cqw; width: 50cqw; }
 .board--top .dev--room { --bezel: 0.61cqw; --round: 0.9cqw; left: 57.5cqw; top: 5.4cqw; width: 38cqw; }
 .board--top .dev--iphone { display: none; }
-.board__arrow { position: absolute; left: 88cqw; top: 30.5cqw; width: 5.4cqw; color: #e03d3d; }
-.board__btn { position: absolute; left: 57.5cqw; bottom: 5.4cqw; min-height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: #15171f; color: #fdfcf8; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
-.board__btn:hover { background: #2a2d38; }
+.board__arrow { position: absolute; left: 88cqw; top: 30.5cqw; width: 5.4cqw; color: var(--board-arrow); }
+.board__btn { position: absolute; left: 57.5cqw; bottom: 5.4cqw; min-height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: var(--board-btn); color: var(--board-btn-text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.board__btn:hover { background: var(--board-btn-hover); }
 .board__btn[hidden] { display: none; }
 .board canvas { position: absolute; opacity: 0; transition: opacity 400ms var(--ease); }
 .board:is([data-mode="writing"], [data-mode="paused"]) canvas { opacity: 1; }
@@ -366,8 +396,8 @@ a.chip:hover { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 25
   .board--top .dev--room { --bezel: 1.41cqw; --round: 1.94cqw; left: 6cqw; top: 19.5cqw; width: 88cqw; }
   .board--top .dev--ipad, .board__arrow { display: none; }
   .board--top .dev--iphone { --bezel: 2.17cqw; --round: 10.54cqw; display: block; left: 19cqw; top: 91cqw; width: 62cqw; }
-  .board__btn { left: 50%; bottom: 14px; transform: translateX(-50%); background: #fdfcf8; color: #15171f; white-space: nowrap; }
-  .board__btn:hover { background: #fff; }
+  .board__btn { left: 50%; bottom: 14px; transform: translateX(-50%); background: var(--board-btn-near); color: var(--board-btn-near-text); white-space: nowrap; }
+  .board__btn:hover { background: var(--board-btn-near-hover); }
   .board--pair { flex-direction: column; aspect-ratio: auto; gap: 20px; padding: 22px 0; }
   .board--pair > .dev { --bezel: 1.2cqw; --round: 3.1cqw; width: 88cqw; }
   .board--pair > .dev--room { --round: 2cqw; }
